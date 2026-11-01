@@ -1,5 +1,7 @@
 # Quadzilla Adrenaline: firmware and protocol security analysis
 
+Related factory-controller work is documented in [CM551 Calibration Lab](https://github.com/Bender1011001/cm551-calibration-lab), including [exact map anchors and the ECM-to-command path](https://github.com/Bender1011001/cm551-calibration-lab/blob/main/docs/ARCHITECTURE.md#factory-control-path). The Quadzilla and factory ECM are separate subjects; results and addresses should not be transferred between them without a specific binding.
+
 [![tests](https://github.com/Bender1011001/quadzilla-adrenaline-reversed/actions/workflows/ci.yml/badge.svg)](https://github.com/Bender1011001/quadzilla-adrenaline-reversed/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
