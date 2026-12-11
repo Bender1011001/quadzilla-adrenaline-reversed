@@ -112,8 +112,12 @@ and calibration remain open.
 The [cooldown review](TURBO_TIMER_STATE_REVIEW.md) joins AID 152, the state
 dispatcher, the TC2 counter and the PA24 commands. Fourteen bounded runs
 cover entry, exit and expiry checks, including the independent CAN/status
-latch. The actual ignition power path and fault on the reported V2.2 unit
-are unresolved.
+latch. The [EGT ordering replay](TURBO_TIMER_STATE_REVIEW.md#which-egt-sample-can-keep-cooldown-active)
+joins a completed AID 152 update, original CAN RPM capture, ADC average,
+short expiry through the original IRQ wrapper and the PA24 commands. In
+two otherwise matching schedules, processing the warmer ADC sample one
+foreground iteration earlier changes the cooldown decision. The actual
+ignition power path and fault on the reported V2.2 unit are unresolved.
 
 The [warmup review](WARMUP_CONTROL_REVIEW.md) traces the `0x9DB7` byte
 window to four initialized configuration fields. Eight original cycles

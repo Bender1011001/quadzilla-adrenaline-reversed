@@ -143,6 +143,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   zero. A separate input-and-CAN latch selects a path that keeps checking
   the long timer. Its installed purpose and the circuit driven by PA24
   remain open. [Cooldown state](TURBO_TIMER_STATE_REVIEW.md)
+- **EGT cooldown uses the previous average before polling the ADC.**
+  At short-timer expiry, the replay cleared PA24 when the stored EGT was
+  still at the target, even with a warmer sample ready for the ADC poll.
+  Processing that sample one iteration earlier kept PA24 commanded set.
+  Actual ignition voltage and elapsed time remain unmeasured.
+  [EGT ordering replay](TURBO_TIMER_STATE_REVIEW.md#which-egt-sample-can-keep-cooldown-active)
 
 The software results above come from static traces and controlled original-byte
 emulation. The [hardware checklist](HARDWARE_VALIDATION.md) links each open

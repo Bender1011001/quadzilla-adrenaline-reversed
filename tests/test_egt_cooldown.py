@@ -1,0 +1,43 @@
+"""Check the EGT average and timer ordering behind the cooldown decision."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+
+from tests._paths import ROOT
+
+sys.path.insert(0, str(ROOT / "audit/tools"))
+from emulate_egt_cooldown import audit
+
+
+class EgtCooldown(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = json.loads((ROOT / "audit/data/egt_cooldown.json").read_bytes())
+
+    def test_expiry_order_and_pa24_commands(self):
+        late, early = [case["steps"] for case in self.report["cases"]]
+        for steps in (late, early):
+            self.assertEqual(steps[2]["before"]["egt_average"], 362)
+            self.assertEqual(steps[2]["after"]["egt_average"], 351)
+            self.assertEqual(steps[3]["after"]["short_active"], 1)
+            self.assertEqual(steps[4]["after"]["short_expired"], 0)
+            self.assertEqual(steps[-2]["after"]["short_count"], 4002)
+            self.assertEqual(steps[-2]["after"]["short_expired"], 1)
+        self.assertEqual(late[-1]["ready_ad4_code"], early[-3]["ready_ad4_code"])
+        self.assertEqual(late[-1]["adc_passes"], 0)
+        self.assertEqual(late[-1]["after"]["main_state"], 3)
+        self.assertEqual([w["command"] for w in late[-1]["pa24_commands"]], ["set", "clear"])
+        self.assertEqual(early[-1]["after"]["main_state"], 2)
+        self.assertEqual(early[-1]["after"]["short_expired"], 0)
+        self.assertEqual([w["command"] for w in early[-1]["pa24_commands"]], ["set"])
+
+    def test_exact_image_replay(self):
+        path = Path(os.environ.get("QUADZILLA_AUDIT_IMAGE", ROOT / "firmware_v2.8.4HF.bin"))
+        if not path.is_file():
+            self.skipTest("Supply the original image through QUADZILLA_AUDIT_IMAGE.")
+        if importlib.util.find_spec("unicorn") is None:
+            self.skipTest("Install Unicorn 2.1.4 for the original-byte replay.")
+        self.assertEqual(audit(path.read_bytes()), self.report)
