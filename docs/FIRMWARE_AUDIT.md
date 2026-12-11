@@ -1,5 +1,10 @@
 # Firmware audit: two-disassembler cross-check
 
+This report preserves the baseline IDA/Ghidra reconciliation and its early
+coverage milestones. The [current coverage ledger](FULL_ANALYSIS_PROGRESS.md)
+tracks the later reviews of all 145 baseline roles and the 12 additional source
+starts.
+
 Scope: the 32,000-byte application image `firmware_v2.8.4HF.bin`, loaded at `0x4000`-`0xBCFF`
 (SAM7S-class ARM7TDMI, mixed ARM/Thumb). SHA-256
 `1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780`. The image is the output of
@@ -45,7 +50,7 @@ reset-vector reachability and ARM/Thumb interworking layout.
 **Unit of count:** an *execution entry* includes reset vectors, thunks, alternate entries and interworking bodies.
 It is not a count of original C functions, and the two tools still disagree on where 21 shared functions end.
 
-### Semantic coverage, stated plainly
+### Semantic coverage at the early audit checkpoint
 
 | | |
 |---|---|
