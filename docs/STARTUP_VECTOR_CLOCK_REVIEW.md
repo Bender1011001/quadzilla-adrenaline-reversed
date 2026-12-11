@@ -26,7 +26,9 @@ handler, acknowledges the interrupt, and restores status. The five-vector
 fallback at `0x40EC..0x40F8` calls the reset-request helper at `0x7434`.
 These are instruction-level paths; nested timing and the result of a reset
 request remain unmeasured. The [earlier exception review](STARTUP_PERSISTENCE_REVIEW.md)
-provides the register sequence.
+provides the register sequence. The [exception frame replay](ARM_EXCEPTION_FRAME_REVIEW.md)
+runs the original reset vector and both wrappers with supplied entry state
+and records the actual stack banks, returning handlers and fallback loops.
 
 The ARM reset body at `0x4044..0x408C` sets an initial stack, enters Thumb
 `0x414C` for hardware setup, prepares FIQ and IRQ banked state, switches to
