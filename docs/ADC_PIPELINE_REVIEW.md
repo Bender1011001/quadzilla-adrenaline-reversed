@@ -58,8 +58,10 @@ The channel-4 averaged word at `0x2008A8` is the value compared with
 `uint16[0x2006E0]` by the [initial-state selector](INITIAL_STATE_CONFIG_REVIEW.md)
 and with `uint16[0x200794]` by the
 [main-loop state dispatcher](MAIN_LOOP_STATE_REVIEW.md). This establishes
-the software producer-consumer link. It does not identify the analog sensor,
-the value's units, an electrical threshold, or a time interval.
+the software producer-consumer link. The [vehicle sensor review](VEHICLE_SENSOR_SOURCES_REVIEW.md)
+also traces the word to iQuad EGT and the backdown calculation and checks
+the two downstream uses of the page-selection byte. Board routing and
+electrical thresholds still require physical evidence.
 
 ## Four source-bound lookup tables
 
