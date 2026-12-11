@@ -1,0 +1,335 @@
+{
+  "format": "quadzilla-rpm-limit-gates-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "limit": 3200,
+      "captured_rpm": 3199,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 119,
+      "calculated_can_fuel_word": 3981,
+      "pump_write_admitted": true,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 0,
+          "r1": 19,
+          "r2": 119,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3200,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3199
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3199
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x6fa6",
+          "address": "0xfffa001c",
+          "value": 5379
+        },
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "limit": 3200,
+      "captured_rpm": 3200,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 0,
+      "calculated_can_fuel_word": 1818,
+      "pump_write_admitted": true,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 3200,
+          "r1": 3200,
+          "r2": 0,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3200,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3200
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3200
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x6fa6",
+          "address": "0xfffa001c",
+          "value": 5379
+        },
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "limit": 3200,
+      "captured_rpm": 3201,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 0,
+      "calculated_can_fuel_word": 1818,
+      "pump_write_admitted": false,
+      "stored_timer_rc": 27,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 3201,
+          "r1": 3200,
+          "r2": 0,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3200,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3201
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "limit": 3200,
+      "captured_rpm": 3200,
+      "tc0_clock_running": true,
+      "can_fuel_percentage_term": 0,
+      "calculated_can_fuel_word": 1818,
+      "pump_write_admitted": false,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 3200,
+          "r1": 3200,
+          "r2": 0,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3200,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3200
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3200
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "limit": 3700,
+      "captured_rpm": 3201,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 120,
+      "calculated_can_fuel_word": 3999,
+      "pump_write_admitted": true,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 0,
+          "r1": 20,
+          "r2": 120,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3700,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3201
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3201
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x6fa6",
+          "address": "0xfffa001c",
+          "value": 5379
+        },
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "limit": 3700,
+      "captured_rpm": 3699,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 219,
+      "calculated_can_fuel_word": 4095,
+      "pump_write_admitted": true,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 0,
+          "r1": 119,
+          "r2": 219,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3700,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3699
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3699
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x6fa6",
+          "address": "0xfffa001c",
+          "value": 5379
+        },
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "limit": 3700,
+      "captured_rpm": 3700,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 0,
+      "calculated_can_fuel_word": 1818,
+      "pump_write_admitted": true,
+      "stored_timer_rc": 5379,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 3700,
+          "r1": 3700,
+          "r2": 0,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3700,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3700
+        },
+        {
+          "site": "0x538a",
+          "r0": 4294574080,
+          "r1": 5379,
+          "r2": 224,
+          "r5": 3700
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x6fa6",
+          "address": "0xfffa001c",
+          "value": 5379
+        },
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "limit": 3700,
+      "captured_rpm": 3701,
+      "tc0_clock_running": false,
+      "can_fuel_percentage_term": 0,
+      "calculated_can_fuel_word": 1818,
+      "pump_write_admitted": false,
+      "stored_timer_rc": 27,
+      "decisions": [
+        {
+          "site": "0x4b76",
+          "r0": 3701,
+          "r1": 3700,
+          "r2": 0,
+          "r5": 1800
+        },
+        {
+          "site": "0x5356",
+          "r0": 3700,
+          "r1": 50,
+          "r2": 224,
+          "r5": 3701
+        }
+      ],
+      "stores": [
+        {
+          "site": "0x53b0",
+          "address": "0x200788",
+          "value": 0
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Configured values and completed RPM/pedal records enter the original receive and capture paths.",
+    "Original control and timer paths execute with supplied idle/running TC0 status and startup readiness.",
+    "The calculated fuel word feeds the separate CAN output routine. These fixtures do not require transmission or report ECM response.",
+    "The MCU timer stores do not measure pump behavior, pulse width or an actual RPM limit."
+  ]
+}

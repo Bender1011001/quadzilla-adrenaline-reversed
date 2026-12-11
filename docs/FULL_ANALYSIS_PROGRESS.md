@@ -520,6 +520,10 @@ joins normal AIDs 81 and 150, CAN boost and AD4 averaging with the two
 backdown candidates, AID 13 and original TC0 stores. Disabling both
 working fields retains the prior backdown until the next evaluated
 control-count boundary.
+The [RPM setting replay](CONTROL_AXIS_CLAMP_REVIEW.md#two-comparisons-use-the-rpm-limit-setting)
+checks ordinary AID 104 and captured RPM at both ends of the configured
+range. It connects the strict CAN-fuel term boundary and inclusive pump
+timer admission to original working values and TC0 stores.
 
 ## Outstanding requirements
 
