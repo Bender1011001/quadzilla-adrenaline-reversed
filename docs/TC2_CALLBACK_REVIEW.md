@@ -84,6 +84,39 @@ protocol. It derives threshold `0x200730` from AID 153's working halfword and
 sets the fresh accumulator flag when the completion event advances state 1
 to state 3. Interrupt interleavings and physical delay remain unmeasured.
 
+## Which callback releases startup
+
+Original reset sets the reset and active bytes at `0x7826/0x782E`, clears
+the event at `0x782A` and waits for it at `0x7836`. TC2's installed
+source-14 vector is `0x6C95`. The original code enables the source through
+the AIC command at `0x7098`. The first callback resets the counter and then
+increments it to 1. A later call with prior count 501 increments it to
+502, sets the event at `0x6D3C` and clears the active byte.
+
+The following replay runs the actual reset, starts each supplied interrupt
+at the ARM IRQ vector, checks the return to the foreground wait and then
+runs the original foreground branch. The host supplies each exception
+entry and the installed vector value. The host never supplies the wait
+event byte.
+
+| Supplied TC2 entries | Event after the callbacks | Foreground outcome |
+|---:|---:|---|
+| 0 | 0 | Still waiting at the instruction budget |
+| 501 | 0 | Still waiting at the instruction budget |
+| 502 | 1 | Reaches the dispatcher in state 1 |
+| 503 | 1 | Reaches the dispatcher, counter remains 502 |
+
+Using the provisional 100.01–100.18 µs compare period, 502 regularly
+delivered callbacks span about 50.2–50.3 ms. That estimate assumes one
+callback per compare and excludes any delay before the sampled
+wait, masked or missed compares, and ISR scheduling. Actual elapsed
+startup time remains unmeasured.
+[Four original-byte startup cases](../audit/data/tc2_startup_wait.json) · [ARM exception frames](ARM_EXCEPTION_FRAME_REVIEW.md) · [Compare period](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#what-the-compare-value-means)
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_tc2_startup_wait.py firmware_v2.8.4HF.bin --output audit/data/tc2_startup_wait.json --json
+```
+
 ## Conditional numeric update
 
 Byte `0x200708` resets word `0x200AE8` when nonzero; the word then increments

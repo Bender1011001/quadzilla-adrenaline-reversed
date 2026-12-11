@@ -40,7 +40,10 @@ original reset through the first dispatcher and executes ten isolated
 exception-frame cases against the installed vector slots. It verifies six
 ordinary IRQ returns and two spurious returns. The startup unmask takes
 effect before the final supervisor SP is installed. Actual interrupt
-admission and priority nesting stay open.
+admission and priority nesting stay open. The [TC2 startup-wait replay](TC2_CALLBACK_REVIEW.md#which-callback-releases-startup)
+composes the same reset and wrapper with the original interrupt handler.
+The 502nd supplied TC2 callback writes the startup-ready byte; a 501-call
+comparison remains in the wait loop. Real callback cadence is unmeasured.
 
 The [SPI-template provenance review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) gives
 two retained code-address byte windows an established overlapping SPI-data

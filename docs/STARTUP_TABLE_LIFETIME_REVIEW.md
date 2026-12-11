@@ -69,7 +69,10 @@ At the first wait read at `0x7836`, the ready cases explicitly set software
 byte `0x200718=1`. This is an external event injection, **not simulated IRQ
 delivery**. The original wait and subsequent selection instructions execute.
 Only this memory event and the declared command-register read values are
-supplied during execution; helper return values are not stubbed.
+supplied during execution; helper return values are not stubbed. The later
+[TC2 startup-wait replay](TC2_CALLBACK_REVIEW.md#which-callback-releases-startup)
+replaces the supplied event with original IRQ wrapper and callback execution.
+The callback sets the wait byte on the 502nd supplied TC2 entry.
 
 ## Observed table lifetime and first control call
 

@@ -1,0 +1,270 @@
+{
+  "format": "quadzilla-tc2-startup-wait-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "irq_entries": 0,
+      "callback_pointer": "0x6c95",
+      "first_wait_state": {
+        "active": 1,
+        "reset": 1,
+        "event": 0,
+        "count": 0
+      },
+      "source14_startup_aic_commands": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        }
+      ],
+      "selected_counter_samples": [],
+      "last_wait_state": {
+        "active": 1,
+        "reset": 1,
+        "event": 0,
+        "count": 0
+      },
+      "event_stores": [],
+      "stop_pc": "0x7836",
+      "dispatcher_reached": false,
+      "initial_dispatcher_state": null
+    },
+    {
+      "irq_entries": 501,
+      "callback_pointer": "0x6c95",
+      "first_wait_state": {
+        "active": 1,
+        "reset": 1,
+        "event": 0,
+        "count": 0
+      },
+      "source14_startup_aic_commands": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        }
+      ],
+      "selected_counter_samples": [
+        {
+          "irq": 1,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 1
+        },
+        {
+          "irq": 500,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 500
+        },
+        {
+          "irq": 501,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 501
+        }
+      ],
+      "last_wait_state": {
+        "active": 1,
+        "reset": 0,
+        "event": 0,
+        "count": 501
+      },
+      "event_stores": [],
+      "stop_pc": "0x7836",
+      "dispatcher_reached": false,
+      "initial_dispatcher_state": null
+    },
+    {
+      "irq_entries": 502,
+      "callback_pointer": "0x6c95",
+      "first_wait_state": {
+        "active": 1,
+        "reset": 1,
+        "event": 0,
+        "count": 0
+      },
+      "source14_startup_aic_commands": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        }
+      ],
+      "selected_counter_samples": [
+        {
+          "irq": 1,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 1
+        },
+        {
+          "irq": 500,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 500
+        },
+        {
+          "irq": 501,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 501
+        },
+        {
+          "irq": 502,
+          "active": 0,
+          "reset": 0,
+          "event": 1,
+          "count": 502
+        }
+      ],
+      "last_wait_state": {
+        "active": 0,
+        "reset": 0,
+        "event": 1,
+        "count": 502
+      },
+      "event_stores": [
+        {
+          "irq": 502,
+          "site": "0x6d3c",
+          "address": "0x200718",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        }
+      ],
+      "stop_pc": "0x78e4",
+      "dispatcher_reached": true,
+      "initial_dispatcher_state": 1
+    },
+    {
+      "irq_entries": 503,
+      "callback_pointer": "0x6c95",
+      "first_wait_state": {
+        "active": 1,
+        "reset": 1,
+        "event": 0,
+        "count": 0
+      },
+      "source14_startup_aic_commands": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        }
+      ],
+      "selected_counter_samples": [
+        {
+          "irq": 1,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 1
+        },
+        {
+          "irq": 500,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 500
+        },
+        {
+          "irq": 501,
+          "active": 1,
+          "reset": 0,
+          "event": 0,
+          "count": 501
+        },
+        {
+          "irq": 502,
+          "active": 0,
+          "reset": 0,
+          "event": 1,
+          "count": 502
+        },
+        {
+          "irq": 503,
+          "active": 0,
+          "reset": 0,
+          "event": 1,
+          "count": 502
+        }
+      ],
+      "last_wait_state": {
+        "active": 0,
+        "reset": 0,
+        "event": 1,
+        "count": 502
+      },
+      "event_stores": [
+        {
+          "irq": 502,
+          "site": "0x6d3c",
+          "address": "0x200718",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        }
+      ],
+      "stop_pc": "0x78e4",
+      "dispatcher_reached": true,
+      "initial_dispatcher_state": 1
+    }
+  ],
+  "limits": [
+    "Original emulator reset starts at application vector 0x4000.",
+    "The host supplies each TC2 interrupt entry and the AIC's vector-register response.",
+    "Original IRQ wrapper, TC2 callback, exception return and foreground wait execute.",
+    "The startup-ready byte is written by the original callback only.",
+    "No actual IRQ cadence, arbitration, readiness delays or elapsed startup time are measured."
+  ]
+}
