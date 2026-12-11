@@ -471,8 +471,8 @@ dispatcher and its four parent-frame continuations. It adds 1,218 reviewed
 bytes and four baseline roles. 22,703 ingest calls check clamp/curve paths,
 coupled limits, width distinctions, the default-initializer trigger and
 AID 226 floating configuration. A two-byte reader can return a retained upper
-echo byte after a one-byte handler store. Complete variable-width admission,
-all staging/echo writers, persistence and downstream control remain open;
+echo byte after a one-byte handler store. Alternate variable-width admission,
+additional staging/echo writers, persistence and downstream control remain open;
 closing this local queue is not completion of the full parameter goal.
 The [AID lookup](AID_REFERENCE.md) now joins all 57 local handler contracts
 to their input widths, working entries and readback paths. Consumer links
@@ -490,6 +490,11 @@ Additional control consumers of AIDs 80, 82 and 151 remain open. A pair of
 [offset-to-cooldown replays](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown)
 connects AID 10 through AD4 and the short timer to different PA24 commands
 with identical supplied sensor and timer inputs.
+The [iQuad drivetrain setting trace](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
+joins the normal six-byte Settings write to the original AID 226 handler,
+AID-only acknowledgement and gauge values. It is the only variable-width
+AID with an in-table staging pointer. The open transport scope includes
+alternate admission and additional raw-staging consumers.
 
 ## Outstanding requirements
 
@@ -531,7 +536,7 @@ CAN transmission remains open.
 | Byte layout and entry discovery | [Image ledger](../audit/data/image_coverage_ledger.json), [direct targets](EXECUTION_DISCOVERY_REVIEW.md) and [computed transfers](INDIRECT_TRANSFER_PROVENANCE.md) | Can runtime-mutated pointers, alternate contexts or physical/remap aliases add targets outside the recorded set? |
 | Per-entry accounts | [157 structured source entries](../tools/entry_lookup.py), with contracts and bounded evidence | Which recorded assumptions can be closed by direct caller, writer or interrupt review? |
 | Startup, clock and persistence | [Reset and clocks](STARTUP_VECTOR_CLOCK_REVIEW.md), [exceptions](ARM_EXCEPTION_FRAME_REVIEW.md) and [configuration restore](CONFIG_CHANGE_PERSISTENCE_REVIEW.md) | Installed page zero and saved configuration require separate evidence. Other IRQ schedules and alternate writer contexts remain open offline. |
-| Transport and settings | [Receive dispatcher](RECEIVE_STATE_REVIEW.md), [outgoing scheduler](OUTGOING_STATE_REVIEW.md), [AID handlers](REMAINING_AID_UPDATE_REVIEW.md) and [app activation](TUNE_FILE_IMPORT_REVIEW.md) | Complete the ordinary variable-width and raw-staging paths, then join writers and consumers where the local contracts stop. |
+| Transport and settings | [Receive dispatcher](RECEIVE_STATE_REVIEW.md), [outgoing scheduler](OUTGOING_STATE_REVIEW.md), [AID handlers](REMAINING_AID_UPDATE_REVIEW.md) and [app activation](TUNE_FILE_IMPORT_REVIEW.md) | Review other receive contexts and raw-staging paths, then join writers and consumers where the local contracts stop. |
 | Vehicle control and sensors | [Truck notes](VEHICLE_INTEGRATION.md), [control phase map](MAIN_CONTROL_STRUCTURE_REVIEW.md) and [timer and capture evidence](INDEX.md#control-timing-and-telemetry) | Separate remaining stable-state arithmetic from decisions that can change with asynchronous peripheral and shared-state events. |
 | Publication and validation | [Research guide](INDEX.md), [runtime memory map](TECHNICAL_REFERENCE.md#runtime-memory-and-peripherals) and [hardware checklist](HARDWARE_VALIDATION.md) | Keep current evidence reproducible and synchronized. Physical wiring, measured timing, bootloader and hardware acceptance remain separate observations. |
 

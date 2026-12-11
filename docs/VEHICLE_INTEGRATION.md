@@ -61,6 +61,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   The reviewed iQuad app uses the on icon for any nonzero lock value it
   receives. Whether that transient reaches the display is unmeasured.
   [Circumference update](DRIVETRAIN_SCORE_REVIEW.md#what-changes-first-after-a-tire-circumference-update)
+- **iQuad can send a circumference a tenth below the value shown.**
+  The Android 2.1.0 formatter encodes 95.7 inches as 95.6. At one supplied
+  low-speed CAN input, that difference changes the calculated speed
+  from 5 to 4 mph and changes the gear and slip replies. The module's
+  acknowledgement identifies the setting and carries no accepted value.
+  [App setting and firmware replay](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
 - **The high-idle setting can change a word staged for truck CAN.**
   With the setting enabled and a supplied delay expiry, the replay added
   410 to the captured base word and staged the result in D0–D1 of the

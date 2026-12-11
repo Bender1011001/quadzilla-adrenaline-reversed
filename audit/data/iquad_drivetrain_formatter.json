@@ -1,0 +1,71 @@
+{
+  "format": "quadzilla-iquad-drivetrain-formatter-v1",
+  "apk": {
+    "application_id": "com.quadzillapower.iQuad",
+    "version_name": "2.1.0",
+    "version_code": 80,
+    "sha256": "aaa74676736ed016e3f698893b7cfa926b247ae2070a6eab4d57e9d03b6da54a"
+  },
+  "aid": 226,
+  "profile": "vehicles/vehicle_v2_dodge9802.json",
+  "java_methods": [
+    "DriveTrainInfoActivity.onKeyDown",
+    "MainActivity$1.handleMessage",
+    "BluetoothChatService.writeSettingAIDtoDevice",
+    "AVDriveTrainInfoData.<init>",
+    "AVDriveTrainInfoFormatter.allocAVFromFormatterData",
+    "BluetoothChatService.btsSendWithAck"
+  ],
+  "formatter_operations": ["Float(String) or locale NumberFormat.floatValue fallback", "widen binary32 to binary64", "multiply by 10.0", "truncate to int", "pack low byte then high byte"],
+  "value_fields": ["count including itself", "transmission selector", "axle selector", "circumference tenths low byte", "circumference tenths high byte", "vehicle selection"],
+  "normal_count": 6,
+  "normal_vehicle_selection": 0,
+  "native": {
+    "tool_version": "Binary Ninja 5.2.8722",
+    "arm64-v8a": {
+      "sha256": "83e092497e5271a90a37a9e091a0d1a6280a075285537a5523ef7f584cdb3e52",
+      "set_aid": "0x4069b8",
+      "message_data": "0x4063bc",
+      "message_builder": "0x406858",
+      "type_0_queue": "0x406d50",
+      "variable_slot_copy_count": 13,
+      "variable_slot_copy": ["0x406a88", "0x406a98"],
+      "variable_width_load": "0x4064ec",
+      "variable_slot_pointer_load": "0x40656c"
+    },
+    "armeabi-v7a": {
+      "sha256": "224eabbc3061704b6d6f0029dbbd2327cf7944f1f46190ec0af74697e0e9836e",
+      "set_aid": "0x13d68",
+      "message_data": "0x13920",
+      "message_builder": "0x13c5c",
+      "variable_slot_lookup": "0x139ce"
+    },
+    "x86": {
+      "sha256": "21a3acda7eb5d8d95e14734f0db68fb8ac1808eb5747e5fc6e4025e2d7fced20",
+      "set_aid": "0x140b0",
+      "message_data": "0x13a30",
+      "message_builder": "0x13f50",
+      "variable_slot_lookup": "0x13b2d"
+    },
+    "x86_64": {
+      "sha256": "8ea7a55cf00ffe5526696e38b3fd2d00c6f8037800a6a83e61bf093dc54f9715",
+      "set_aid": "0x406810",
+      "message_data": "0x406240",
+      "message_builder": "0x4066c0",
+      "variable_slot_lookup": "0x406313"
+    }
+  },
+  "rounding_verification": {
+    "java_runtime": "Eclipse Temurin 17",
+    "expression": "(int) (10.0 * (double) Float.parseFloat(text))",
+    "inclusive_tenths_domain": [957, 1209],
+    "tested_count": 253,
+    "one_tenth_lower": 101,
+    "exact": 152
+  },
+  "limits": [
+    "This is a static app and library trace using Apktool 2.12.1 and Binary Ninja ELF mappings, plus a standalone arithmetic comparison.",
+    "The Java formatter returns six bytes. The native variable-slot path in the reviewed arm64 code copies thirteen bytes and then the message builder uses the first byte as the wire width. Android JNI runtime behavior beyond the source array was not tested.",
+    "There was no app execution or Bluetooth delivery. The separate firmware artifact supplies the statically derived value in a completed receive buffer."
+  ]
+}

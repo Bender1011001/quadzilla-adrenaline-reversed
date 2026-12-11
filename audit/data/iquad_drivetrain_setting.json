@@ -1,0 +1,610 @@
+{
+  "format": "quadzilla-iquad-drivetrain-setting-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "formatter_domain": {
+    "profile_bounds_tenths": [
+      957,
+      1209
+    ],
+    "count": 253,
+    "one_tenth_lower_inputs": [
+      957,
+      961,
+      962,
+      966,
+      967,
+      971,
+      972,
+      976,
+      977,
+      981,
+      982,
+      986,
+      987,
+      991,
+      992,
+      996,
+      997,
+      1001,
+      1002,
+      1006,
+      1007,
+      1011,
+      1012,
+      1016,
+      1017,
+      1021,
+      1022,
+      1026,
+      1027,
+      1031,
+      1032,
+      1036,
+      1037,
+      1041,
+      1042,
+      1046,
+      1047,
+      1051,
+      1052,
+      1056,
+      1057,
+      1061,
+      1062,
+      1066,
+      1067,
+      1071,
+      1072,
+      1076,
+      1077,
+      1081,
+      1082,
+      1086,
+      1087,
+      1091,
+      1092,
+      1096,
+      1097,
+      1101,
+      1102,
+      1106,
+      1107,
+      1111,
+      1112,
+      1116,
+      1117,
+      1121,
+      1122,
+      1126,
+      1127,
+      1131,
+      1132,
+      1136,
+      1137,
+      1141,
+      1142,
+      1146,
+      1147,
+      1151,
+      1152,
+      1156,
+      1157,
+      1161,
+      1162,
+      1166,
+      1167,
+      1171,
+      1172,
+      1176,
+      1177,
+      1181,
+      1182,
+      1186,
+      1187,
+      1191,
+      1192,
+      1196,
+      1197,
+      1201,
+      1202,
+      1206,
+      1207
+    ],
+    "unchanged_count": 152
+  },
+  "fixtures": {
+    "rpm": 1200,
+    "fef1_speed_high_byte": 9
+  },
+  "cases": [
+    {
+      "case": "app_95_7",
+      "setting_text": "95.7",
+      "sent_tenths": 956,
+      "staged_value_bytes": "060004bc0300",
+      "working_selectors": [
+        0,
+        4
+      ],
+      "working_circumference_f32_bits": "0x42bf3333",
+      "ack_descriptor": {
+        "site": "0x71e8",
+        "address": "0x200890",
+        "frame": "22e2db"
+      },
+      "readbacks": [
+        {
+          "step": "before_setting",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_setting_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        }
+      ]
+    },
+    {
+      "case": "exact_957_comparison",
+      "setting_text": "95.7",
+      "sent_tenths": 957,
+      "staged_value_bytes": "060004bd0300",
+      "working_selectors": [
+        0,
+        4
+      ],
+      "working_circumference_f32_bits": "0x42bf6666",
+      "ack_descriptor": {
+        "site": "0x71e8",
+        "address": "0x200890",
+        "frame": "22e2db"
+      },
+      "readbacks": [
+        {
+          "step": "before_setting",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_setting_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 428,
+              "byte": 172
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1009,
+              "byte": 241
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 5,
+          "active": 1,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 150,
+              "byte": 150
+            },
+            {
+              "full": 322,
+              "byte": 66
+            },
+            {
+              "full": 512,
+              "byte": 0
+            },
+            {
+              "full": 787,
+              "byte": 19
+            }
+          ],
+          "reply_values": {
+            "8": 5,
+            "32": 3,
+            "39": 0,
+            "40": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "app_no_selection",
+      "setting_text": "95.7",
+      "sent_tenths": 956,
+      "staged_value_bytes": "066464bc0300",
+      "working_selectors": [
+        0,
+        4
+      ],
+      "working_circumference_f32_bits": "0x42bf3333",
+      "ack_descriptor": {
+        "site": "0x71e8",
+        "address": "0x200890",
+        "frame": "22e2db"
+      },
+      "readbacks": [
+        {
+          "step": "before_setting",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_setting_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        }
+      ]
+    },
+    {
+      "case": "app_120_9_selected_ratios",
+      "setting_text": "120.9",
+      "sent_tenths": 1209,
+      "staged_value_bytes": "060201b90400",
+      "working_selectors": [
+        2,
+        1
+      ],
+      "working_circumference_f32_bits": "0x42f1cccd",
+      "ack_descriptor": {
+        "site": "0x71e8",
+        "address": "0x200890",
+        "frame": "22e2db"
+      },
+      "readbacks": [
+        {
+          "step": "before_setting",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 212,
+              "byte": 212
+            },
+            {
+              "full": 427,
+              "byte": 171
+            },
+            {
+              "full": 665,
+              "byte": 153
+            },
+            {
+              "full": 1008,
+              "byte": 240
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 242,
+            "39": 0,
+            "40": 100
+          }
+        },
+        {
+          "step": "after_setting_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 4,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 48,
+              "byte": 48
+            },
+            {
+              "full": 147,
+              "byte": 147
+            },
+            {
+              "full": 310,
+              "byte": 54
+            },
+            {
+              "full": 502,
+              "byte": 246
+            },
+            {
+              "full": 737,
+              "byte": 225
+            },
+            {
+              "full": 1047,
+              "byte": 23
+            }
+          ],
+          "reply_values": {
+            "8": 4,
+            "32": 7,
+            "39": 0,
+            "40": 23
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 6,
+          "active": 1,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 0,
+              "byte": 0
+            },
+            {
+              "full": 65,
+              "byte": 65
+            },
+            {
+              "full": 173,
+              "byte": 173
+            },
+            {
+              "full": 301,
+              "byte": 45
+            },
+            {
+              "full": 458,
+              "byte": 202
+            },
+            {
+              "full": 665,
+              "byte": 153
+            }
+          ],
+          "reply_values": {
+            "8": 6,
+            "32": 1,
+            "39": 0,
+            "40": 0
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Ordinary iQuad formatter arithmetic is modeled for one-decimal strings in the V2 Dodge profile range.",
+    "The original firmware starts from defaults with supplied startup readiness and completed CAN and serial buffers.",
+    "ACK bytes are captured at the original PDC transmit-count write. Android JNI, Bluetooth, elapsed time and road behavior are unmeasured."
+  ]
+}

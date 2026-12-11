@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from x2com_crc import add_crc
 
 GPIO, SPI_RPR, SPI_RCR = 0xFFFFF43C, 0xFFFE0100, 0xFFFE0104
+USART_TPR, USART_TCR = 0xFFFC0108, 0xFFFC010C
 RXB0, RXB1, READY = 0x2005C4, 0x200AB4, 0x81C
 EFFECTIVE_SPEED, RPM = 0x2005D7, 0x2005EC
 LOCK_ACTIVE, LOCK_RESET, LOCK_READY, LOCK_COUNT = 0x200AD6, 0x200AD7, 0x200AD8, 0x200778
@@ -28,6 +29,7 @@ class DrivetrainReplay(ExceptionReplay):
         self.candidates = []
         self.started = False
         self.admission = []
+        self.transmissions = []
 
     def byte(self, address):
         return self.cpu.mem_read(address, 1)[0]
@@ -51,12 +53,17 @@ class DrivetrainReplay(ExceptionReplay):
             return super().write(cpu, access, address, size, value, user)
         if address == SPI_RCR:
             self.pending = (self.word(SPI_RPR), value)
+        if address == USART_TCR and value:
+            start = self.word(USART_TPR)
+            self.transmissions.append({"site": hex(self.reg("PC")), "address": hex(start),
+                                       "frame": bytes(cpu.mem_read(start, value)).hex()})
 
     def foreground(self, pins=READY):
         self.put(GPIO, pins)
         self.running = True
         self.started = False
         self.candidates.clear()
+        self.transmissions.clear()
         sp = self.reg("SP")
         self.cpu.emu_start(DISPATCH | 1, 0x3F00, count=16000)
         if (self.reg("PC"), self.reg("SP")) != (DISPATCH, sp):
@@ -72,15 +79,20 @@ class DrivetrainReplay(ExceptionReplay):
         self.foreground(pins)
         self.foreground()
 
-    def drivetrain_settings(self, tenths):
-        # Variable-width AID 226 counts five value bytes including the count.
-        frame = add_crc(bytes((0x17, 226, 5, 0, 4)) + struct.pack("<H", tenths))
+    def receive_setting(self, frame):
         self.cpu.mem_write(self.word(0x2007E8), frame)
         self.put(0x200AFD, 1, 1)
         self.admission.clear()
         self.foreground()
+        if self.admission != [1]:
+            raise ValueError(f"original receive path did not admit the complete frame: {self.admission}")
+
+    def drivetrain_settings(self, tenths):
+        # Variable-width AID 226 counts five value bytes including the count.
+        frame = add_crc(bytes((0x17, 226, 5, 0, 4)) + struct.pack("<H", tenths))
+        self.receive_setting(frame)
         expected_bits, = struct.unpack("<I", struct.pack("<f", tenths / 10))
-        if self.admission != [1] or self.cpu.mem_read(0x2006E6, 2) != bytes((0, 4)) or self.word(0x2006E8) != expected_bits:
+        if self.cpu.mem_read(0x2006E6, 2) != bytes((0, 4)) or self.word(0x2006E8) != expected_bits:
             raise ValueError("complete ordinary AID 226 value did not reach the working configuration")
         return {"circumference_tenths": tenths, "working_f32_bits": hex(expected_bits)}
 
