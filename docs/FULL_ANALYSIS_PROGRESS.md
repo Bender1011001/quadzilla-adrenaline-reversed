@@ -16,6 +16,13 @@ new entries and aliases are recorded separately in
 Use `python tools/entry_lookup.py ADDRESS --json` to query one recorded
 source entry or executable SRAM alias. The result links the documented role
 and covering bytes to the audited direct transfers and existing contracts.
+The structured lookup currently includes 85 of 157 recorded source entries,
+with startup, exception wrappers, the control cycle, capture, ADC, TC2,
+USART, flash helpers and numeric routines represented. The other 72 still
+have role evidence and review links. Use
+`python tools/entry_lookup.py --coverage --json` for their current addresses.
+These counts track structured records. The constraints inside each record
+still govern what it establishes.
 The empty baseline semantic queue does not close the full analysis. The
 [residual code audit](RESIDUAL_CODE_ADJUDICATION.md) and
 [PC-literal audit](PC_LITERAL_POOL_REVIEW.md) give every image byte a supported

@@ -28,6 +28,7 @@ Run from the repo root with Python 3.10 or newer. These commands use the committ
 python tools/aid_lookup.py 85
 python tools/aid_lookup.py 85 --json
 python tools/entry_lookup.py 0x4d38 --json
+python tools/entry_lookup.py --coverage
 python -m unittest discover -s tests -t .
 ```
 
@@ -36,7 +37,8 @@ For AID 85, **Maximum Fuel Stretch**, the V2 Dodge profile lists 1,200–2,200 m
 The address lookup shows the role, instruction range, direct transfer sites
 and evidence for a recorded firmware entry. Copied helpers can also be
 queried by their SRAM address, such as `0x200C94`. Follow the linked review
-for input, output and state details.
+for input, output and state details. When available, those fields appear in
+the lookup. `--coverage --json` lists the entries without a structured contract.
 
 ## How far the analysis goes
 
