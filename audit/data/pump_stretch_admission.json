@@ -1,0 +1,686 @@
+{
+  "format": "quadzilla-pump-stretch-admission-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "writer_evidence": {
+    "stretch_table": {
+      "source": "0x9878",
+      "runtime": "0x200190",
+      "bytes": 260,
+      "range": [
+        0,
+        100
+      ],
+      "scoped_store_sites": [
+        "0x853c"
+      ]
+    },
+    "clamp_enable_default": 0,
+    "clamp_enable_source": "0x9dd4",
+    "other_scoped_store_sites": {
+      "0x2006ec": [
+        "0x853c"
+      ],
+      "0x200590": [
+        "0x43a4",
+        "0x6690",
+        "0x853c"
+      ],
+      "0x20058c": [
+        "0x43a8",
+        "0x65fc",
+        "0x853c"
+      ],
+      "0x2005f0": [
+        "0x5b22",
+        "0x853c"
+      ],
+      "0x200bcd": [
+        "0x5234",
+        "0x8556"
+      ]
+    },
+    "unresolved_general_store_sites": [
+      "0x7d6c"
+    ]
+  },
+  "cases": [
+    {
+      "config_source_enable": null,
+      "rpm": 3200,
+      "pedal_data_byte": 100,
+      "ordinary_update_frame": "1e0f0b090555200368740e6e3200cf",
+      "working_settings": [
+        800,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 13,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 0,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 40,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 800,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 13,
+        "backdown": 0,
+        "after_backdown": 13,
+        "timer_argument": 315,
+        "final_stretch": 13,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 315
+        }
+      ]
+    },
+    {
+      "config_source_enable": null,
+      "rpm": 3200,
+      "pedal_data_byte": 250,
+      "ordinary_update_frame": "1e0f0b090555980868740e6e320032",
+      "working_settings": [
+        2200,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 308,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 0,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 100,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 2200,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 308,
+        "backdown": 0,
+        "after_backdown": 308,
+        "timer_argument": 7395,
+        "final_stretch": 308,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 7395
+        }
+      ]
+    },
+    {
+      "config_source_enable": 0,
+      "rpm": 3200,
+      "pedal_data_byte": 100,
+      "ordinary_update_frame": "1e0f0b090555200368740e6e3200cf",
+      "working_settings": [
+        800,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 13,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 0,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 40,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 800,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 13,
+        "backdown": 0,
+        "after_backdown": 13,
+        "timer_argument": 315,
+        "final_stretch": 13,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 315
+        }
+      ]
+    },
+    {
+      "config_source_enable": 0,
+      "rpm": 3200,
+      "pedal_data_byte": 250,
+      "ordinary_update_frame": "1e0f0b090555980868740e6e320032",
+      "working_settings": [
+        2200,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 308,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 0,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 100,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 2200,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 308,
+        "backdown": 0,
+        "after_backdown": 308,
+        "timer_argument": 7395,
+        "final_stretch": 308,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 7395
+        }
+      ]
+    },
+    {
+      "config_source_enable": 1,
+      "rpm": 3199,
+      "pedal_data_byte": 100,
+      "ordinary_update_frame": "1e0f0b090555200368740e6e3200cf",
+      "working_settings": [
+        800,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 13,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 1,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 40,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 800,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3199,
+        "applied_stretch": 13,
+        "backdown": 0,
+        "after_backdown": 13,
+        "timer_argument": 315,
+        "final_stretch": 13,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 315
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 315
+        }
+      ]
+    },
+    {
+      "config_source_enable": 1,
+      "rpm": 3199,
+      "pedal_data_byte": 250,
+      "ordinary_update_frame": "1e0f0b090555980868740e6e320032",
+      "working_settings": [
+        2200,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 308,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 1,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 100,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 2200,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3199,
+        "applied_stretch": 308,
+        "backdown": 0,
+        "after_backdown": 308,
+        "timer_argument": 7395,
+        "final_stretch": 308,
+        "optional_clamp_entered": false
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 7395
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 7395
+        }
+      ]
+    },
+    {
+      "config_source_enable": 1,
+      "rpm": 3200,
+      "pedal_data_byte": 100,
+      "ordinary_update_frame": "1e0f0b090555200368740e6e3200cf",
+      "working_settings": [
+        800,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 13,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 1,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 40,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 800,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 13,
+        "backdown": 0,
+        "after_backdown": 13,
+        "optional_clamp_entered": true,
+        "timer_argument": 9843,
+        "final_stretch": 410
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 9843
+        }
+      ]
+    },
+    {
+      "config_source_enable": 1,
+      "rpm": 3200,
+      "pedal_data_byte": 250,
+      "ordinary_update_frame": "1e0f0b090555980868740e6e320032",
+      "working_settings": [
+        2200,
+        3700,
+        50
+      ],
+      "spi_descriptors": [
+        {
+          "step": "rpm_arm",
+          "destination": "0x2005c4",
+          "count": 9
+        },
+        {
+          "step": "pedal_arm",
+          "destination": "0x200ab4",
+          "count": 14
+        }
+      ],
+      "foreground_iterations": 11,
+      "maximum_pre_clamp_stretch": 308,
+      "first_timer_request": {
+        "step": "pedal",
+        "clamp_flag": 1,
+        "stretch_inputs": {
+          "step": 10,
+          "residue": 0,
+          "captured": 100,
+          "minimum": 50,
+          "low": 10,
+          "high": 100,
+          "requested": 2200,
+          "table_byte": 5,
+          "percent": 50
+        },
+        "rpm_word": 3200,
+        "applied_stretch": 308,
+        "backdown": 0,
+        "after_backdown": 308,
+        "optional_clamp_entered": true,
+        "timer_argument": 9843,
+        "final_stretch": 410
+      },
+      "write_events": [
+        {
+          "site": "0x6fa6",
+          "step": "pedal",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "pedal_release",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_0",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_1",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_2",
+          "value": 9843
+        },
+        {
+          "site": "0x6fa6",
+          "step": "settled_3",
+          "value": 9843
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Configuration bytes outside the image and peripheral readiness are supplied.",
+    "The startup continuation and full foreground cycles execute original code; the startup wait release is supplied.",
+    "Normal completed iQuad and SPI receive data are supplied. No physical bus, timer or pump is modeled.",
+    "The bounds require stable, intact ordinary writers and table values. Alternate stores, remap and interrupts remain scoped separately."
+  ]
+}

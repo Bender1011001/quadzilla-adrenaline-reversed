@@ -76,6 +76,53 @@ plain-memory status, not measured pulses, timer frequency or peripheral effects.
 The clamp is conditional on earlier gates and enable; it is not a universal
 bound on all timer requests.
 
+## Admission from ordinary settings and captured RPM
+
+In the exact image, byte `0x9DD4` initializes the extra clamp enable at
+`0x2006EC` to zero. The store-context census identifies the startup copy
+at `0x853C` as the only scoped writer with an overlapping destination.
+That copy site also implements the 44-byte configuration restore from
+`0x10FF00`. This gives startup an alternate source for the enable. The
+reviewed app handlers do not establish a setting for the byte. The saved
+block is outside the supplied image, so its installed value and origin
+remain open. [Store context](STORE_CONTEXT_COVERAGE.md) · [Configuration restore](CONFIG_CHANGE_PERSISTENCE_REVIEW.md)
+
+Eight original-byte schedules apply normal iQuad updates for AIDs 15, 9,
+85, 104 and 110, then admit one original RXB0 RPM record and one RXB1 pedal
+record through the original capture path. Two combinations of AID 85 and
+pedal data give stretch values 13 and 308 after the normal calculation.
+Across the eight schedules the original idle-timer helper at `0x6FA0`
+writes 48 RC values at `0x6FA6`.
+
+| Clamp flag after startup | Captured RPM word | Final stretch for the two input combinations | RC values |
+| ---: | ---: | --- | --- |
+| 0, from the image or accepted block | 3,200 | 13 and 308 | 315 and 7,395 |
+| 1, from the supplied accepted block | 3,199 | 13 and 308 | 315 and 7,395 |
+| 1, from the supplied accepted block | 3,200 | 410 for both | 9,843 for both |
+
+Under the scoped writers, the initialized stretch table at `0x200190`
+has 260 entries in 0–100. Its byte values stay unchanged across the replay.
+The known capture producer gives 0–100, and the AID 110 handler caps the
+minimum at 50. Replacing a table entry with `floor(minimum * capture / 100)`
+therefore still gives at most 100. When the gate percentage scales that
+value, its numerator factor is no larger than its divisor. The ramp is
+also at most 100. With AID 85 and the known defaults capped at 2,200,
+these products fit the firmware's 32-bit arithmetic, and the successive
+divisions keep applied stretch at or below 2,200. The known backdown is
+0–80 and only subtracts from that result. The 2,730 upper clamp cannot
+bind under those premises. The lower clamp can still raise an admitted
+nonzero request, as the original-code cases show.
+
+The scoped writer census also checks all 65 aligned words in the stretch
+table and the ordinary in-table staging footprint. The general staging
+cursor, alternate writers or remap, interrupt ordering and real timer
+status remain outside this bound. The replay supplies a stable idle TC0
+status and the startup wait release. Installed waveforms and pump behavior
+remain unmeasured. A fresh Binary Ninja decode covers 126 starts in the
+stretch, clamp and timer slices. It agrees with the byte-verified IDA
+export by span, including two constant-load pairs folded by IDA.
+[Replay and writer evidence](../audit/data/pump_stretch_admission.json) · [AID limits](REMAINING_AID_UPDATE_REVIEW.md#scalar-clamp-and-echo-contracts) · [Captured-percent producer](CAPTURE_PERCENT_CONTROL_REVIEW.md)
+
 ## Coverage and remaining full-analysis requirements
 
 All 19 previously unvisited main starts execute. Union across the initial
@@ -90,6 +137,7 @@ architecture/reference consolidation remain required. The full goal is active.
 
 ```sh
 python audit/tools/emulate_control_axis_clamps.py firmware_v2.8.4HF.bin --output audit/data/control_axis_clamps.json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_pump_stretch_admission.py firmware_v2.8.4HF.bin --output audit/data/pump_stretch_admission.json --json
 python -m unittest discover -s tests -t .
 ```
 

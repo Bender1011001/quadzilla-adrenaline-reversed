@@ -99,6 +99,13 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   seventh subsequent TC2 callback re-enables the source. The installed
   trigger route and time between these events remain unmeasured.
   [Trigger rearm](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#how-the-trigger-is-rearmed)
+- **A configuration byte can raise a small pump timer request at 3,200 RPM.**
+  The flag is zero in the image's defaults. With it set through a supplied
+  saved configuration block, two ordinary input combinations that produced
+  stretch values of 13 and 308 both produced 410 at a captured RPM word of
+  3,200. At 3,199 the original values were retained. The installed flag and
+  waveform remain unverified.
+  [Ordinary timer admission](CONTROL_AXIS_CLAMP_REVIEW.md#admission-from-ordinary-settings-and-captured-rpm)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100
