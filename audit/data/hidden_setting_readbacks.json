@@ -1,0 +1,146 @@
+{
+  "format": "quadzilla-hidden-setting-readbacks-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "aid": 10,
+      "before_working": [
+        0
+      ],
+      "after_working": [
+        20
+      ],
+      "response_address": "0x200bc5",
+      "before_reply": [
+        0
+      ],
+      "after_reply": [
+        0
+      ],
+      "scoped_response_store_sites": [
+        "0x5f46",
+        "0x8556"
+      ],
+      "downstream": {
+        "aid": 75,
+        "average_before": 1305,
+        "average_in_update_cycle": 1305,
+        "first_post_update_sample": 1325,
+        "average_after_first_new_sample": 1305,
+        "readback_after_32_new_samples": 1325
+      }
+    },
+    {
+      "aid": 64,
+      "before_working": [
+        0
+      ],
+      "after_working": [
+        1
+      ],
+      "response_address": "0x200b1c",
+      "before_reply": [
+        0
+      ],
+      "after_reply": [
+        0
+      ],
+      "scoped_response_store_sites": [
+        "0x5fe6",
+        "0x8556"
+      ],
+      "downstream": {
+        "aid": 181,
+        "ratio_before": 3,
+        "ratio_after": 0
+      }
+    },
+    {
+      "aid": 80,
+      "before_working": [
+        0,
+        0
+      ],
+      "after_working": [
+        3,
+        5
+      ],
+      "response_address": "0x200bde",
+      "before_reply": [
+        0,
+        0
+      ],
+      "after_reply": [
+        0,
+        0
+      ],
+      "scoped_response_store_sites": [
+        "0x5f56",
+        "0x5f5a",
+        "0x8556"
+      ],
+      "downstream": null
+    },
+    {
+      "aid": 82,
+      "before_working": [
+        0,
+        0
+      ],
+      "after_working": [
+        7,
+        9
+      ],
+      "response_address": "0x200be2",
+      "before_reply": [
+        0,
+        0
+      ],
+      "after_reply": [
+        0,
+        0
+      ],
+      "scoped_response_store_sites": [
+        "0x5f6a",
+        "0x5f6e",
+        "0x8556"
+      ],
+      "downstream": null
+    },
+    {
+      "aid": 151,
+      "before_working": [
+        0,
+        0
+      ],
+      "after_working": [
+        1,
+        291
+      ],
+      "response_address": "0x200be7",
+      "before_reply": [
+        0,
+        0,
+        0
+      ],
+      "after_reply": [
+        0,
+        0,
+        0
+      ],
+      "scoped_response_store_sites": [
+        "0x5f8c",
+        "0x5f96",
+        "0x5f9c",
+        "0x8556"
+      ],
+      "downstream": null
+    }
+  ],
+  "limits": [
+    "These IDs are absent from all bundled profiles. The host supplies complete received values for the module's ordinary frame path.",
+    "Original reset, receive, handler, control and response reader execute. No mobile tune activation or live traffic was performed.",
+    "AD4 samples and individual gates are supplied; the AID 181 accumulators are seeded to finite values.",
+    "General staging aliases, startup on installed flash, physical inputs and app readback behavior remain open."
+  ]
+}

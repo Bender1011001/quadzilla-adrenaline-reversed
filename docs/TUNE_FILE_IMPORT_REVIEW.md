@@ -29,6 +29,29 @@ The standard V2 Dodge Custom Tuning section lists 43 IDs. The V2.8.4HF applicati
 
 The QZTEST profile’s two additional IDs relative to standard V2 Dodge are AID 145 (AVG MPG reset) under Settings and AID 181 (Average MPG) under Sensors. Both take the default firmware update path in this image. The V2 4K profile lists AIDs 142 and 143 under Custom Tuning. Both also take the default update path in this exact image. Behavior in a different firmware build remains outside this result. [QZTEST profile](../vehicles/vehicle_qztest.json) · [V2 4K profile](../vehicles/vehicle_v2_dodge9802_4k.json) · [Dispatch audit](../audit/data/aid_validation_dispatch.json)
 
+## Working values and readback for the five unlisted IDs
+
+Five offline runs supply complete frames to the module's original receive
+path and then call its original response reader. Each setting changes its
+working fields. The corresponding response bytes retain the startup value
+in all five runs. The scoped response-store audit points to startup zero
+fill and the startup response mirror. These cases supply the frames in
+memory. The normal imported-tune activation path still selects AIDs from
+the vehicle profile.
+
+| ID | Working effect in the replay | Response evidence |
+| ---: | --- | --- |
+| 10 | Increases the AD4 sample by 20 beginning with the next ADC pass. The average used for AID 75 EGT goes from 1,305 to 1,325 after 32 gated updates at the supplied fixed ADC code. | AID 10 stays at its startup byte. ADC polling precedes setting ingest, so the first new sample is on the following cycle. |
+| 64 | Clears the two seeded accumulators. With the prior finite ratio at 3, the original AID 181 reader returns 0 after the update. | AID 64 stays at its startup byte. The QZTEST profile labels AID 181 **Average MPG**. |
+| 80 and 82 | Replace each pair of working bytes. | Both pairs retain their startup responses. A later control consumer remains unconfirmed. |
+| 151 | Updates one byte and a halfword in working storage. | The response retains the startup bytes. The separate startup mirror review also documents a byte overwrite. |
+
+The AD4 samples and averaging gates are supplied. The AID 181 example uses
+seeded finite accumulator inputs. The results establish local software
+effects and readback behavior under those conditions. Sensor calibration,
+installed flash contents and other response writers need separate evidence.
+[Original receive and readback evidence](../audit/data/hidden_setting_readbacks.json) · [Startup mirror](INITIAL_STATE_CONFIG_REVIEW.md)
+
 ## Check the evidence offline
 
 The Android package reports `com.quadzillapower.iQuad`, version name `2.1.0`, version code `80`. The inspected APK has SHA-256 `aaa74676736ed016e3f698893b7cfa926b247ae2070a6eab4d57e9d03b6da54a`. Firmware evidence uses the separate V2.8.4HF image identified on the [start page](../README.md).
@@ -40,6 +63,7 @@ aapt dump badging iquad-2.1.0.apk
 apktool d -r iquad-2.1.0.apk -o iquad-2.1.0-decoded
 python tools/aid_lookup.py 10
 python tools/aid_lookup.py 85 --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_hidden_setting_readbacks.py firmware_v2.8.4HF.bin --output audit/data/hidden_setting_readbacks.json --json
 ```
 
 The APK was inspected statically. The firmware handler evidence comes from instruction traces and controlled original-byte execution. No tune was imported, sent or applied during this review. Other iQuad versions and physical delivery remain unverified.
