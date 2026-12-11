@@ -1,0 +1,241 @@
+{
+  "format": "quadzilla-high-idle-timer-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "setting_enabled": false,
+      "expiry_stores": [],
+      "steps": [
+        {
+          "step": "after_setting",
+          "foreground_step": 4,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "one_callback_before_threshold",
+          "foreground_step": 5,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "first_control_after_threshold",
+          "foreground_step": 6,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "rpm_capture_after_threshold",
+          "foreground_step": 9,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "after_output_cycle",
+          "foreground_step": 13,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "nonzero_pedal",
+          "foreground_step": 16,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 0,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        }
+      ],
+      "txb2": []
+    },
+    {
+      "setting_enabled": true,
+      "expiry_stores": [
+        {
+          "index": 10002,
+          "site": "0x6e8a",
+          "value": "0x1"
+        }
+      ],
+      "steps": [
+        {
+          "step": "after_setting",
+          "foreground_step": 4,
+          "state": 1,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 10000,
+          "timer_count": 0,
+          "timer_event": 0,
+          "timer_active": 1,
+          "timer_reset": 1,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "one_callback_before_threshold",
+          "foreground_step": 5,
+          "state": 1,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 10000,
+          "timer_count": 10001,
+          "timer_event": 0,
+          "timer_active": 1,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "first_control_after_threshold",
+          "foreground_step": 6,
+          "state": 3,
+          "active": 0,
+          "fresh": 1,
+          "timer_limit": 10000,
+          "timer_count": 10002,
+          "timer_event": 1,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 0,
+          "previous_delta": 0,
+          "fuel_word": 1800,
+          "new_accumulator_returns": []
+        },
+        {
+          "step": "rpm_capture_after_threshold",
+          "foreground_step": 9,
+          "state": 3,
+          "active": 1,
+          "fresh": 0,
+          "timer_limit": 10000,
+          "timer_count": 10002,
+          "timer_event": 1,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 410,
+          "previous_delta": 400,
+          "fuel_word": 2210,
+          "new_accumulator_returns": [
+            410,
+            410,
+            410
+          ]
+        },
+        {
+          "step": "after_output_cycle",
+          "foreground_step": 13,
+          "state": 3,
+          "active": 1,
+          "fresh": 0,
+          "timer_limit": 10000,
+          "timer_count": 10002,
+          "timer_event": 1,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 410,
+          "previous_delta": 400,
+          "fuel_word": 2210,
+          "new_accumulator_returns": [
+            410,
+            410,
+            410,
+            410
+          ]
+        },
+        {
+          "step": "nonzero_pedal",
+          "foreground_step": 16,
+          "state": 0,
+          "active": 0,
+          "fresh": 0,
+          "timer_limit": 10000,
+          "timer_count": 10002,
+          "timer_event": 1,
+          "timer_active": 0,
+          "timer_reset": 0,
+          "accumulator": 410,
+          "previous_delta": 400,
+          "fuel_word": 1800,
+          "new_accumulator_returns": [
+            410
+          ]
+        }
+      ],
+      "txb2": [
+        {
+          "foreground_step": 10,
+          "site": "0x6b82",
+          "d0_d1_word": 2210,
+          "value": "45a2081122dc05800c"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Ordinary completed settings and SPI data, readiness and timer arrivals are supplied in memory.",
+    "Original reset, foreground, expiry IRQ and SPI staging instructions execute.",
+    "CAN delivery, elapsed delay, pump and engine response are unmeasured."
+  ]
+}
