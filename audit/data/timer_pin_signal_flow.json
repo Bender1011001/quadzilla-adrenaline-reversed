@@ -1,0 +1,294 @@
+{
+  "format": "quadzilla-timer-pin-signal-flow-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "channels": [
+    {
+      "channel": 0,
+      "setup_writes": {
+        "cmr": {
+          "site": "0x6fd6",
+          "address": "0xfffa0004",
+          "size": 4,
+          "value": "0x980c0"
+        },
+        "rc": {
+          "site": "0x7018",
+          "address": "0xfffa001c",
+          "size": 4,
+          "value": "0x1b"
+        },
+        "ier": {
+          "site": "0x6ff6",
+          "address": "0xfffa0024",
+          "size": 4,
+          "value": "0x10"
+        },
+        "ccr": {
+          "site": "0x701e",
+          "address": "0xfffa0000",
+          "size": 4,
+          "value": "0x5"
+        },
+        "ra": {
+          "site": "0x7006",
+          "address": "0xfffa0014",
+          "size": 4,
+          "value": "0x3"
+        }
+      },
+      "mode": {
+        "clock_selector": 0,
+        "waveform": true,
+        "count_mode": 0,
+        "stop_at_rc": true,
+        "disable_at_rc": true,
+        "ra_action": 1,
+        "rc_action": 2,
+        "software_trigger_action": 0,
+        "external_event_edge": 0,
+        "external_trigger_enabled": false
+      },
+      "tioa_pin": "PA0",
+      "tioa_routed_to_pad": true
+    },
+    {
+      "channel": 1,
+      "setup_writes": {
+        "cmr": {
+          "site": "0x702e",
+          "address": "0xfffa0044",
+          "size": 4,
+          "value": "0x980c0"
+        },
+        "rc": {
+          "site": "0x706a",
+          "address": "0xfffa005c",
+          "size": 4,
+          "value": "0x1b"
+        },
+        "ier": {
+          "site": "0x704c",
+          "address": "0xfffa0064",
+          "size": 4,
+          "value": "0x10"
+        },
+        "ccr": {
+          "site": "0x7070",
+          "address": "0xfffa0040",
+          "size": 4,
+          "value": "0x5"
+        },
+        "ra": {
+          "site": "0x7058",
+          "address": "0xfffa0054",
+          "size": 4,
+          "value": "0x3"
+        }
+      },
+      "mode": {
+        "clock_selector": 0,
+        "waveform": true,
+        "count_mode": 0,
+        "stop_at_rc": true,
+        "disable_at_rc": true,
+        "ra_action": 1,
+        "rc_action": 2,
+        "software_trigger_action": 0,
+        "external_event_edge": 0,
+        "external_trigger_enabled": false
+      },
+      "tioa_pin": "PA15",
+      "tioa_routed_to_pad": true
+    },
+    {
+      "channel": 2,
+      "setup_writes": {
+        "cmr": {
+          "site": "0x7084",
+          "address": "0xfffa0084",
+          "size": 4,
+          "value": "0xc000"
+        },
+        "rc": {
+          "site": "0x70aa",
+          "address": "0xfffa009c",
+          "size": 4,
+          "value": "0x963"
+        },
+        "ier": {
+          "site": "0x709e",
+          "address": "0xfffa00a4",
+          "size": 4,
+          "value": "0x10"
+        },
+        "ccr": {
+          "site": "0x70ba",
+          "address": "0xfffa0080",
+          "size": 4,
+          "value": "0x4"
+        }
+      },
+      "mode": {
+        "clock_selector": 0,
+        "waveform": true,
+        "count_mode": 2,
+        "stop_at_rc": false,
+        "disable_at_rc": false,
+        "ra_action": 0,
+        "rc_action": 0,
+        "software_trigger_action": 0,
+        "external_event_edge": 0,
+        "external_trigger_enabled": false
+      },
+      "tioa_pin": "PA26",
+      "tioa_routed_to_pad": false
+    }
+  ],
+  "pa30_trigger_writes": [
+    {
+      "site": "0x746c",
+      "address": "0xfffa0040",
+      "size": 4,
+      "value": "0x5"
+    },
+    {
+      "site": "0x7470",
+      "address": "0xfffa0000",
+      "size": 4,
+      "value": "0x5"
+    }
+  ],
+  "clock_cases": [
+    {
+      "assumed_crystal_hz": 18400000,
+      "tc_clock_hz": 23985714.286,
+      "tc0_tc1_initial_high_us": 1.000596,
+      "tc2_compare_interval_us": 100.184634
+    },
+    {
+      "assumed_crystal_hz": 18432000,
+      "tc_clock_hz": 24027428.571,
+      "tc0_tc1_initial_high_us": 0.998858,
+      "tc2_compare_interval_us": 100.010702
+    }
+  ],
+  "timer_to_crystal_ratio": "73/56",
+  "control_probes": [
+    {
+      "inputs": {
+        "table_byte": 100,
+        "backdown": 0,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 0,
+        "telemetry": 100,
+        "selector_limit": 100
+      },
+      "r6": 1700,
+      "rc_bus_value": "0x9f63",
+      "rc_low_16": 40803,
+      "write_observed": true,
+      "high_ticks_if_triggered": 40800
+    },
+    {
+      "inputs": {
+        "table_byte": 100,
+        "backdown": 80,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 0,
+        "telemetry": 100,
+        "selector_limit": 100
+      },
+      "r6": 340,
+      "rc_bus_value": "0x1fe3",
+      "rc_low_16": 8163,
+      "write_observed": true,
+      "high_ticks_if_triggered": 8160
+    },
+    {
+      "inputs": {
+        "table_byte": 100,
+        "backdown": 0,
+        "tc_clock_enabled": 1,
+        "clamp_enabled": 0,
+        "telemetry": 100,
+        "selector_limit": 100
+      },
+      "r6": 1700,
+      "rc_bus_value": "0x9f63",
+      "rc_low_16": 40803,
+      "write_observed": false,
+      "high_ticks_if_triggered": null
+    },
+    {
+      "inputs": {
+        "table_byte": 100,
+        "backdown": 0,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 0,
+        "telemetry": 100,
+        "selector_limit": 0
+      },
+      "r6": 1700,
+      "rc_bus_value": "0x9f63",
+      "rc_low_16": 40803,
+      "write_observed": false,
+      "high_ticks_if_triggered": null
+    },
+    {
+      "inputs": {
+        "table_byte": 140,
+        "backdown": 0,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 0,
+        "telemetry": 100,
+        "selector_limit": 100
+      },
+      "r6": 42947700,
+      "rc_bus_value": "0x3d6feae3",
+      "rc_low_16": 60131,
+      "write_observed": true,
+      "high_ticks_if_triggered": 60128
+    },
+    {
+      "inputs": {
+        "table_byte": 140,
+        "backdown": 0,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 1,
+        "telemetry": 100,
+        "selector_limit": 100
+      },
+      "r6": 42947700,
+      "rc_bus_value": "0x3d6feae3",
+      "rc_low_16": 60131,
+      "write_observed": true,
+      "high_ticks_if_triggered": 60128
+    },
+    {
+      "inputs": {
+        "table_byte": 140,
+        "backdown": 0,
+        "tc_clock_enabled": 0,
+        "clamp_enabled": 1,
+        "telemetry": 3200,
+        "selector_limit": 100
+      },
+      "r6": 2730,
+      "rc_bus_value": "0xfff3",
+      "rc_low_16": 65523,
+      "write_observed": true,
+      "high_ticks_if_triggered": 65520
+    }
+  ],
+  "tc1_callback_compare_write": {
+    "site": "0x6c7c",
+    "address": "0xfffa005c",
+    "size": 4,
+    "value": "0x2583"
+  },
+  "limits": [
+    "Datasheet interpretation of exact setup writes and selected control paths",
+    "Pulse estimates assume uninterrupted counting through RA and RC with unchanged setup",
+    "MCU pad selection does not identify an external board net or pump waveform"
+  ]
+}

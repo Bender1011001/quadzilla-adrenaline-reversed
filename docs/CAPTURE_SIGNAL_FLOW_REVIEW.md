@@ -34,8 +34,10 @@ It scales D6–D7 as `floor(1125 × W / 10000) − 460` into `0x2005FC`.
 AID 3 **Fuel Temp** adds 40, floors a signed-negative result at zero, then
 keeps the low byte. The physical encoding and sending controller for that
 prefix remain open. The extended comparison `0x1A5AA5A5` can set latch
-`0x2005DD`. Its reader at `0x74C4` is identified. The role of that message
-on a vehicle remains open. [Capture parser](CAPTURE_PARSER_REVIEW.md) · [Latch reader](FINAL_BASELINE_ENTRIES_REVIEW.md)
+`0x2005DD`. The main dispatcher calls `0x74C4` to test this latch together
+with `0x200791`, a byte sampled from the PA17 startup pin. The result can
+change the main state or cycle path. The role of that message and pin level
+on a vehicle remains open. [Capture parser](CAPTURE_PARSER_REVIEW.md) · [Latch reader](FINAL_BASELINE_ENTRIES_REVIEW.md) · [PIO setup](PIO_INTERRUPT_REVIEW.md#direct-setup-sequence-at-0x74e8)
 
 RXB0 has a different path. Initialization configures standard filters
 `0x7FF` and `0x100`, with rollover disabled. The parser receives only

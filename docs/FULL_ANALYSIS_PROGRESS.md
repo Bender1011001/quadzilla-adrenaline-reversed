@@ -72,6 +72,12 @@ sender, receiver, pin routing and physical behavior
 remain open. See the [truck integration notes](VEHICLE_INTEGRATION.md) for
 the 2000 factory wiring evidence.
 
+The [timer pin review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) resolves the MCU
+side of the stretch waveform. It identifies the PA0 and PA15 hardware
+outputs, the PA30 software trigger path, and the timing implied by the
+timer registers under two provisional oscillator values. The board and
+harness routes, actual IRQ timing and measured pulse widths remain open.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,

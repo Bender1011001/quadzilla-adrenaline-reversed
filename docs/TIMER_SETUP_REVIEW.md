@@ -37,7 +37,8 @@ The startup copy initializes SRAM pointers from these exact image locations:
 
 The initializer writes TC_BCR=`0` and TC_BMR=`0x15`. For each channel it writes
 the PMC_PCER mask, a TC_CCR disable command (`2`), mode, an AIC disable command,
-the vector, source mode, pending clear and enable commands, and TC_IDR=`0x10`.
+the vector, source mode, pending clear and enable commands, and TC_IER=`0x10`
+(RC compare). TC_IER is at offset `0x24`. TC_IDR is at `0x28`.
 The ordered instruction sites and values are retained in the execution artifact.
 
 | Channel | PMC_PCER / AIC mask | TC_CMR | AIC vector / source mode | Conditional compare writes | Final TC_CCR commands |
@@ -63,13 +64,13 @@ of the value a real counter returns after a disable command.
 ## Scope of inference
 
 These are exact source-byte pointer values, instruction paths and bus-write
-values. PMC, AIC and TC registers in the harness are plain memory: command
+values. PMC, AIC and TC registers in the harness are plain memory. Command
 registers have no device side effects, status bits are supplied, and no timer
-ticks. AIC source enable state, output pins, pulse width, clock rate, interrupt
-timing and engine behavior remain unverified. The mode register words are
-reported without claiming a board-level waveform. The current review also
-does not determine the role of the longer `0x6C94` callback; that entry has a
-separate [bounded account](TC2_CALLBACK_REVIEW.md).
+ticks. The [timer pin review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) identifies
+the selected MCU pads and calculates conditional timing from the mode and
+clock registers. Board waveforms, real IRQ timing and engine behavior
+remain unmeasured. The longer `0x6C94` callback has a separate
+[bounded account](TC2_CALLBACK_REVIEW.md).
 
 ## Reproduction
 
