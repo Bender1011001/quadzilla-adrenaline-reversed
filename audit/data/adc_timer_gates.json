@@ -1,0 +1,455 @@
+{
+  "format": "quadzilla-adc-timer-gates-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "supplied_adc_codes": {
+    "3": 670,
+    "4": 500,
+    "5": 640,
+    "6": 200,
+    "7": 400
+  },
+  "state_after_startup": {
+    "callback_counter": 0,
+    "active": 1,
+    "reset": 1,
+    "gates": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pending_channel_mask": 248,
+    "averages_ad4_through_ad7": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "callback_steps": [
+    {
+      "site": "0x6c94",
+      "callback_number_in_step": 32,
+      "gate_stores": [],
+      "callback_counter": 32,
+      "active": 1,
+      "reset": 0,
+      "gates": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pending_channel_mask": 248,
+      "averages_ad4_through_ad7": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "site": "0x6c94",
+      "callback_number_in_step": 1,
+      "gate_stores": [
+        {
+          "site": "0x6d78",
+          "address": "0x200721",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7a",
+          "address": "0x200722",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7c",
+          "address": "0x200723",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7e",
+          "address": "0x200724",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        }
+      ],
+      "callback_counter": 33,
+      "active": 1,
+      "reset": 0,
+      "gates": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pending_channel_mask": 248,
+      "averages_ad4_through_ad7": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "site": "0x6c94",
+      "callback_number_in_step": 1,
+      "gate_stores": [
+        {
+          "site": "0x6d78",
+          "address": "0x200721",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7a",
+          "address": "0x200722",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7c",
+          "address": "0x200723",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6d7e",
+          "address": "0x200724",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        }
+      ],
+      "callback_counter": 34,
+      "active": 1,
+      "reset": 0,
+      "gates": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pending_channel_mask": 248,
+      "averages_ad4_through_ad7": [
+        40,
+        0,
+        0,
+        4
+      ]
+    }
+  ],
+  "foreground_cycles": [
+    {
+      "supplied_adc_status": "0xf8",
+      "before": {
+        "callback_counter": 32,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "callback_counter": 32,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "average_writes": [],
+      "adc_start_writes": [
+        {
+          "site": "0x42fa",
+          "address": "0xfffd8000",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "supplied_adc_status": "0xf8",
+      "before": {
+        "callback_counter": 33,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "callback_counter": 33,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          40,
+          0,
+          0,
+          4
+        ]
+      },
+      "average_writes": [
+        {
+          "site": "0x425e",
+          "address": "0x2008a8",
+          "size": 4,
+          "value": "0x28",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x4288",
+          "address": "0x2008a4",
+          "size": 4,
+          "value": "0x0",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x42b4",
+          "address": "0x2008b0",
+          "size": 4,
+          "value": "0x0",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x42e0",
+          "address": "0x2008ac",
+          "size": 4,
+          "value": "0x4",
+          "mode_control": "0x33"
+        }
+      ],
+      "adc_start_writes": [
+        {
+          "site": "0x42fa",
+          "address": "0xfffd8000",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "supplied_adc_status": "0xf8",
+      "before": {
+        "callback_counter": 33,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          40,
+          0,
+          0,
+          4
+        ]
+      },
+      "after": {
+        "callback_counter": 33,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          40,
+          0,
+          0,
+          4
+        ]
+      },
+      "average_writes": [],
+      "adc_start_writes": [
+        {
+          "site": "0x42fa",
+          "address": "0xfffd8000",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "supplied_adc_status": "0x10",
+      "before": {
+        "callback_counter": 34,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          40,
+          0,
+          0,
+          4
+        ]
+      },
+      "after": {
+        "callback_counter": 34,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "pending_channel_mask": 232,
+        "averages_ad4_through_ad7": [
+          81,
+          0,
+          0,
+          4
+        ]
+      },
+      "average_writes": [
+        {
+          "site": "0x425e",
+          "address": "0x2008a8",
+          "size": 4,
+          "value": "0x51",
+          "mode_control": "0x33"
+        }
+      ],
+      "adc_start_writes": []
+    },
+    {
+      "supplied_adc_status": "0xe8",
+      "before": {
+        "callback_counter": 34,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "pending_channel_mask": 232,
+        "averages_ad4_through_ad7": [
+          81,
+          0,
+          0,
+          4
+        ]
+      },
+      "after": {
+        "callback_counter": 34,
+        "active": 1,
+        "reset": 0,
+        "gates": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pending_channel_mask": 248,
+        "averages_ad4_through_ad7": [
+          81,
+          1,
+          0,
+          9
+        ]
+      },
+      "average_writes": [
+        {
+          "site": "0x4288",
+          "address": "0x2008a4",
+          "size": 4,
+          "value": "0x1",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x42b4",
+          "address": "0x2008b0",
+          "size": 4,
+          "value": "0x0",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x42e0",
+          "address": "0x2008ac",
+          "size": 4,
+          "value": "0x9",
+          "mode_control": "0x33"
+        }
+      ],
+      "adc_start_writes": [
+        {
+          "site": "0x42fa",
+          "address": "0xfffd8000",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Original ADC initialization and complete control cycles execute, with supplied ADC ready bits and samples.",
+    "The harness supplies TC2 exception entry and the AIC vector value. It does not set ADC averaging gates.",
+    "No physical ADC sampling cadence, waveform, input voltage, IRQ nesting or concurrent producer is modeled."
+  ]
+}

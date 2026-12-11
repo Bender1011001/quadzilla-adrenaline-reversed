@@ -103,7 +103,11 @@ The [vehicle sensor review](VEHICLE_SENSOR_SOURCES_REVIEW.md) links four
 analog channels to gauge responses, connects AD4 to EGT backdown, and
 demonstrates why the AD3 selection byte affects both the boost lookup and
 oil-pressure filtering. Eight original cycles check those source paths with
-supplied ADC values. Sensor wiring and calibration remain open.
+supplied ADC values. The [ADC scheduling replay](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
+joins the original TC2 gate writes to five whole control cycles. After
+the initial callback threshold, the next callback can rearm gates
+that the foreground consumed. ADC conversion cadence, sensor wiring
+and calibration remain open.
 
 The [cooldown review](TURBO_TIMER_STATE_REVIEW.md) joins AID 152, the state
 dispatcher, the TC2 counter and the PA24 commands. Fourteen bounded runs
