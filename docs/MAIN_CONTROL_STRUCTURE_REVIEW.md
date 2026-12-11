@@ -74,7 +74,8 @@ offset `0x20`; if bit 16 is clear, it writes R1 to RC at offset `0x1C` and
 returns 1. If bit 16 is set, it does not write RC and returns 0. The
 [SAM7S datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc6175.pdf)
 identifies bit 16 as `CLKSTA` and defines the RC field in bits 0–15. The
-emulator records the 32-bit bus value; it is not a timer waveform model.
+emulator records the 32-bit bus value. The [timer pin review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
+derives the conditional waveform at the selected MCU pad from the setup registers.
 
 | Synthetic case | R6 after backdown/clamp | 32-bit value presented to RC | Observed write |
 |---|---:|---:|---|

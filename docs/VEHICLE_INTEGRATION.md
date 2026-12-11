@@ -12,7 +12,7 @@ board routing and installed behavior need their own evidence.
 | Truck system | What the evidence shows | What is still open |
 | --- | --- | --- |
 | Data link | The harness connects to the truck's data-link connector. The firmware uses SPI to configure an MCP2515-compatible CAN controller, request records, service two receive buffers and update a transmit buffer. The reported U2 marking supports the controller identification. The provisional 16 MHz crystal yields a configured 250 kbit/s. Seven requested PGNs have corresponding receive comparisons, with separate speed and pedal paths. [CAN controller review](SPI_CAN_CONTROLLER_REVIEW.md) · [Signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) | Physical net routing, actual rate, which controller supplies each record, and how the receiving controller uses the outgoing data. |
-| VP44 pump | The installation guide shows a separate pump-wire tap. The image traces the maximum-stretch setting through working memory, backdown, and a conditional write to TC0's compare register. [Timer path](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice) | The connection from TC0 to the harness wire, what the pump sees electrically, and the actual relationship between the compare value and a pump pulse. |
+| VP44 pump | The installation guide shows a separate pump-wire tap. The image traces the maximum-stretch setting through backdown and a conditional TC0 compare write. The firmware routes TC0 to PA0 and a second timer output to PA15. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) | Which MCU signals reach the harness, the role of the second output and what the pump sees electrically. |
 | MAP and analog signals | The MAP adapter connects between the factory harness and the MAP sensor. The image has an ADC path with lookup tables, offsets and moving averages. The owner reports a thermocouple amplifier and several analog ICs on the board. [ADC pipeline](ADC_PIPELINE_REVIEW.md) · [Board inventory](BOARD_V2_2_COMPONENTS.md) | Which MCU pins and ADC channels correspond to each signal, what the MAP adapter changes at the ECM input, and how the analog circuits are calibrated. |
 | Ignition and main power | The installation guide shows separate main battery and switched ignition feeds. The owner reports unwanted key-on power that stops when only the module is unplugged. The symptom persisted after a MOSFET replacement. [Quadzilla installation guide, pages 2 and 8–9](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf) | The conductive path, failed component and connection to any charging or jump-start event. These are electrical questions independent of the image audit. |
 
@@ -56,9 +56,10 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   AID 85 clamps the requested value in the handler. The control routine later
   applies a stretch calculation and backdown. Its optional clamp requires
   two conditions, and the timer helper writes RC only when the channel clock
-  status bit reads clear. The bus value in an emulator establishes the write,
-  while physical pulse width still needs clock and pin evidence.
-  [Control range and timer gates](CONTROL_AXIS_CLAMP_REVIEW.md#directed-optional-timer-clamp) · [SAM7S datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc6175.pdf)
+  status bit reads clear. The mode and clock settings imply roughly one
+  microsecond per unit of the final stretch value at PA0, when the timer is
+  triggered and the compare value fits. Board routing and pump pulse width
+  remain open. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100

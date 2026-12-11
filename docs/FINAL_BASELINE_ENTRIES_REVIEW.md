@@ -41,9 +41,11 @@ IDA misdecodes the `FFFF` halfword at `0x74C2` together with the first Thumb
 instruction at `0x74C4` as a NEON opcode; this ARM7TDMI image cannot execute
 that interpretation. IDA also decodes the first literal word as two apparent
 instructions. The explicit Thumb decode and the literal-address arithmetic
-resolve those boundaries. No direct caller or literal function pointer to
-`0x74C5` was identified in this image, so service reachability and the
-physical meaning of these two bytes remain open.
+resolve those boundaries. The later [direct-transfer audit](../audit/data/execution_discovery_audit.json)
+identifies calls at `0x7934` and `0x79B8` in the main dispatcher. There,
+the conjunction participates in the mode and cycle selection. Installed
+reachability depends on the state and input values. The physical meaning
+of the inputs remains open. [Main dispatcher](MAIN_LOOP_STATE_REVIEW.md#dispatcher-and-state-bytes)
 
 ## `0xB114`: source of the SRAM flash-ready helper
 

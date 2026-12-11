@@ -1,0 +1,69 @@
+# From the stretch calculation to the MCU timer pins
+
+V2.8.4HF configures two timer outputs at the MCU. TC0 drives PA0 and TC1
+drives PA15 through the SAM7S64 peripheral multiplexer. The module can start
+both channels from the same PA30 input callback. Main control writes the
+calculated stretch compare value to TC0. The PCB and harness routes between
+these pins and the VP44 remain open.
+[Atmel SAM7S64 pin map, table 10-3](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=35)
+
+## Which pin does what
+
+| Pin or channel | Original code and register behavior |
+| --- | --- |
+| **PA30** | Startup configures it as a GPIO input and enables its input-change interrupt. Callback `0x7448` checks that PA30 reads low and byte `0x200788` is nonzero. If `0x200789` is also nonzero, it writes the enable-and-trigger command to TC1 at `0x746C`. It then sends the command to TC0 at `0x7470` and masks and clears the PIO interrupt source. |
+| **PA0 / TC0 TIOA0** | PIO_BSR and PIO_PDR route peripheral B to PA0. Main control writes a new RC through `0x6FA0` when its control gates pass and TC0's `CLKSTA` reads clear. It publishes the admitted-write flag to `0x200788` at `0x53B0`. The PA30 callback can later use the flag to start the timer. The initializer has its own start command. |
+| **PA15 / TC1 TIOA1** | The setup similarly routes peripheral B to PA15. The optional clamp branch publishes its flag to `0x200789` at `0x53A8`. The PA30 callback can then command TC1 before TC0. The TC1 completion callback disables the counter and conditionally writes `0x2583` to its RC. The second waveform's board load and purpose remain open. |
+| **TC2** | The setup uses an internal clock and resets the counter on each RC compare. It leaves both TIOA compare actions disabled and does not hand PA26, the TIOA2 pad, to the timer. Its RC compare interrupt runs the reviewed software service callback. |
+
+The PIO setup writes B-select mask `0x00088001` and handoff mask
+`0x0008F861`. Both include bits 0 and 15. The GPIO setup leaves PA30 under
+PIO control and enables its interrupt. The [pin setup](PIO_INTERRUPT_REVIEW.md#direct-setup-sequence-at-0x74e8),
+[control flags](CONTROL_RESPONSE_ARITHMETIC_REVIEW.md) and
+[timer callback](TC2_CALLBACK_REVIEW.md) reviews record the original-byte evidence.
+
+## What the compare value means
+
+TC0 and TC1 both use `TC_CMR = 0x000980C0`. That selects waveform mode,
+up counting, the internal `MCK/2` clock, no external event, set TIOA
+on the RA compare and clear it on RC. The RC compare stops and disables
+the clock. A software trigger resets and starts the counter without directly
+changing TIOA. With RA at 3, RC greater than 3 and no intervening event,
+TIOA goes high at count 3 and low at RC. The startup RC value of 27
+therefore gives 24 high ticks. [Atmel clock assignment](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=447) · [Atmel waveform mode, §33.6.5](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=469)
+
+Main control calculates `24 × R6 + 3` for TC0. The RC field uses the low
+16 bits. When the result fits, subtracting RA from RC leaves exactly 24
+ticks per unit of R6. The two provisional MCU crystal interpretations
+(18.400 MHz and 18.432 MHz) imply a timer clock of 23.986–24.027 MHz.
+Each R6 unit is therefore approximately one microsecond at the MCU in the
+uninterrupted, admitted and triggered case. An original control probe with
+R6 = 1,700 writes RC = 40,803, giving a calculated 40,800 high ticks, about
+1.70 ms. A separate probe reaches the optional cap at R6 = 2,730, with
+RC = 65,523 inside the hardware's 16-bit field. The connector pulse and
+any changes through the board's output circuitry remain unmeasured.
+[Clock derivation](STARTUP_VECTOR_CLOCK_REVIEW.md) · [Original TC0 probes](../audit/data/control_timer_tail_emulation.json) · [Atmel TC_RC register](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=475)
+
+If TC1's conditional callback write to `0x2583` takes effect and a later
+trigger runs that count, the same arithmetic gives 9,600 high ticks on
+PA15, approximately 400 µs. The code does not establish what the board
+does with PA15. [TC1 callback results](../audit/data/timer_setup_emulation.json)
+
+The distinct TC2 mode `0xC000` uses the same provisional clock with
+RC `0x963` (2,403 ticks), which implies a hardware compare period of
+100.01–100.18 µs. Actual ISR invocation and time spent in it depend on
+interrupt delivery, masking and priorities.
+[Timer setup](TIMER_SETUP_REVIEW.md) · [TC2 callback](TC2_CALLBACK_REVIEW.md)
+
+## Reproduce the evidence
+
+```sh
+python audit/tools/audit_timer_pin_signal_flow.py firmware_v2.8.4HF.bin --output audit/data/timer_pin_signal_flow.json --json
+```
+
+The [artifact](../audit/data/timer_pin_signal_flow.json) joins the source-bound
+timer, PIO, startup and control evidence. It records setup instructions,
+register values, the pin multiplexer, two conditional clock calculations and
+seven previous control probes. The calculations use the published peripheral
+rules. The prior emulators record CPU stores to register memory. Physical
+pulses and the meaning of PA30's signal require board evidence.
