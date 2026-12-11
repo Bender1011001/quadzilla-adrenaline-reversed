@@ -65,6 +65,12 @@ TC1 and TC0 startup commands and then acknowledges the IRQ. Interrupt
 nesting, delivery time and maximum stack use still require independent
 evidence. [AIC vector installation](AIC_VECTOR_INSTALLATION_REVIEW.md) · [PA30 and timer path](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
 
+The [nested TC0 and TC2 replay](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#when-tc0-completes-during-a-tc2-callback)
+checks two selected preemptions. The original wrappers restore both frames
+with inner-before-outer acknowledgement. The host supplies interrupt
+arbitration and arrival. These two schedules do not establish total stack
+use in service.
+
 ## Reproduce
 
 A fresh Binary Ninja ARM decode has 41 instruction starts across the
