@@ -46,28 +46,10 @@ tracing the analog interfaces. Assigning any of their pins to a sensor,
 pump signal, ADC channel or control output requires connectivity evidence.
 Do not infer a schematic from proximity alone.
 
-## Most useful next observations
+## Hardware observations pending
 
-The owner's subsequent crystal reading distinguishes the apparent 16 MHz
-package beside U2 from the apparent 18.4 MHz MCU-side package. Use 16 MHz
-provisionally for the [firmware CAN timing calculation](SPI_CAN_CONTROLLER_REVIEW.md#conditional-can-bit-timing),
-with the oscillator assumption explicit. Proximity and a marking are not a
-continuity test or frequency measurement. `EC` and `AEN F` may be manufacturer
-or production identifiers; no manufacturer/date-code interpretation is established.
-
-1. Preserve clear photographs of both board faces, revision text, IC markings
-   and connector orientation, including U3, U7, U11 and both crystal packages.
-2. With the board unpowered, establish continuity from MCU SPI pins to U2,
-   U2 to the tentative U3, and U3 to connector pins. Record actual pin numbers
-   and measured connections rather than assumed signal names.
-3. Identify which device each crystal connects to before using its frequency
-   to calculate MCU clocks or CAN bit timing. Y1's tentative marking cannot
-   establish the MCP2515 oscillator frequency.
-4. Trace U8's output and U9/U10/U7 channels toward the MCU and connectors;
-   record resistor networks and measured values where accessible.
-5. Establish the installed firmware version through the existing normal
-   interface, then plan passive captures of normal startup and operation.
-
-No power, programming, traffic injection or board modification was performed
-to create this inventory. Input power pins and test-point voltages remain
-unverified; this document is not a bench wiring guide.
+The possible 16 MHz crystal beside U2 and the MCU-side 18.4 marking are
+separate clock clues. The oscillator assignments, actual frequencies,
+input power pins and board routes still require direct evidence. The
+[hardware checklist](HARDWARE_VALIDATION.md#unpowered-board) lists what
+to record for each hypothesis.
