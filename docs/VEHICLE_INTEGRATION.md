@@ -78,14 +78,15 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   with a zero-filled filter, the replay produced an ECO buffer value of 312.
   The value's physical units and how iQuad displays it remain unverified.
   [ECO fallback replay](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
-- **Startup can conditionally replace part of a control lookup table.**
-  When the original vector comparison takes the different branch, its
-  scratch writes overlap the first 128 bytes of the scalar table. Later
-  controlled scalar calls read the replaced bytes. A separate startup
-  replay observes that the new contents survive through the first control
-  cycle under its supplied state. The installed branch, later lookup
-  conditions and effect on the truck remain open.
-  [Window and scalar evidence](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers) · [Startup lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md)
+- **A startup comparison can change the CAN timing field.** One branch
+  overwrites the first 128 bytes of a control table. With the same later
+  settings and captured inputs, the replay selects the same table cell but
+  stages timing bytes `25 08` or `BF 07` in D4–D5 of the configured
+  `0x100` CAN frame. Earlier in the replay, iQuad's timing response buffer
+  holds the same captured value even while the computed words differ. The
+  branch taken on a real board and the receiving controller's behavior
+  remain unverified.
+  [Startup-to-CAN replay](STARTUP_SCALAR_OUTPUT_REVIEW.md)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100

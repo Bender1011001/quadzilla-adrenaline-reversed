@@ -18,8 +18,7 @@ MILESTONES = {0x77DE: 'after_vector_maintenance', 0x77E8: 'after_security_helper
               0x78E4: 'dispatcher', 0x50F0: 'first_control', 0x4D38: 'scalar_entry'}
 
 
-def run(raw, spec):
-    import unicorn
+def prepare_startup_case(raw, spec):
     manifest = json.loads((ROOT / 'audit/data/reviewed_instruction_ranges.json').read_text())
     if manifest['raw_sha256'] != SHA:
         raise ValueError('instruction evidence identity changed')
@@ -44,6 +43,13 @@ def run(raw, spec):
                            (0xFFFE0010, 0x30 if spec['spi_ready'] else 0)):
         cpu.mem_write(address, struct.pack('<I', value))
     visited.clear()
+    return cpu, arm, visited, original
+
+
+def run(raw, spec):
+    import unicorn
+
+    cpu, arm, visited, original = prepare_startup_case(raw, spec)
     tables = []; milestones = []; counts = Counter(); writes = Counter()
     commands = []; scalar_reads = []; injections = []; uscr_reads = []
     scalar_entry = {}

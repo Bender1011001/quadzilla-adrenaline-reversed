@@ -104,6 +104,14 @@ cells and a copied flash helper's constants. Original code confirms the ECO
 fallback, scalar read width and signedness, and conditional flash-register
 writes in the emulator. These windows add zero execution entries.
 
+The [startup-to-CAN replay](STARTUP_SCALAR_OUTPUT_REVIEW.md) follows 136
+dispatcher iterations from the initialized image through ordinary tune
+admission, completed captures and the original timing output code.
+Under the supplied vector and peripheral states, changes to the scalar
+table reach D4–D5 of the staged TXB2 payload. The no-update comparison
+bypasses that lookup and produces the same timing-word sequence in both
+startup cases. Installed startup state and CAN delivery remain open.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,
