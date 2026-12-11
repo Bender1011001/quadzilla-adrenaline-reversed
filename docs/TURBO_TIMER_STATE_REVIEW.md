@@ -33,6 +33,38 @@ a different short counter with a prior-count condition of 4,001 or more,
 about 0.4 seconds at one callback per compare. The actual elapsed time
 requires interrupt and clock evidence. [TC2 counter rules](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions) · [Conditional 100 µs hardware period](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#what-the-compare-value-means)
 
+## Which EGT sample can keep cooldown active
+
+In state 2, `0x79B6` first commands PA24 set. On the normal branch,
+`0x79C0..0x79C8` compares the saved target with the most recently stored EGT
+average. If the average is above target, the routine requests a short-counter
+reset and clears its active and expiry bytes at `0x79D2..0x79DA`. If the average
+is at or below target, `0x79CC` enables the short counter. The decision to keep
+running can then call control, where the ADC routine can store a new average.
+An exit through `0x7A06` clears PA24 before that iteration reaches ADC polling.
+
+An original-byte replay applies a completed iQuad AID 152 update with a
+target of 351, runs the ordinary RXB0 RPM path and supplies an AD4 average
+history at 362. PA28 high enters state 2. State 2 starts one iteration with
+the average still at 362. The ADC call during that iteration brings the
+average down to 351. The following iteration sees equality and enables
+the short counter. The original TC2 callback, entered through the IRQ
+wrapper, writes the expiry byte on callback 4,002 from the reset. Two
+otherwise matching schedules then give different PA24 commands.
+
+| When the same warmer ADC sample is available | EGT average seen by the expiry decision | Result in the replay |
+| --- | ---: | --- |
+| First available at the dispatcher iteration after expiry | 351 | PA24 set then clear. State becomes 3 with zero ADC calls in that iteration. |
+| Sample processed by the prior control iteration | 362 | PA24 stays commanded set. State stays 2 and the hot branch clears the short expiry. |
+
+This is one way the ordering of ADC polling and timer updates affects the
+cooldown decision. The sample history, completed receive data, peripheral
+readiness and callback arrivals are supplied. PC and instruction lengths
+match for 98 starts across the ADC, state-2 and short-counter slices in a
+fresh Binary Ninja decode and the byte-verified IDA export. The experiment
+does not measure EGT response, ignition voltage or elapsed hold time.
+[Original-byte replay](../audit/data/egt_cooldown.json) · [ADC gate timing](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
+
 ## Relation to the key-on symptom
 
 An intended cooldown command exists in the image. Its MCU output sequence
@@ -49,6 +81,7 @@ whether its PA24 output is involved.
 
 ```sh
 uv run --with unicorn==2.1.4 python audit/tools/emulate_turbo_timer_state.py firmware_v2.8.4HF.bin --output audit/data/turbo_timer_state.json --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_egt_cooldown.py firmware_v2.8.4HF.bin --output audit/data/egt_cooldown.json --json
 ```
 
 The [replay](../audit/data/turbo_timer_state.json) records four entry cases,

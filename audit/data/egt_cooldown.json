@@ -1,0 +1,462 @@
+{
+  "format": "quadzilla-egt-cooldown-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "target": 351,
+  "cases": [
+    {
+      "warm_sample_processed_before_expiry": false,
+      "iQuad_frame": "1598015f01c2",
+      "rxb0_record": "0008070000dc05800c",
+      "rxb0_rpm": 800,
+      "steps": [
+        {
+          "step": "capture_rpm_and_steady_egt",
+          "pio_status": "0x814",
+          "ready_ad4_code": 127,
+          "before": {
+            "main_state": 1,
+            "egt_average": 0,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "after": {
+            "main_state": 1,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x791a",
+              "command": "clear"
+            }
+          ]
+        },
+        {
+          "step": "key_off_enters_cooldown",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 1,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 0,
+          "pa24_commands": [
+            {
+              "site": "0x791a",
+              "command": "clear"
+            }
+          ]
+        },
+        {
+          "step": "cold_sample_still_uses_earlier_hot_average",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": 0,
+          "before": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "target_equality_starts_short_counter",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "short_counter_one_before_expiry",
+          "callbacks": 4001,
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "expiry_stores": []
+        },
+        {
+          "step": "one_iteration_before_expiry",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "short_expiry_callback",
+          "callbacks": 1,
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 1,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "expiry_stores": [
+            {
+              "callback": 1,
+              "site": "0x6e34",
+              "value": "0x1"
+            }
+          ]
+        },
+        {
+          "step": "dispatcher_after_expiry",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": 258,
+          "before": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 1,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 3,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 1,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "adc_passes": 0,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            },
+            {
+              "site": "0x7a06",
+              "command": "clear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "warm_sample_processed_before_expiry": true,
+      "iQuad_frame": "1598015f01c2",
+      "rxb0_record": "0008070000dc05800c",
+      "rxb0_rpm": 800,
+      "steps": [
+        {
+          "step": "capture_rpm_and_steady_egt",
+          "pio_status": "0x814",
+          "ready_ad4_code": 127,
+          "before": {
+            "main_state": 1,
+            "egt_average": 0,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "after": {
+            "main_state": 1,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x791a",
+              "command": "clear"
+            }
+          ]
+        },
+        {
+          "step": "key_off_enters_cooldown",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 1,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 0
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 0,
+          "pa24_commands": [
+            {
+              "site": "0x791a",
+              "command": "clear"
+            }
+          ]
+        },
+        {
+          "step": "cold_sample_still_uses_earlier_hot_average",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": 0,
+          "before": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "target_equality_starts_short_counter",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 0,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "short_counter_one_before_expiry",
+          "callbacks": 4001,
+          "after": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "expiry_stores": []
+        },
+        {
+          "step": "one_iteration_before_expiry",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": 258,
+          "before": {
+            "main_state": 2,
+            "egt_average": 351,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 1,
+            "short_reset": 0,
+            "short_expired": 0,
+            "short_count": 4001,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        },
+        {
+          "step": "short_expiry_callback",
+          "callbacks": 1,
+          "after": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 1,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "expiry_stores": [
+            {
+              "callback": 1,
+              "site": "0x6e34",
+              "value": "0x1"
+            }
+          ]
+        },
+        {
+          "step": "dispatcher_after_expiry",
+          "pio_status": "0x1000081c",
+          "ready_ad4_code": null,
+          "before": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 0,
+            "short_expired": 1,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "after": {
+            "main_state": 2,
+            "egt_average": 362,
+            "short_active": 0,
+            "short_reset": 1,
+            "short_expired": 0,
+            "short_count": 4002,
+            "long_limit": 6000000
+          },
+          "adc_passes": 1,
+          "pa24_commands": [
+            {
+              "site": "0x79b6",
+              "command": "set"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The original reset runs with supplied readiness, including the startup wait release.",
+    "Ordinary completed iQuad and MCP2515 receive data are supplied in memory.",
+    "The AD4 ring starts with a controlled steady sample history. ADC results and interrupt arrivals are supplied.",
+    "Callback groups run without foreground iteration except at the listed steps.",
+    "PA24 register commands establish software intent. Pin levels, elapsed time and truck response are unmeasured."
+  ]
+}
