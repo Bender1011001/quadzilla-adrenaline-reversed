@@ -1,0 +1,397 @@
+{
+  "format": "quadzilla-turbo-timer-state-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "entries": [
+    {
+      "case": "disabled",
+      "initial_state": 1,
+      "main_state": 0,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x7916",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x791a",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "time_mode",
+      "initial_state": 1,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 1,
+      "counter_limit": 100000,
+      "egt_target": 1800,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x7916",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x791a",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "temperature_mode",
+      "initial_state": 1,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 1,
+      "counter_limit": 6000000,
+      "egt_target": 350,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x7916",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x791a",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "separate_latch",
+      "initial_state": 1,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 1,
+      "counter_limit": 100000,
+      "egt_target": 1800,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x7916",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x791a",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    }
+  ],
+  "hold_decisions": [
+    {
+      "case": "running",
+      "initial_state": 2,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 1,
+      "cold_timer_expiry": 0,
+      "stop": "would_call_control_cycle",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "pedal",
+      "initial_state": 2,
+      "main_state": 3,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 1,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        },
+        {
+          "pc": "0x7a06",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "zero_rpm",
+      "initial_state": 2,
+      "main_state": 3,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 1,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        },
+        {
+          "pc": "0x7a06",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "elapsed_time",
+      "initial_state": 2,
+      "main_state": 3,
+      "expiry": 1,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 1,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        },
+        {
+          "pc": "0x7a06",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "still_hot_clears_short_timer",
+      "initial_state": 2,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 350,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "would_call_control_cycle",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "at_or_below_target_with_short_timer_expired",
+      "initial_state": 2,
+      "main_state": 3,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 351,
+      "cold_timer_reset": 1,
+      "cold_timer_expiry": 1,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        },
+        {
+          "pc": "0x7a06",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "separate_latch_and_pedal",
+      "initial_state": 2,
+      "main_state": 2,
+      "expiry": 0,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "would_call_control_cycle",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    },
+    {
+      "case": "separate_latch_elapsed",
+      "initial_state": 2,
+      "main_state": 3,
+      "expiry": 1,
+      "timer_active": 0,
+      "counter_limit": 0,
+      "egt_target": 1800,
+      "cold_timer_reset": 0,
+      "cold_timer_expiry": 0,
+      "stop": "next_dispatch_iteration",
+      "gpio_commands": [
+        {
+          "pc": "0x79b0",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x2000000"
+        },
+        {
+          "pc": "0x79b6",
+          "address": "0xfffff430",
+          "size": 4,
+          "value": "0x1000000"
+        },
+        {
+          "pc": "0x7a06",
+          "address": "0xfffff434",
+          "size": 4,
+          "value": "0x1000000"
+        }
+      ]
+    }
+  ],
+  "tc2_expiry": [
+    {
+      "old_count": 100000,
+      "limit": 100000,
+      "new_count": 100001,
+      "expired": false,
+      "writes": [
+        {
+          "site": "0x6e62",
+          "address": "0x200734",
+          "size": 4,
+          "value": "0x186a1"
+        }
+      ]
+    },
+    {
+      "old_count": 100001,
+      "limit": 100000,
+      "new_count": 100002,
+      "expired": true,
+      "writes": [
+        {
+          "site": "0x6e62",
+          "address": "0x200734",
+          "size": 4,
+          "value": "0x186a2"
+        },
+        {
+          "site": "0x6e6a",
+          "address": "0x200715",
+          "size": 1,
+          "value": "0x1"
+        },
+        {
+          "site": "0x6e6c",
+          "address": "0x200713",
+          "size": 1,
+          "value": "0x0"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Bounded original dispatcher and TC2 callback runs with supplied SRAM and pin status",
+    "Dispatcher stops at the next iteration or the control call",
+    "No interrupt scheduling, GPIO electrical levels, board routing, or ignition power modeled"
+  ]
+}

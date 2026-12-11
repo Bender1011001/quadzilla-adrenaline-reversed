@@ -71,10 +71,11 @@ It therefore does not execute reset initialization or those callees.
 
 These cases establish reachable *instruction paths under supplied memory*.
 They do not show that those pin states or software flags occur on a board.
-The state-2 branches that call `0x76CC` remain statically traced but were not
-entered in this bounded campaign. A gate byte at `0x200792` is set in states
-1 and 2; the [cycle review](CYCLE_QUEUE_SELECTION_REVIEW.md) explains how
-`0x76CC` consumes related queue state.
+The original eight-case campaign did not enter the state-2 branches that
+call `0x76CC`. The [cooldown review](TURBO_TIMER_STATE_REVIEW.md) adds cases
+that reach that call boundary, and traces the PA24 output commands and
+two kinds of exit. A gate byte at `0x200792` is set in states 1 and 2.
+[Cycle review](CYCLE_QUEUE_SELECTION_REVIEW.md)
 
 ## Five telemetry-list count bytes
 

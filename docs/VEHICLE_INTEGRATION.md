@@ -14,11 +14,15 @@ board routing and installed behavior need their own evidence.
 | Data link | The harness connects to the truck's data-link connector. The firmware uses SPI to configure an MCP2515-compatible CAN controller, request records, service two receive buffers and update a transmit buffer. The reported U2 marking supports the controller identification. The provisional 16 MHz crystal yields a configured 250 kbit/s. Seven requested PGNs have corresponding receive comparisons, with separate speed and pedal paths. [CAN controller review](SPI_CAN_CONTROLLER_REVIEW.md) · [Signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) | Physical net routing, actual rate, which controller supplies each record, and how the receiving controller uses the outgoing data. |
 | VP44 pump | The installation guide shows a separate pump-wire tap. The image traces the maximum-stretch setting through backdown and a conditional TC0 compare write. The firmware routes TC0 to PA0 and a second timer output to PA15. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) | Which MCU signals reach the harness, the role of the second output and what the pump sees electrically. |
 | MAP and analog signals | The MAP adapter connects between the factory harness and the MAP sensor. The image traces ADC inputs to the EGT, fuel-pressure and transmission-temperature responses and combines an ADC value with CAN boost. [Analog sources](VEHICLE_SENSOR_SOURCES_REVIEW.md) · [Board inventory](BOARD_V2_2_COMPONENTS.md) | Which board circuits connect to the ADC pins, what the MAP adapter changes at the ECM input, and how the analog circuits are calibrated. |
-| Ignition and main power | The installation guide shows separate main battery and switched ignition feeds. The owner reports unwanted key-on power that stops when only the module is unplugged. The symptom persisted after a MOSFET replacement. [Quadzilla installation guide, pages 2 and 8–9](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf) | The conductive path, failed component and connection to any charging or jump-start event. These are electrical questions independent of the image audit. |
+| Ignition and main power | The harness has separate battery and switched ignition connections. In the cooldown state the firmware sets PA24 and clears it on exit. The owner reports unwanted key-on power that stops when the module is unplugged and persisted after a MOSFET replacement. [Installation guide, pages 2 and 8–9](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf) · [Cooldown state](TURBO_TIMER_STATE_REVIEW.md) | The PA24 board route, failed component and actual conductive path on this unit. |
 
 The installation guide includes instructions to disconnect the Adrenaline
 before jump-starting or connecting a battery tender. The mechanism behind the
-reported key-on symptom remains undetermined. [Quadzilla installation guide, page 2](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf#page=2)
+reported key-on symptom remains undetermined. Quadzilla separately documents
+key-out cluster illumination after jump-starting or charging and attributes
+that failure pattern to processor damage. That is the vendor's report, with
+the failed component on this board still unverified.
+[Installation guide, page 2](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf#page=2) · [Quadzilla troubleshooting](https://quadzillapower.com/troubleshoot/)
 
 The 2000 BR/BE factory diagrams show three separate pieces of the system.
 The factory Cummins data connector reaches the ECM over K244/K246 at ECM
@@ -89,6 +93,11 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   suggests PA9 is wired to the CAN controller's transmit-request pin.
   The physical connection and timing remain open.
   [SPI status ownership](SPI_STATUS_OWNERSHIP_REVIEW.md)
+- **One cooldown branch skips the usual pedal and RPM exit checks.**
+  The normal branch exits when the pedal word is nonzero or RPM drops to
+  zero. A separate input-and-CAN latch selects a path that keeps checking
+  the long timer. Its installed purpose and the circuit driven by PA24
+  remain open. [Cooldown state](TURBO_TIMER_STATE_REVIEW.md)
 
 The software results above come from static traces and controlled original-byte
 emulation.

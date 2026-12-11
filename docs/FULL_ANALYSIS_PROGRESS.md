@@ -84,6 +84,12 @@ demonstrates why the AD3 selection byte affects both the boost lookup and
 oil-pressure filtering. Eight original cycles check those source paths with
 supplied ADC values. Sensor wiring and calibration remain open.
 
+The [cooldown review](TURBO_TIMER_STATE_REVIEW.md) joins AID 152, the state
+dispatcher, the TC2 counter and the PA24 commands. Fourteen bounded runs
+cover entry, exit and expiry checks, including the independent CAN/status
+latch. The actual ignition power path and fault on the reported V2.2 unit
+are unresolved.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,
