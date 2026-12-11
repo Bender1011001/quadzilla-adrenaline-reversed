@@ -9,7 +9,9 @@ COPY_SOURCE, COPY_RUNTIME = 0xB114, 0x200C84
 COPY_LENGTH = 0xA4
 COPIED_BOUNDS = {0xB114: 0xB122, 0xB124: 0xB17C, 0xB18C: 0xB1B0}
 LABEL_FILES = ("execution_entry_catalog", "entry_adjudications", "reviewed_instruction_ranges",
-               "execution_discovery_audit", "soft_float_function_reviews")
+               "execution_discovery_audit")
+CONTRACT_FILES = ("control_function_reviews", "integer_function_reviews", "soft_float_function_reviews",
+                  "uart_function_reviews", "system_function_reviews")
 
 
 class EntryLookupError(ValueError):
@@ -17,10 +19,37 @@ class EntryLookupError(ValueError):
 
 
 def evidence():
-    documents = [json.loads((ROOT / "audit/data" / f"{name}.json").read_bytes()) for name in LABEL_FILES]
-    if len({doc["raw_sha256"] for doc in documents}) != 1:
+    sources = {name: json.loads((ROOT / "audit/data" / f"{name}.json").read_bytes())
+               for name in LABEL_FILES + CONTRACT_FILES}
+    if len({doc["raw_sha256"] for doc in sources.values()}) != 1:
         raise ValueError("inconsistent V2.8.4HF evidence hashes")
-    return documents
+    return sources
+
+
+def contract_index(sources):
+    contracts = {}
+    for name in CONTRACT_FILES:
+        for row in sources[name]["entries"]:
+            entry = row["entry"]
+            if entry in contracts:
+                raise ValueError(f"multiple structured contracts for {entry}")
+            contracts[entry] = {**row, "source": f"audit/data/{name}.json"}
+    return contracts
+
+
+def contract_coverage():
+    sources = evidence()
+    baseline = sources["execution_entry_catalog"]["entries"]
+    supplemental = sources["entry_adjudications"]["entries"]
+    known = {r["entry"] for r in baseline} | {r["start"] for r in supplemental}
+    contracts = contract_index(sources)
+    if contracts.keys() - known:
+        raise ValueError("a structured contract has no cataloged source entry")
+    missing = sorted(known - contracts.keys(), key=lambda value: int(value, 0))
+    return {"raw_sha256": sources["execution_entry_catalog"]["raw_sha256"], "known_source_entries": len(known),
+            "structured_contracts": len(contracts), "entries_without_structured_contract": len(missing),
+            "missing_structured_contracts": missing,
+            "artifact_counts": {f"audit/data/{name}.json": len(sources[name]["entries"]) for name in CONTRACT_FILES}}
 
 
 def normalized_address(address):
@@ -34,7 +63,8 @@ def inside(address, row):
 
 
 def lookup(address):
-    base, supplement, manifest, transfers, numeric = evidence()
+    sources = evidence()
+    base, supplement, manifest, transfers = (sources[name] for name in LABEL_FILES)
     candidate = normalized_address(address) & ~1
     key = hex(candidate)
     baseline = next((row for row in base["entries"] if row["entry"] == key), None)
@@ -55,7 +85,7 @@ def lookup(address):
     if (address & 1) and isa != "thumb":
         raise EntryLookupError(f"{address:#x} supplies the Thumb pointer bit for an ARM entry. Query {key}.")
     labels = baseline["semantics"] if baseline else []
-    contract = next((r for r in numeric["entries"] if r["entry"] == key), None)
+    contract = contract_index(sources).get(key)
     runtime_alias = None
     if COPY_SOURCE <= candidate < COPY_SOURCE + COPY_LENGTH:
         runtime_alias = hex(COPY_RUNTIME + candidate - COPY_SOURCE)
@@ -64,12 +94,16 @@ def lookup(address):
             "role": labels[0]["label"] if labels else additional["role"],
             "entry_status": baseline["adjudication"] if baseline else additional["status"],
             "raw_sha256": base["raw_sha256"],
+            "assurance": labels[0]["assurance"] if labels else (contract or {}).get("confidence"),
             "role_evidence": list(dict.fromkeys(path for label in labels for path in label["evidence"])),
             "containing_instruction_span": span, "supplemental_adjudication": additional,
             "direct_incoming_transfers": edges,
+            "catalog_call_targets": baseline["calls"]["outgoing"] if baseline else [],
             "baseline_referenced_regions": baseline["reference_region_counts"] if baseline else {},
-            "numeric_contract": {field: contract[field] for field in ("inputs", "outputs", "side_effects", "limits", "evidence")}
-            if contract else None}
+            "contract": contract,
+            "numeric_contract": {field: contract[field] for field in
+                                 ("inputs", "outputs", "side_effects", "limits", "evidence")}
+            if contract and contract["source"] == "audit/data/soft_float_function_reviews.json" else None}
 
 
 def print_entry(row):
@@ -82,8 +116,12 @@ def print_entry(row):
     if span:
         print(f"Containing instruction span: {span['start']} to {span['end']} (exclusive end)")
         paths.extend(span["evidence"])
-    if row["numeric_contract"]:
-        paths.extend(row["numeric_contract"]["evidence"])
+    contract = row["contract"]
+    if contract:
+        print(f"Inputs: {contract['inputs']}")
+        print(f"Outputs: {contract['outputs']}")
+        print(f"Side effects: {contract['side_effects']}")
+        paths.extend(contract["evidence"])
     if row["supplemental_adjudication"]:
         for limit in row["supplemental_adjudication"]["limits"][:2]:
             print(limit)
@@ -100,17 +138,23 @@ def print_entry(row):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("address", type=lambda value: int(value, 0), help="source entry or its runtime alias, for example 0x4d38")
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("address", nargs="?", type=lambda value: int(value, 0),
+                        help="source entry or its runtime alias, for example 0x4d38")
+    target.add_argument("--coverage", action="store_true", help="report coverage of structured entry contracts")
     parser.add_argument("--json", action="store_true", help="print the complete evidence row as JSON")
     args = parser.parse_args(argv)
     try:
-        row = lookup(args.address)
+        row = contract_coverage() if args.coverage else lookup(args.address)
     except EntryLookupError as error:
         parser.exit(1, str(error) + "\n")
     except (OSError, ValueError, KeyError, IndexError) as error:
         parser.exit(1, f"Could not read consistent execution evidence ({error}). Restore the committed audit data.\n")
     if args.json:
         print(json.dumps(row, indent=2))
+    elif args.coverage:
+        print(f"{row['structured_contracts']}/{row['known_source_entries']} recorded source entries have structured contracts.")
+        print(f"{row['entries_without_structured_contract']} have no structured row. Use --coverage --json for addresses.")
     else:
         print_entry(row)
 
