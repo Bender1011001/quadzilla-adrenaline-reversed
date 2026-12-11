@@ -67,6 +67,22 @@ class AidLookup(unittest.TestCase):
         self.assertEqual(error.exception.code, 2)
         self.assertIn("256 is outside 0 to 255", stderr.getvalue())
 
+    def test_app_write_sources_match_the_57_handler_inventory(self):
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            main(["--app-sources", "--json"])
+        report = json.loads(stdout.getvalue())
+        groups = report["aids_by_app_write_source"]
+        self.assertEqual(len(groups["custom_tuning"]), 43)
+        self.assertEqual(groups["settings"], [81, 146, 150, 152, 153, 154, 226])
+        self.assertEqual(groups["power_level"], [9])
+        self.assertEqual(groups["factory_default"], [24])
+        self.assertEqual(report["handlers_without_identified_app_write_source"], [10, 64, 80, 82, 151])
+        self.assertEqual(sum(map(len, groups.values())) + 5, report["non_default_handler_count"])
+        self.assertEqual(lookup(226)["app_write_sources"], ["settings"])
+        self.assertEqual(lookup(24)["app_write_sources"], ["factory_default"])
+        self.assertEqual(lookup(10)["app_write_sources"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

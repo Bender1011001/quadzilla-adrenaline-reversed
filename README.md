@@ -28,6 +28,7 @@ Run from the repo root with Python 3.10 or newer. These commands use the committ
 ```sh
 python tools/aid_lookup.py 85
 python tools/aid_lookup.py 85 --json
+python tools/aid_lookup.py --app-sources
 python tools/entry_lookup.py 0x4d38 --json
 python tools/entry_lookup.py --coverage
 python -m unittest discover -s tests -t .

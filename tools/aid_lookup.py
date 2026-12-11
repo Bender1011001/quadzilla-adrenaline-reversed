@@ -12,6 +12,12 @@ PROFILE = "vehicles/vehicle_v2_dodge9802.json"
 DISPATCH = "audit/data/aid_validation_dispatch.json"
 SCALAR = "audit/data/remaining_update_emulation.json"
 COMPOUND = "audit/data/compound_parameter_contracts.json"
+APP_WRITE_LABELS = {
+    "custom_tuning": "Custom Tuning",
+    "settings": "Settings",
+    "power_level": "Power Level control",
+    "factory_default": "Default Profile",
+}
 SCALAR_CONSUMERS = {
     17: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
     18: ("docs/BACKDOWN_STRETCH_REVIEW.md",),
@@ -75,12 +81,40 @@ def scalar_update(row):
             "consumers": list(consumers)}
 
 
+def app_write_sources(vehicle):
+    params = vehicle["parameters"]
+    settings = [int(item["aid"]) for item in params["settings"]]
+    # The connection-time Settings walk stops before AID 105 if present.
+    init_end = settings.index(105) if 105 in settings else len(settings)
+    return {
+        "custom_tuning": {int(item["aid"]) for _, item in tuning_items(vehicle)},
+        "settings": set(settings[:init_end]),
+        "power_level": {int(params.get("powerLevel", {"aid": 9})["aid"])},
+        "factory_default": {24},
+    }
+
+
+def summarize_app_sources():
+    dispatch, _, _ = update_contracts()
+    handlers = {row["aid"] for row in dispatch["rows"] if not row["default_path"]}
+    vehicle = read_json(PROFILE)
+    sources = app_write_sources(vehicle)
+    return {
+        "profile_source": PROFILE,
+        "raw_sha256": dispatch["raw_sha256"],
+        "source_review": "docs/TUNE_FILE_IMPORT_REVIEW.md",
+        "non_default_handler_count": len(handlers),
+        "aids_by_app_write_source": {name: sorted(aids & handlers) for name, aids in sources.items()},
+        "handlers_without_identified_app_write_source": sorted(handlers.difference(*sources.values())),
+    }
+
+
 def lookup(aid):
     dispatch, scalars, compounds = update_contracts()
     row = next(row for row in dispatch["rows"] if row["aid"] == aid)
     vehicle = read_json(PROFILE)
     profile = extract_aids(vehicle).get(aid)
-    listed_for_tuning = any(int(item["aid"]) == aid for _, item in tuning_items(vehicle))
+    sources = [name for name, aids in app_write_sources(vehicle).items() if aid in aids]
     contract = scalars.get(aid)
     firmware = {
         "wire_value_bytes": fixed_width(aid) if aid < 220 else None,
@@ -97,7 +131,8 @@ def lookup(aid):
         "aid": aid,
         "profile_source": PROFILE,
         "profile": profile,
-        "listed_for_custom_tuning": listed_for_tuning,
+        "listed_for_custom_tuning": "custom_tuning" in sources,
+        "app_write_sources": sources,
         "raw_sha256": dispatch["raw_sha256"],
         "firmware": firmware,
     }
@@ -124,6 +159,8 @@ def display(result):
         print("V2 Dodge profile: no declaration")
     listed = "listed" if result["listed_for_custom_tuning"] else "no tuning entry"
     print(f"Custom Tuning: {listed} in the V2 Dodge profile")
+    sources = ", ".join(APP_WRITE_LABELS[name] for name in result["app_write_sources"])
+    print(f"iQuad write sources: {sources or 'none identified in this scope'}")
     width = firmware["wire_value_bytes"]
     print(f"Wire value width: {width} byte(s)" if width else "Wire value width: variable")
     if firmware["pointer_slot_in_bounds"]:
@@ -155,21 +192,30 @@ def display(result):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("aid", type=int, help="decimal AID, 0 to 255")
-    parser.add_argument("--json", action="store_true", help="print the evidence row as JSON")
+    parser.add_argument("aid", type=int, nargs="?", help="decimal AID, 0 to 255")
+    parser.add_argument("--app-sources", action="store_true", help="summarize app write sources for firmware update handlers")
+    parser.add_argument("--json", action="store_true", help="print the evidence as JSON")
     args = parser.parse_args(argv)
-    if not 0 <= args.aid <= 255:
+    if args.app_sources == (args.aid is not None):
+        parser.error("provide one AID or use --app-sources")
+    if args.aid is not None and not 0 <= args.aid <= 255:
         parser.error(f"AID {args.aid} is outside 0 to 255")
     try:
-        result = lookup(args.aid)
+        result = summarize_app_sources() if args.app_sources else lookup(args.aid)
     except (OSError, ValueError, KeyError, StopIteration) as error:
         parser.exit(
             1,
-            f"AID {args.aid}: could not read consistent evidence ({error}). "
+            f"Could not read consistent AID evidence ({error}). "
             "Restore the committed audit data and V2 Dodge profile.\n",
         )
     if args.json:
         print(json.dumps(result, indent=2))
+    elif args.app_sources:
+        print(f"V2 Dodge, {result['non_default_handler_count']} firmware handlers")
+        for name, aids in result["aids_by_app_write_source"].items():
+            print(f"{APP_WRITE_LABELS[name]}: {len(aids)}")
+        unlisted = ", ".join(map(str, result["handlers_without_identified_app_write_source"]))
+        print(f"No identified iQuad write source: {unlisted or 'none'}")
     else:
         display(result)
 

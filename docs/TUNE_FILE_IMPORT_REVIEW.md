@@ -21,9 +21,35 @@ a separate trace. [Drive Train Info setting](DRIVETRAIN_SCORE_REVIEW.md#what-the
 
 Selecting the built-in **Default Profile** takes its own branch in `activateTuningProfile`. It issues the fixed factory-default request using AID 24, independently of any imported settings. The firmware routes that request to its default initializer. [Firmware initializer review](REMAINING_AID_UPDATE_REVIEW.md#aid-24-default-initializer-trigger)
 
+## Where the other values come from
+
+When the connection reports `STATE_SOCKETS_ALIVE`, the Android handler
+starts `initializeSettingsTask`. Its `MainActivity.initSettings` waits three
+seconds, checks for `STATE_CONNECTED`, then walks the active vehicle's
+Settings list before calling `activateTuningProfile`. Each Settings write
+reads Android's `iQuadCurrentAidSettings` preferences. The tune activation
+that follows reads the saved tune's own map. The loop checks cancellation
+and connection state, and stops if it encounters AID 105. The standard
+V2 Dodge Settings list has seven entries and does not include AID 105.
+
+| App source for the standard V2 Dodge profile | Non-default firmware handlers it covers |
+| --- | --- |
+| Imported Custom Tuning values | 43 profile IDs eligible when present in that tune |
+| Separate Settings preferences | 81, 146, 150, 152, 153, 154, 226 |
+| Dashboard Power Level control | 9 through `MainActivity.changePowerLevel` |
+| Built-in Default Profile | 24 through the fixed request |
+| No identified write source in the reviewed profile and app paths | 10, 64, 80, 82, 151 |
+
+This explains how settings such as warmup, defuel and tire circumference
+can be sent during connection setup even if they are absent from an
+imported tune. The values come from the user's separate Settings preferences
+or the app's fallbacks. The scope is the Android build and profile identified
+below. Individual delivery and installed values remain unverified.
+[Standard profile](../vehicles/vehicle_v2_dodge9802.json) · [Settings formatter example](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
+
 ## Firmware handlers outside the normal Custom Tuning list
 
-The standard V2 Dodge Custom Tuning section lists 43 IDs. The V2.8.4HF application has 57 reviewed non-default update handlers. Of the other 14 handlers, eight IDs are declared elsewhere in the standard profile and six are absent from that profile entirely. One of those six, AID 24, appears in older profiles as Reset Factory Defaults. Five are absent from all 14 profiles in this repository. [AID dispatch audit](../audit/data/aid_validation_dispatch.json) · [Profile reference](AID_REFERENCE.md)
+Of the IDs absent from the standard V2 Dodge profile, AID 24 appears in older profiles as Reset Factory Defaults. The other five IDs are absent from all 14 profiles in this repository. [AID dispatch audit](../audit/data/aid_validation_dispatch.json) · [Profile reference](AID_REFERENCE.md)
 
 | Unlisted AID | What the V2.8.4HF evidence establishes |
 | --- | --- |
@@ -89,6 +115,7 @@ aapt dump badging iquad-2.1.0.apk
 apktool d -r iquad-2.1.0.apk -o iquad-2.1.0-decoded
 python tools/aid_lookup.py 10
 python tools/aid_lookup.py 85 --json
+python tools/aid_lookup.py --app-sources --json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_hidden_setting_readbacks.py firmware_v2.8.4HF.bin --output audit/data/hidden_setting_readbacks.json --json
 python audit/tools/audit_capture_field_readers.py firmware_v2.8.4HF.bin --hidden-settings --output audit/data/hidden_setting_readers.json --json
 ```
