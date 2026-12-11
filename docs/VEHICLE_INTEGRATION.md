@@ -106,6 +106,13 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   the real device can see that sequence depends on status ownership and
   scheduling.
   [SPI output state](SPI_STATE_MACHINE_REVIEW.md#conditional-progress-despite-a-failed-transfer-helper)
+- **The two CAN receive buffers check different things.** RXB0 filters
+  two standard IDs in the CAN controller and passes only the data bytes
+  to the firmware. RXB1 uses a zero ID mask. The firmware then checks the
+  headers in software to tell coolant, boost, pedal and other records
+  apart. This follows from the initialized register writes. Which messages
+  are delivered on a particular installation remains unmeasured.
+  [Configured receive filters](SPI_CAN_CONTROLLER_REVIEW.md#which-frames-reach-each-parser)
 - **A receive flag controls the transmit-side pin step.** After loading
   the transmit descriptor, the firmware can use completion of an earlier
   receive to clear PA9. A new receive can delay that action. The software

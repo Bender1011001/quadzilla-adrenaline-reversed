@@ -95,6 +95,41 @@ TXB0/TXB1/TXB2 control, bit 3 requests transmission, and the clamped low two
 bits select priority. This establishes software intent without proving a
 message was accepted onto a live bus.
 
+## Which frames reach each parser
+
+With the successful initialization writes and MCP2515 behavior described
+in the datasheet, both buffers use their acceptance masks and filters.
+RXB0 rollover is disabled. The normal data-frame selection and configured
+IDs differ between the buffers.
+[Microchip MCP2515 datasheet, sections 4.2 and 4.5](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf#page=23)
+
+| Buffer | Mask bytes and filter setup | Meaning for the original parser |
+|---|---|---|
+| RXB0 | Mask `FF E0 00 00`. Two standard filters carry IDs `0x7FF` and `0x100`. All 11 ID bits are checked and the data-byte mask is zero. | The original `92` command reads data only. The firmware sees neither the accepted ID nor DLC and uses the same capture fields for both IDs. |
+| RXB1 | Mask `00 00 00 00`. Three filter entries select extended format and one selects standard format. | The ID bits are ignored at this hardware mask. Firmware reads identifier bytes using `94` and compares nine known headers before selecting a signal update. |
+
+Matching RXB0 filters have priority over RXB1. Although the RXB1 filter
+registers contain nominal IDs for pedals, speed and coolant, its zero
+mask leaves recognition of those values and the other supported signals
+to firmware. An RXB1 parser case for boost, for example, matches the
+full header for `0x18FEF600` in software even though no filter holds that
+literal ID. Buffer capacity, transaction success and installed bus traffic
+still affect which inputs arrive. [Register and parser audit](../audit/data/mcp2515_receive_filters.json) · [Signal map](CAPTURE_SIGNAL_FLOW_REVIEW.md) · [Microchip MCP2515 datasheet, sections 4.5.2–4.5.4](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf#page=33)
+
+The MCP2515 clears the associated RX flag when chip select rises after a
+READ RX BUFFER command. The original parser separately submits a Bit
+Modify clear for the same flag at its next phase, before unpacking its
+received bytes. The firmware can repeat the clear while waiting for the
+pin to release. A passive CS and receive-pin trace would distinguish the
+controller's automatic clear from the later explicit clear and show
+whether a new receive falls between them. This audit establishes the
+commands and their ordering in the normal software path.
+[Original transfer path](CAPTURE_PARSER_REVIEW.md#state-transitions) · [Microchip MCP2515 datasheet, section 12.4](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf#page=65)
+
+```sh
+python audit/tools/audit_mcp2515_receive_filters.py firmware_v2.8.4HF.bin --output audit/data/mcp2515_receive_filters.json --json
+```
+
 ## Receive and output layouts
 
 | Initialized buffer | Prefix / length | Compatible register layout after the opcode clock |

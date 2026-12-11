@@ -413,7 +413,10 @@ closing this local queue is not completion of the full parameter goal.
 
 The [SPI/CAN command audit](SPI_CAN_CONTROLLER_REVIEW.md) establishes an
 MCP2515-compatible interpretation of the initialized SPI buffers and register
-sequence. It clarifies the two receive layouts and TXB2 data-only output.
+sequence. The [receive filter review](SPI_CAN_CONTROLLER_REVIEW.md#which-frames-reach-each-parser)
+decodes both masks, all six filters and the nine RXB1 software comparisons.
+It also documents the controller's automatic receive-flag clear and the
+firmware's subsequent explicit clear.
 The [capture parser review](CAPTURE_PARSER_REVIEW.md) accounts for the complete
 normal-service body. The [signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) joins
 selected inputs, consumers and outputs. Full downstream and alternate-writer
