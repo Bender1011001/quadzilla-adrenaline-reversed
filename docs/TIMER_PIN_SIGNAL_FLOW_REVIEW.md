@@ -85,8 +85,38 @@ source of the active byte from TC0 completion. Its influence under live
 foreground and interrupt interleavings remains open.
 [TC2 counter review](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions) · [Foreground timer condition](CONTROL_RETENTION_BRANCH_REVIEW.md#optional-timer-paths)
 
+## When TC0 completes during a TC2 callback
+
+The firmware configures TC0 IRQ source 12 at priority 6 and TC2 source 14
+at priority 5. The IRQ wrapper unmasks interrupts in Supervisor mode before
+calling the handler. With those sources enabled, the AIC priority rules
+permit a TC0 completion to preempt TC2. An equal-priority source must
+wait until the current handler acknowledges the interrupt.
+[Timer source setup](TIMER_SETUP_REVIEW.md) · [Original IRQ frame](ARM_EXCEPTION_FRAME_REVIEW.md#callback-entry-and-return) · [Atmel priority and nesting rules, §23.7.3](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=168)
+
+The original-byte replay first runs the PA30 trigger callback, then places
+the higher-priority completion at two instruction boundaries within TC2.
+Both runs return from TC0 to the interrupted Thumb instruction and then
+from TC2 to the dispatcher. Each preserves the supplied registers and
+acknowledges TC0 before TC2. The two runs use 24 bytes below the IRQ stack
+top and 60 below the interrupted foreground Supervisor SP.
+
+| TC0 completion supplied | When TC2 first counts the rearm interval | First later TC2 callback that enables PA30 IRQ |
+| --- | --- | ---: |
+| Before TC2 reads the reset byte at `0x6DA4` | In the interrupted TC2 callback | 6 |
+| At `0x6DB2`, after TC2 has loaded and tested the old active byte | In the next TC2 callback | 7 |
+
+The host models the AIC priority decision, vector response and mask bits.
+Original code performs both ARM exception entries and returns and all
+timer and GPIO callbacks. A fresh Binary Ninja decode and the byte-verified
+IDA export agree on 57 instruction boundaries across the wrapper and the
+two timer slices. No pin transitions, IRQ delivery delays or
+maximum stack depth across other schedules were measured.
+[Nested original-byte replay](../audit/data/nested_timer_irq.json)
+
 ```sh
 uv run --with unicorn==2.1.4 python audit/tools/emulate_pump_trigger_rearm.py firmware_v2.8.4HF.bin --output audit/data/pump_trigger_rearm.json --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_nested_timer_irq.py firmware_v2.8.4HF.bin --output audit/data/nested_timer_irq.json --json
 ```
 
 ## Reproduce the evidence

@@ -95,10 +95,11 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   [Startup-to-CAN replay](STARTUP_SCALAR_OUTPUT_REVIEW.md)
 - **The pump-trigger input is temporarily masked during a pulse.**
   The PA30 callback masks the input's interrupt source after starting
-  TC0. In the offline replay, the TC0 completion arms a counter and the
-  seventh subsequent TC2 callback re-enables the source. The installed
-  trigger route and time between these events remain unmeasured.
-  [Trigger rearm](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#how-the-trigger-is-rearmed)
+  TC0. Completion arms a rearm counter. In a nested interrupt replay,
+  TC0 can finish while TC2 is running. Whether that TC2 callback has passed
+  the counter check changes the number of later callbacks to re-enable
+  PA30 from six to seven. The installed trigger route and elapsed time
+  remain unmeasured. [Trigger rearm](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#how-the-trigger-is-rearmed) · [Nested callback replay](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#when-tc0-completes-during-a-tc2-callback)
 - **A configuration byte can raise a small pump timer request at 3,200 RPM.**
   The flag is zero in the image's defaults. With it set through a supplied
   saved configuration block, two ordinary input combinations that produced

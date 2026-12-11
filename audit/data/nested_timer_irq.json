@@ -1,0 +1,84 @@
+{
+  "format": "quadzilla-nested-timer-irq-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "tc2_interrupted_at": "0x6da4",
+      "nested_irq_order": [
+        14,
+        12
+      ],
+      "deferred_sources_at_nesting_point": [
+        2,
+        5,
+        6,
+        14
+      ],
+      "nested_acknowledgement_order": [
+        12,
+        14
+      ],
+      "stack_depth_below_foreground": {
+        "irq": 24,
+        "supervisor": 60
+      },
+      "after_inner_return": {
+        "rearm_count": 0,
+        "reset": 1,
+        "active": 1,
+        "ready": 0,
+        "pio_enabled": false
+      },
+      "after_outer_return": {
+        "rearm_count": 1,
+        "reset": 0,
+        "active": 1,
+        "ready": 0,
+        "pio_enabled": false
+      },
+      "first_following_tc2_irq_to_reenable_pio": 6
+    },
+    {
+      "tc2_interrupted_at": "0x6db2",
+      "nested_irq_order": [
+        14,
+        12
+      ],
+      "deferred_sources_at_nesting_point": [
+        2,
+        5,
+        6,
+        14
+      ],
+      "nested_acknowledgement_order": [
+        12,
+        14
+      ],
+      "stack_depth_below_foreground": {
+        "irq": 24,
+        "supervisor": 60
+      },
+      "after_inner_return": {
+        "rearm_count": 0,
+        "reset": 1,
+        "active": 1,
+        "ready": 0,
+        "pio_enabled": false
+      },
+      "after_outer_return": {
+        "rearm_count": 0,
+        "reset": 1,
+        "active": 1,
+        "ready": 0,
+        "pio_enabled": false
+      },
+      "first_following_tc2_irq_to_reenable_pio": 7
+    }
+  ],
+  "limits": [
+    "The host supplies the normal-mode AIC priority decision, vector response and IRQ entry state.",
+    "The original ARM wrappers, banked frames, PIO, TC0 and TC2 bodies execute.",
+    "The host supplies PA30 and TC0 compare events and their order; PIO mask writes update a synthetic AIC mask.",
+    "Stack measurements cover these two schedules. Hardware IRQ latency, other nesting and external waveforms are unmeasured."
+  ]
+}

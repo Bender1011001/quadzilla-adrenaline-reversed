@@ -105,6 +105,11 @@ runs the original PIO, TC0 and TC2 wrappers with supplied timer events.
 Under those conditions TC0 completion starts the rearm counter, and
 TC2 re-enables source 2 on the seventh callback. The board and harness
 routes, real IRQ timing and pulse widths remain open.
+The [nested-timer replay](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#when-tc0-completes-during-a-tc2-callback)
+uses the documented priorities and original exception wrappers. TC0's
+preemption before or after TC2's reset and active checks changes the
+remaining count to six or seven subsequent callbacks. Both schedules
+restore their interrupted frames and acknowledge the inner IRQ first.
 
 The [vehicle sensor review](VEHICLE_SENSOR_SOURCES_REVIEW.md) links four
 analog channels to gauge responses, connects AD4 to EGT backdown, and
