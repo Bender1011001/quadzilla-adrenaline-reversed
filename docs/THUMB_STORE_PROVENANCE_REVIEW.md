@@ -63,6 +63,11 @@ transitive artifacts still regenerate byte for byte after the engine extensions.
 
 ## Remaining obligations
 
+The [current store coverage ledger](STORE_CONTEXT_COVERAGE.md) joins this
+broad pass with later caller-specific evidence and separately accounts for the
+24 omitted ARM/copied Thumb sites. The counts below describe the original
+broader abstraction.
+
 The subsequent [dispatcher parent-frame review](DISPATCHER_STORE_CONTEXT_REVIEW.md)
 supplies contextual address contracts for 41 of these unresolved sites. It also
 refines the broader CFG to treat eighteen documented BL continuations as

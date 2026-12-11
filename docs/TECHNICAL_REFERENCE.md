@@ -130,10 +130,12 @@ decodes rather than observed bus transactions or physical chip identification.
 
 ### The static pulse-stretch chain
 
-The tuner acts on the pump through an AT91 timer channel, not by editing ECM tables:
+The reviewed firmware path takes a maximum-stretch setting through the
+control calculation and conditionally writes an AT91 timer compare register.
 
 ```
-AID 85 (requested stretch) -> SRAM 0x200B30 / 0x200590 -> 0x601C clamp -> 0x4A94 -> minus AID 13 (backdown) -> 0x6FA0 -> TC0_RC
+AID 85 -> staging at 0x200B30 -> 0x601C clamp -> working value at 0x200590
+       -> 0x4A94 stretch -> backdown and output gates -> 0x6FA0 -> TC0_RC
 ```
 
 `0x200604` is a telemetry word (a scaled copy surfaced as AID 149), **not** the timer operand. This is a structural trace of the image; it has not been
@@ -148,8 +150,11 @@ separate conditions, and `0x6FA0` writes RC only when TC0 `CLKSTA` is clear.
 Its synthetic high-bit table case is a conditional path, with upstream
 table-writer reachability still unproven.
 
-Known SRAM locations: the TPS-gate input byte `0x2005D7`, the capture structure at `0x2005C4`, telemetry `0x200604`, and the boost-curve AIDs 113-136 at
-`0x200B3B`-`0x200B69`.
+Known SRAM locations include the capture-derived byte `0x2005D7`, the
+capture structure at `0x2005C4`, telemetry `0x200604`, and the boost-curve
+AIDs 113–136 at `0x200B3B`–`0x200B69`. The physical interpretation of
+`0x2005D7` and routing from TC0 to the pump wire remain open.
+[Vehicle interfaces](VEHICLE_INTEGRATION.md)
 
 ### Disassembly caveat
 

@@ -1,0 +1,1087 @@
+{
+  "format": "quadzilla-buffer-store-context-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "entries": [
+    "0x7cc4",
+    "0x7d80",
+    "0x7e64",
+    "0x7eb4",
+    "0x7f58",
+    "0x7fd8",
+    "0x8530",
+    "0x854c"
+  ],
+  "callers": {
+    "response": [
+      {
+        "calls": [
+          "0x81d4"
+        ],
+        "list": "0x200820",
+        "count": "0x2007ec",
+        "frame_type": 2,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "receive queue copy"
+      },
+      {
+        "calls": [
+          "0x8200",
+          "0x8240"
+        ],
+        "list": "0x200810",
+        "count": "0x2007ce",
+        "frame_type": 5,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "receive queue copy"
+      },
+      {
+        "calls": [
+          "0x8274",
+          "0x82b6"
+        ],
+        "list": "0x200830",
+        "count": "0x2007d2",
+        "frame_type": 1,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "initialized count; complete producer set open"
+      },
+      {
+        "calls": [
+          "0x82ea",
+          "0x832c"
+        ],
+        "list": "0x200840",
+        "count": "0x2007d5",
+        "frame_type": 3,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "guarded queue setup copy"
+      },
+      {
+        "calls": [
+          "0x8388",
+          "0x83f2"
+        ],
+        "list": "0x200850",
+        "count": "0x2007db",
+        "frame_type": 0,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "initialized source count; wider aliases open"
+      },
+      {
+        "calls": [
+          "0x845c",
+          "0x84b4"
+        ],
+        "list": "0x200870",
+        "count": "0x2007e0",
+        "frame_type": 4,
+        "frame": "0x200890",
+        "initial_count": 0,
+        "count_producer": "initialized source count; wider aliases open"
+      }
+    ],
+    "queue_copy": [
+      {
+        "calls": [
+          "0x7f1a"
+        ],
+        "list": "0x200840",
+        "count": "0x2007d5"
+      },
+      {
+        "calls": [
+          "0x80ce"
+        ],
+        "list": "0x200810",
+        "count": "0x2007ce"
+      },
+      {
+        "calls": [
+          "0x80f6"
+        ],
+        "list": "0x200820",
+        "count": "0x2007ec"
+      },
+      {
+        "calls": [
+          "0x837a",
+          "0x83e4"
+        ],
+        "list": "0x200860",
+        "count": "0x2007dc"
+      },
+      {
+        "calls": [
+          "0x844e",
+          "0x84a6"
+        ],
+        "list": "0x200880",
+        "count": "0x2007e1"
+      }
+    ],
+    "queue_filter": [
+      {
+        "calls": [
+          "0x8126",
+          "0x83c4"
+        ],
+        "list": "0x200860",
+        "count": "0x2007dc"
+      },
+      {
+        "calls": [
+          "0x8172",
+          "0x84ec"
+        ],
+        "list": "0x200880",
+        "count": "0x2007e1"
+      }
+    ]
+  },
+  "evidence": [
+    "config_restore_binaryninja.json",
+    "config_restore_emulation.json",
+    "execution_discovery_audit.json",
+    "frame_reader_binaryninja.json",
+    "generic_writer_footprints.json",
+    "outgoing_state_binaryninja.json",
+    "payload_walker_binaryninja.json",
+    "queue_filter_binaryninja.json",
+    "queue_filter_callers.json",
+    "queue_state_owners_binaryninja.json",
+    "receive_state_binaryninja.json",
+    "receive_state_emulation.json",
+    "selector_update_binaryninja.json",
+    "startup_relocation_binaryninja.json",
+    "store_inventory.json",
+    "thumb_store_provenance.json"
+  ],
+  "status_counts": {
+    "local-stack": 21,
+    "caller-stack": 6,
+    "open": 1,
+    "global": 9,
+    "conditional-local-stack": 2,
+    "conditional-global": 5
+  },
+  "previous_unresolved_now_classified": [
+    "0x7cee",
+    "0x7d2a",
+    "0x7d5a",
+    "0x7d90",
+    "0x7e00",
+    "0x7e14",
+    "0x7e30",
+    "0x7e48",
+    "0x7e56",
+    "0x7e6c",
+    "0x7e72",
+    "0x7e92",
+    "0x7ec4",
+    "0x7ede",
+    "0x7ee8",
+    "0x7fa0",
+    "0x7fc0",
+    "0x7fcc",
+    "0x7ff2",
+    "0x8002",
+    "0x853c",
+    "0x8556"
+  ],
+  "stores": [
+    {
+      "entry": "0x7cc4",
+      "site": "0x7cc4",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          14
+        ],
+        "width": 4,
+        "offset": -28,
+        "writeback": true
+      },
+      "instruction": "push    {r1, r2, r4, r5, r6, r7, lr}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -28,
+      "max_destination_span_bytes": 28
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7cce",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "instruction": "str     r1, [sp]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -40,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7cde",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 3,
+        "width": 1,
+        "offset": 12
+      },
+      "instruction": "strb    r3, [r2, #0xc]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -28,
+      "max_destination_span_bytes": 1
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7cee",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r1, [r0]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "incoming count pointer (fifth argument)",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x601c frame SP+8",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames",
+      "receive_trace_witnesses": [
+        {
+          "case": "type1",
+          "address": "0x201100"
+        },
+        {
+          "case": "type2_armed",
+          "address": "0x201100"
+        },
+        {
+          "case": "type3",
+          "address": "0x201100"
+        },
+        {
+          "case": "type4",
+          "address": "0x201100"
+        }
+      ]
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d16",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 2,
+        "width": 4,
+        "offset": 8
+      },
+      "instruction": "str     r2, [sp, #8]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -32,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d2a",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r4]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "entry R3 + emitted index, type 2/4",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "0x601c frame SP+0xc + index",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames",
+      "receive_trace_witnesses": [
+        {
+          "case": "type2_armed",
+          "address": "0x201000"
+        },
+        {
+          "case": "type4",
+          "address": "0x201000"
+        }
+      ]
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d32",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 2,
+        "width": 4,
+        "offset": 0
+      },
+      "instruction": "str     r2, [sp]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -40,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d3a",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 2,
+        "width": 4,
+        "offset": 4
+      },
+      "instruction": "str     r2, [sp, #4]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -36,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d5a",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r4]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "entry R3 + emitted index, resolved AID",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "0x601c frame SP+0xc + index",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames",
+      "receive_trace_witnesses": [
+        {
+          "case": "type1",
+          "address": "0x201000"
+        },
+        {
+          "case": "type3",
+          "address": "0x201000"
+        }
+      ]
+    },
+    {
+      "entry": "0x7cc4",
+      "site": "0x7d6c",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r0]",
+      "previous_status": "unresolved",
+      "status": "open",
+      "symbolic_destination": "current staging cursor derived from table-1 resolver and value state",
+      "max_destination_span_bytes": null,
+      "ordinary_binding": null,
+      "requires": "trace witnesses only; destination extent and pointer lifetime remain open",
+      "receive_trace_witnesses": [
+        {
+          "case": "type1",
+          "address": "0x200b00"
+        },
+        {
+          "case": "type3",
+          "address": "0x200b00"
+        }
+      ]
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7d80",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14
+        ],
+        "width": 4,
+        "offset": -32,
+        "writeback": true
+      },
+      "instruction": "push    {r1, r2, r3, r4, r5, r6, r7, lr}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -32,
+      "max_destination_span_bytes": 32
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7d8c",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 2,
+        "width": 4,
+        "offset": 0
+      },
+      "instruction": "str     r2, [sp]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -64,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7d90",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 0,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r0, [r4]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + payload index, type 2/4",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "0x200891..0x20089e",
+      "requires": null
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7d96",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 0,
+        "width": 4,
+        "offset": 0
+      },
+      "instruction": "str     r0, [sp]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -64,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7dae",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 0,
+        "width": 4,
+        "offset": 12
+      },
+      "instruction": "str     r0, [sp, #0xc]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -52,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7dca",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 0,
+        "width": 4,
+        "offset": 8
+      },
+      "instruction": "str     r0, [sp, #8]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -56,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7dd0",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 0,
+        "width": 4,
+        "offset": 0
+      },
+      "instruction": "str     r0, [sp]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -64,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7ddc",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 0,
+        "width": 4,
+        "offset": 4
+      },
+      "instruction": "str     r0, [sp, #4]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -60,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e00",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 1,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r1, [r4]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + payload index, resolved AID",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "0x200891..0x20089e",
+      "requires": null
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e14",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r4]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + payload index, value bytes",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "0x200891..0x20089e",
+      "requires": null
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e1a",
+      "form": {
+        "kind": "SP-relative store",
+        "base": 13,
+        "source": 2,
+        "width": 4,
+        "offset": 4
+      },
+      "instruction": "str     r2, [sp, #4]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -60,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e30",
+      "form": {
+        "kind": "register-offset store",
+        "base": 1,
+        "source": 2,
+        "width": 1,
+        "offset_register": 5
+      },
+      "instruction": "strb    r2, [r1, r5]",
+      "previous_status": "unresolved",
+      "status": "conditional-local-stack",
+      "symbolic_destination": "entry SP-0x30 + deferred index",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": null,
+      "requires": "incoming list count <= 14 on response types that defer AIDs"
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e48",
+      "form": {
+        "kind": "register-offset store",
+        "base": 2,
+        "source": 3,
+        "width": 1,
+        "offset_register": 0
+      },
+      "instruction": "strb    r3, [r2, r0]",
+      "previous_status": "unresolved",
+      "status": "conditional-global",
+      "symbolic_destination": "entry R2 + deferred index",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "response list binding",
+      "requires": "incoming list count <= 14 on response types that defer AIDs"
+    },
+    {
+      "entry": "0x7d80",
+      "site": "0x7e56",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 5,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r5, [r0]",
+      "previous_status": "unresolved",
+      "status": "conditional-global",
+      "symbolic_destination": "entry R3",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "response count binding",
+      "requires": "type 2/4 has no deferred stores; otherwise incoming list count <= 14 on response types that defer AIDs"
+    },
+    {
+      "entry": "0x7e64",
+      "site": "0x7e64",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          14
+        ],
+        "width": 4,
+        "offset": -28,
+        "writeback": true
+      },
+      "instruction": "push    {r2, r3, r4, r5, r6, r7, lr}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -28,
+      "max_destination_span_bytes": 28
+    },
+    {
+      "entry": "0x7e64",
+      "site": "0x7e6c",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 5,
+        "source": 0,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r0, [r5]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "entry R1",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x8038 frame SP+4",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames"
+    },
+    {
+      "entry": "0x7e64",
+      "site": "0x7e72",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r1, [r0]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "entry R3",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x601c frame SP+8",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames"
+    },
+    {
+      "entry": "0x7e64",
+      "site": "0x7e92",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 5,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r5]",
+      "previous_status": "unresolved",
+      "status": "caller-stack",
+      "symbolic_destination": "entry R1",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x8038 frame SP+4",
+      "requires": "0x601c -> 0x8038 -> 0x7e64 ordinary frames"
+    },
+    {
+      "entry": "0x7e64",
+      "site": "0x7e96",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          0
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true
+      },
+      "instruction": "push    {r0}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -32,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x7eb4",
+      "site": "0x7eb4",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          4,
+          5,
+          6,
+          7,
+          14
+        ],
+        "width": 4,
+        "offset": -20,
+        "writeback": true
+      },
+      "instruction": "push    {r4, r5, r6, r7, lr}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -20,
+      "max_destination_span_bytes": 20
+    },
+    {
+      "entry": "0x7eb4",
+      "site": "0x7ec4",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 3,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r3, [r4]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0, initial header",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x200890",
+      "requires": null
+    },
+    {
+      "entry": "0x7eb4",
+      "site": "0x7ede",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 6,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r6, [r4]",
+      "previous_status": "unresolved",
+      "status": "conditional-global",
+      "symbolic_destination": "entry R0, final header",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "0x200890",
+      "requires": "reader preserves saved frame pointer: type 2/4, or incoming list count <= 14 on response types that defer AIDs"
+    },
+    {
+      "entry": "0x7eb4",
+      "site": "0x7ee8",
+      "form": {
+        "kind": "register-offset store",
+        "base": 4,
+        "source": 0,
+        "width": 1,
+        "offset_register": 7
+      },
+      "instruction": "strb    r0, [r4, r7]",
+      "previous_status": "unresolved",
+      "status": "conditional-global",
+      "symbolic_destination": "entry R0 + payload length + 1",
+      "max_destination_span_bytes": 15,
+      "ordinary_binding": "0x200891..0x20089f",
+      "requires": "reader preserves saved frame pointer: type 2/4, or incoming list count <= 14 on response types that defer AIDs"
+    },
+    {
+      "entry": "0x7f58",
+      "site": "0x7f58",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          0,
+          2,
+          4,
+          5,
+          6,
+          7
+        ],
+        "width": 4,
+        "offset": -24,
+        "writeback": true
+      },
+      "instruction": "push    {r0, r2, r4, r5, r6, r7}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -24,
+      "max_destination_span_bytes": 24
+    },
+    {
+      "entry": "0x7f58",
+      "site": "0x7f74",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 6,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r6, [r0]",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -44,
+      "max_destination_span_bytes": 1
+    },
+    {
+      "entry": "0x7f58",
+      "site": "0x7fa0",
+      "form": {
+        "kind": "register-offset store",
+        "base": 0,
+        "source": 6,
+        "width": 1,
+        "offset_register": 2
+      },
+      "instruction": "strb    r6, [r0, r2]",
+      "previous_status": "unresolved",
+      "status": "conditional-local-stack",
+      "symbolic_destination": "entry SP-0x28 + retained index",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": null,
+      "requires": "current working-list count <= 14 from reviewed producers"
+    },
+    {
+      "entry": "0x7f58",
+      "site": "0x7fc0",
+      "form": {
+        "kind": "register-offset store",
+        "base": 3,
+        "source": 5,
+        "width": 1,
+        "offset_register": 4
+      },
+      "instruction": "strb    r5, [r3, r4]",
+      "previous_status": "unresolved",
+      "status": "conditional-global",
+      "symbolic_destination": "entry R0 + retained index",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "queue_filter list binding",
+      "requires": "current working-list count <= 14 from reviewed producers"
+    },
+    {
+      "entry": "0x7f58",
+      "site": "0x7fcc",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 1,
+        "source": 2,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r2, [r1]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R1",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "queue_filter count binding",
+      "requires": null
+    },
+    {
+      "entry": "0x7fd8",
+      "site": "0x7fd8",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          4,
+          5
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true
+      },
+      "instruction": "push    {r4, r5}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -8,
+      "max_destination_span_bytes": 8
+    },
+    {
+      "entry": "0x7fd8",
+      "site": "0x7ff2",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 5,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r5, [r0]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + index, with count min(entry R3, 14)",
+      "max_destination_span_bytes": 14,
+      "ordinary_binding": "queue_copy list binding",
+      "requires": null
+    },
+    {
+      "entry": "0x7fd8",
+      "site": "0x8002",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 1,
+        "source": 3,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r3, [r1]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R1, on nonzero destination and request",
+      "max_destination_span_bytes": 1,
+      "ordinary_binding": "queue_copy count binding",
+      "requires": null
+    },
+    {
+      "entry": "0x8530",
+      "site": "0x8530",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          4
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true
+      },
+      "instruction": "push    {r4}",
+      "previous_status": "stack-relative",
+      "status": "local-stack",
+      "entry_sp_offset": -4,
+      "max_destination_span_bytes": 4
+    },
+    {
+      "entry": "0x8530",
+      "site": "0x853c",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 3,
+        "source": 4,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r4, [r3]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + index, with length entry R2",
+      "max_destination_span_bytes": 2208,
+      "ordinary_binding": [
+        {
+          "call": "0x4128",
+          "start": "0x200000",
+          "end_exclusive": "0x2008a0",
+          "bytes": 2208,
+          "startup_descriptor": "0x96c4"
+        },
+        {
+          "call": "0x4128",
+          "start": "0x200c84",
+          "end_exclusive": "0x200d28",
+          "bytes": 164,
+          "startup_descriptor": "0x96dc"
+        },
+        {
+          "call": "0x5f22",
+          "start": "0x2006cc",
+          "end_exclusive": "0x2006f8",
+          "bytes": 44,
+          "requires": "accepted stored configuration"
+        }
+      ],
+      "requires": null
+    },
+    {
+      "entry": "0x854c",
+      "site": "0x8556",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 3,
+        "source": 1,
+        "width": 1,
+        "offset": 0
+      },
+      "instruction": "strb    r1, [r3]",
+      "previous_status": "unresolved",
+      "status": "global",
+      "symbolic_destination": "entry R0 + index, with length entry R2",
+      "max_destination_span_bytes": 994,
+      "ordinary_binding": [
+        {
+          "call": "0x413e",
+          "start": "0x2008a0",
+          "end_exclusive": "0x200c82",
+          "bytes": 994,
+          "startup_descriptor": "0x96d0"
+        }
+      ],
+      "requires": null
+    }
+  ],
+  "limits": [
+    "Destination spans count possible addressed bytes, not the number written at every invocation.",
+    "Bindings apply to the verified direct normal-call contexts. A symbolic destination is not a pointer-validity or buffer-allocation proof.",
+    "Response payload and queue copy caps come from their helper code. Deferred-list and working-list bounds depend on admitted counts and ordinarily preserved stacks.",
+    "The selected receive traces use test caller buffers. Their observed addresses do not replace the frame-relative bindings for the original 0x601c caller.",
+    "The 0x7d6c staging write has normal observations only. Complete pointer lifetime, all admitted value lengths, and global footprint remain open.",
+    "No exclusion of indirect entries, other aliases, asynchronous writers, DMA, or effects outside the listed bodies."
+  ]
+}

@@ -9,6 +9,7 @@ The Quadzilla Adrenaline (DADR9802) is an inline tuner for the 1998.5–2002 Dod
 | What do you want to know? | Where to start |
 | --- | --- |
 | How does the module process inputs and settings? | [One firmware cycle, from inputs to outputs](docs/INDEX.md#one-firmware-cycle) |
+| How does it interact with the truck? | [Vehicle interfaces and unexpected behavior](docs/VEHICLE_INTEGRATION.md) |
 | What does a gauge or setting number mean? | [AID reference](docs/AID_REFERENCE.md) and the lookup below |
 | Can an imported tune carry a setting the editor omits? | [Tune-file import and activation](docs/TUNE_FILE_IMPORT_REVIEW.md) |
 | How do the app and the module communicate? | [Technical reference](docs/TECHNICAL_REFERENCE.md#x2com-protocol) |

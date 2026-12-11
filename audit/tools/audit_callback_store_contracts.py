@@ -52,13 +52,14 @@ def join(a, b):
 
 
 def analyze(raw, instructions, entry, pointers, additional_entries=(), allow_external_edges=False, computed_targets=None,
-            frame_transfer_targets=(), callee_contracts=None, finite_joins=False):
+            frame_transfer_targets=(), callee_contracts=None, finite_joins=False, inspect_registers=None):
     """Explore both conditional successors; merge unequal constants to unknown.
 
     Calls are local summaries: preserve SP/R4-R11, forget caller-saved regs.
     Their transitive stores remain explicit obligations, never silently closed.
     Optional reviewed parent-frame transfers bypass ordinary call summaries.
     Optional finite joins retain bounded integer alternatives and widen to unknown.
+    An optional mapping of sites to register indices exposes their entry states.
     """
     initial = tuple([None]*13+[('entry_sp', 0), None, None]+[None]*len(STACK_OFFSETS))
     states = {at: initial for at in (entry, *additional_entries)}
@@ -282,6 +283,9 @@ def analyze(raw, instructions, entry, pointers, additional_entries=(), allow_ext
         result['frame_transfer_edges'] = [{'site': hex(a), 'target': hex(b)} for a, b in sorted(frame_transfers.items())]
     if used_contracts:
         result['applied_call_contracts'] = [{'site': hex(a), 'target': hex(b)} for a, b in sorted(used_contracts.items())]
+    if inspect_registers:
+        result['registers_before'] = {at: {reg: states[at][reg] for reg in registers}
+                                      for at, registers in inspect_registers.items()}
     return result
 
 

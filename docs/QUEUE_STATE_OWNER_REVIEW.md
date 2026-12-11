@@ -42,6 +42,12 @@ its epilogue uses a popped return address through R0.
 
 ## What the reference inventory establishes
 
+The [store coverage ledger](STORE_CONTEXT_COVERAGE.md#capture-percent-and-queue-state)
+now corroborates the startup copy and the ordinary response-reader count
+write for `0x2007D2/DB/E0`. The deferred count does not exceed the captured
+count under admitted calls. Additional producer and alias exclusions still
+depend on the wider assumptions recorded there.
+
 The [source-bound reference inventory](../audit/data/queue_state_refs.json)
 finds only four aligned image words pointing into the `0x2007C8..0x20088F`
 state block: three `0x2007C8` base literals at `0x8034`, `0x81A4` and

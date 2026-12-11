@@ -49,6 +49,7 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### Vehicle inputs and CAN
 
+- [Truck interfaces and unexpected behavior](VEHICLE_INTEGRATION.md) connects the firmware paths to the documented harness and records open physical questions.
 - [ADC conversion and moving averages](ADC_PIPELINE_REVIEW.md) and [capture request selection](CAPTURE_HELPER_REVIEW.md).
 - [SPI setup](SPI_SETUP_REVIEW.md), [transfer primitives](SPI_TRANSFER_REVIEW.md), [24-step initialization](SPI_INITIALIZATION_REVIEW.md), [template provenance](SPI_TEMPLATE_PROVENANCE_REVIEW.md), and [MCP2515 command mapping and conditional bit rate](SPI_CAN_CONTROLLER_REVIEW.md).
 - [Capture parser](CAPTURE_PARSER_REVIEW.md), [capture-derived percent](CAPTURE_PERCENT_CONTROL_REVIEW.md), and [SPI output states](SPI_STATE_MACHINE_REVIEW.md).
@@ -62,6 +63,8 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### Shared memory and interrupt effects
 
+- [Store destination coverage](STORE_CONTEXT_COVERAGE.md) links all 1,063 sites to their current evidence and provides an offline SRAM address query.
+- [Control and ADC stores](CONTROL_STORE_CONTEXT_REVIEW.md), [peripheral and main-state stores](PERIPHERAL_STORE_CONTEXT_REVIEW.md), [buffer helpers](BUFFER_STORE_CONTEXT_REVIEW.md), and [ARM and copied Thumb stores](ARM_TEMPLATE_STORE_REVIEW.md).
 - [Store inventory](GLOBAL_STORE_INVENTORY_REVIEW.md), [startup table lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md), and [copy, fill and staging footprints](GENERIC_WRITER_FOOTPRINT_REVIEW.md).
 - [TC2 callback](TC2_CALLBACK_REVIEW.md), [its flag helpers](TC2_FLAG_HELPER_REVIEW.md), and [selected callback interleavings](CONTROL_CALLBACK_INTERLEAVING_REVIEW.md).
 - [Callback-local stores](CALLBACK_STORE_CONTRACT_REVIEW.md), [transitive stores](CALLBACK_TRANSITIVE_STORE_REVIEW.md), [broad Thumb store analysis](THUMB_STORE_PROVENANCE_REVIEW.md), and [dispatcher-frame store destinations](DISPATCHER_STORE_CONTEXT_REVIEW.md).

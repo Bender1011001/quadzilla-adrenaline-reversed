@@ -1,0 +1,1046 @@
+{
+  "format": "quadzilla-peripheral-store-context-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "counts": {
+    "singleton": 16,
+    "finite-set": 3
+  },
+  "stores": [
+    {
+      "site": "0x6b7e",
+      "entry": "0x6b64",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 24
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0120"
+      ],
+      "formula": "word[0x2005E0] + 0x120",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_helper_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_state_machine_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0120"
+        ]
+      }
+    },
+    {
+      "site": "0x6b80",
+      "entry": "0x6b64",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 4,
+        "width": 4,
+        "offset": 0
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0108"
+      ],
+      "formula": "word[0x2005E0] + 0x108",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_helper_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/spi_state_machine_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0108"
+        ]
+      }
+    },
+    {
+      "site": "0x6b82",
+      "entry": "0x6b64",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 5,
+        "width": 4,
+        "offset": 4
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe010c"
+      ],
+      "formula": "word[0x2005E0] + 0x10c",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_helper_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/spi_state_machine_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe010c"
+        ]
+      }
+    },
+    {
+      "site": "0x6bba",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 32
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0120"
+      ],
+      "formula": "word[0x2005E0] + 0x120",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0120"
+        ]
+      }
+    },
+    {
+      "site": "0x6bbc",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 5,
+        "width": 4,
+        "offset": 8
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0108"
+      ],
+      "formula": "word[0x2005E0] + 0x108",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0108"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0108"
+        ]
+      }
+    },
+    {
+      "site": "0x6bbe",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 6,
+        "width": 4,
+        "offset": 12
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe010c"
+      ],
+      "formula": "word[0x2005E0] + 0x10c",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe010c"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe010c"
+        ]
+      }
+    },
+    {
+      "site": "0x6bc0",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 4,
+        "width": 4,
+        "offset": 0
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0100"
+      ],
+      "formula": "word[0x2005E0] + 0x100",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0100"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0100"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0100"
+        ]
+      }
+    },
+    {
+      "site": "0x6bc2",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 6,
+        "width": 4,
+        "offset": 4
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0104"
+      ],
+      "formula": "word[0x2005E0] + 0x104",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0104"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0104"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0104"
+        ]
+      }
+    },
+    {
+      "site": "0x6bc8",
+      "entry": "0x6b9c",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 32
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffe0120"
+      ],
+      "formula": "word[0x2005E0] + 0x120",
+      "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/capture_parser_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_initialization_emulation.json": [
+          "0xfffe0120"
+        ],
+        "audit/data/spi_transfer_emulation.json": [
+          "0xfffe0120"
+        ]
+      }
+    },
+    {
+      "site": "0x6fa6",
+      "entry": "0x6fa0",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 28
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffa001c"
+      ],
+      "formula": "caller literal 0xFFFA0000 + 0x1C",
+      "condition": "TC0_SR bit 16 clear on the normal call from 0x538A.",
+      "observed_addresses_by_artifact": {
+        "audit/data/control_scalar_integration.json": [
+          "0xfffa001c"
+        ]
+      }
+    },
+    {
+      "site": "0x6fbc",
+      "entry": "0x6fb4",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffa00c0"
+      ],
+      "formula": "word[0x2006f8]",
+      "condition": "Initialized timer block pointer preserved on the normal setup path.",
+      "observed_addresses_by_artifact": {
+        "audit/data/timer_setup_emulation.json": [
+          "0xfffa00c0"
+        ]
+      }
+    },
+    {
+      "site": "0x6fc2",
+      "entry": "0x6fb4",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffa00c4"
+      ],
+      "formula": "word[0x2006fc]",
+      "condition": "Initialized timer block pointer preserved on the normal setup path.",
+      "observed_addresses_by_artifact": {
+        "audit/data/timer_setup_emulation.json": [
+          "0xfffa00c4"
+        ]
+      }
+    },
+    {
+      "site": "0x7400",
+      "entry": "0x73e4",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 4,
+        "source": 3,
+        "width": 4,
+        "offset_register": 2
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0x200000",
+        "0x200004",
+        "0x200008",
+        "0x20000c",
+        "0x200010",
+        "0x200014",
+        "0x200018",
+        "0x20001c",
+        "0x200020",
+        "0x200024",
+        "0x200028",
+        "0x20002c",
+        "0x200030",
+        "0x200034",
+        "0x200038",
+        "0x20003c",
+        "0x200040",
+        "0x200044",
+        "0x200048",
+        "0x20004c",
+        "0x200050",
+        "0x200054",
+        "0x200058",
+        "0x20005c",
+        "0x200060",
+        "0x200064",
+        "0x200068",
+        "0x20006c",
+        "0x200070",
+        "0x200074",
+        "0x200078",
+        "0x20007c"
+      ],
+      "formula": "0x200000 + 4*i, 0 <= i < 32",
+      "condition": "word[0x4] differs from (word[0x104004] + 0x1000) modulo 2**32.",
+      "observed_addresses_by_artifact": {
+        "audit/data/startup_table_lifetime.json": [
+          "0x200000",
+          "0x200004",
+          "0x200008",
+          "0x20000c",
+          "0x200010",
+          "0x200014",
+          "0x200018",
+          "0x20001c",
+          "0x200020",
+          "0x200024",
+          "0x200028",
+          "0x20002c",
+          "0x200030",
+          "0x200034",
+          "0x200038",
+          "0x20003c",
+          "0x200040",
+          "0x200044",
+          "0x200048",
+          "0x20004c",
+          "0x200050",
+          "0x200054",
+          "0x200058",
+          "0x20005c",
+          "0x200060",
+          "0x200064",
+          "0x200068",
+          "0x20006c",
+          "0x200070",
+          "0x200074",
+          "0x200078",
+          "0x20007c"
+        ],
+        "audit/data/vector_table_alias.json": [
+          "0x200000",
+          "0x200004",
+          "0x200008",
+          "0x20000c",
+          "0x200010",
+          "0x200014",
+          "0x200018",
+          "0x20001c",
+          "0x200020",
+          "0x200024",
+          "0x200028",
+          "0x20002c",
+          "0x200030",
+          "0x200034",
+          "0x200038",
+          "0x20003c",
+          "0x200040",
+          "0x200044",
+          "0x200048",
+          "0x20004c",
+          "0x200050",
+          "0x200054",
+          "0x200058",
+          "0x20005c",
+          "0x200060",
+          "0x200064",
+          "0x200068",
+          "0x20006c",
+          "0x200070",
+          "0x200074",
+          "0x200078",
+          "0x20007c"
+        ]
+      }
+    },
+    {
+      "site": "0x7414",
+      "entry": "0x73e4",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 4,
+        "source": 3,
+        "width": 4,
+        "offset_register": 2
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0x200004",
+        "0x200008",
+        "0x20000c",
+        "0x200010",
+        "0x200014"
+      ],
+      "formula": "0x200000 + 4*i, 1 <= i < 6",
+      "condition": "word[0x4] differs from (word[0x104004] + 0x1000) modulo 2**32.",
+      "observed_addresses_by_artifact": {
+        "audit/data/startup_table_lifetime.json": [
+          "0x200004",
+          "0x200008",
+          "0x20000c",
+          "0x200010",
+          "0x200014"
+        ],
+        "audit/data/vector_table_alias.json": [
+          "0x200004",
+          "0x200008",
+          "0x20000c",
+          "0x200010",
+          "0x200014"
+        ]
+      }
+    },
+    {
+      "site": "0x74ae",
+      "entry": "0x7498",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 0,
+        "source": 2,
+        "width": 4,
+        "offset_register": 1
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffff124"
+      ],
+      "formula": "word[0x200798] + 0x124",
+      "condition": "Vector comparison mismatch reaches the flash wrapper and its mask save. Initialized AIC pointer preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/pio_interrupt_emulation.json": [
+          "0xfffff124"
+        ],
+        "audit/data/vector_table_alias.json": [
+          "0xfffff124"
+        ]
+      }
+    },
+    {
+      "site": "0x74be",
+      "entry": "0x74b4",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 2,
+        "source": 0,
+        "width": 4,
+        "offset_register": 1
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffff120"
+      ],
+      "formula": "word[0x200798] + 0x120",
+      "condition": "Flash wrapper returns from the copied helper to restore the saved mask. Initialized AIC pointer preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/pio_interrupt_emulation.json": [
+          "0xfffff120"
+        ],
+        "audit/data/vector_table_alias.json": [
+          "0xfffff120"
+        ]
+      }
+    },
+    {
+      "site": "0x74f6",
+      "entry": "0x74e8",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 3,
+        "source": 1,
+        "width": 4,
+        "offset_register": 2
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffff124"
+      ],
+      "formula": "word[0x200798] + 0x124",
+      "condition": "Normal PIO setup or reinitialization. Initialized AIC pointer preserved.",
+      "observed_addresses_by_artifact": {
+        "audit/data/pio_interrupt_emulation.json": [
+          "0xfffff124"
+        ]
+      }
+    },
+    {
+      "site": "0x77ca",
+      "entry": "0x77b8",
+      "raw_form": {
+        "kind": "register-offset store",
+        "base": 2,
+        "source": 3,
+        "width": 4,
+        "offset_register": 1
+      },
+      "byte_count": 4,
+      "addresses": [
+        "0xfffff130"
+      ],
+      "formula": "word[0x200798] + 0x130",
+      "condition": "Normal reset continuation, ten iterations at one address. Initialized AIC pointer preserved.",
+      "observed_addresses_by_artifact": {}
+    },
+    {
+      "site": "0x7868",
+      "entry": "0x77b8",
+      "raw_form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 6,
+        "width": 1,
+        "offset": 0
+      },
+      "byte_count": 1,
+      "addresses": [
+        "0x200713",
+        "0x200716",
+        "0x200ad2"
+      ],
+      "formula": "R0 literal from 0x7866, 0x798E or 0x7A14",
+      "condition": "Normal fallthrough from 0x7866, or audited branches at 0x7990 and 0x7A16.",
+      "observed_addresses_by_artifact": {}
+    }
+  ],
+  "source_pointer_slots": {
+    "0x2005e0": {
+      "source": "0x9cc8",
+      "value": "0xfffe0000"
+    },
+    "0x2006f8": {
+      "source": "0x9de0",
+      "value": "0xfffa00c0"
+    },
+    "0x2006fc": {
+      "source": "0x9de4",
+      "value": "0xfffa00c4"
+    },
+    "0x200798": {
+      "source": "0x9e80",
+      "value": "0xfffff000"
+    }
+  },
+  "incoming_direct_transfers": {
+    "0x6b64": {
+      "kind": "BL",
+      "sites": [
+        "0x5790",
+        "0x57b2",
+        "0x57e2",
+        "0x57f8",
+        "0x580e",
+        "0x5824",
+        "0x583a",
+        "0x5850",
+        "0x5866",
+        "0x587c",
+        "0x5892",
+        "0x58a8",
+        "0x58be",
+        "0x58d4",
+        "0x58ea",
+        "0x58fe",
+        "0x5914",
+        "0x592a",
+        "0x5940",
+        "0x5956",
+        "0x596c",
+        "0x5982",
+        "0x5998",
+        "0x5ab4",
+        "0x5af4",
+        "0x5c8a",
+        "0x5d40",
+        "0x5d72",
+        "0x5d94",
+        "0x5dc8",
+        "0x5e38",
+        "0x5e7e"
+      ]
+    },
+    "0x6b9c": {
+      "kind": "BL",
+      "sites": [
+        "0x57cc",
+        "0x5a7c"
+      ]
+    },
+    "0x6fa0": {
+      "kind": "BL",
+      "sites": [
+        "0x538a"
+      ]
+    },
+    "0x6fb4": {
+      "kind": "BL",
+      "sites": [
+        "0x757a"
+      ]
+    },
+    "0x73e4": {
+      "kind": "BL",
+      "sites": [
+        "0x77da"
+      ]
+    },
+    "0x6b20": {
+      "kind": "BL",
+      "sites": [
+        "0x7422"
+      ]
+    },
+    "0x7498": {
+      "kind": "BL",
+      "sites": [
+        "0x6b2c"
+      ]
+    },
+    "0x74b4": {
+      "kind": "BL",
+      "sites": [
+        "0x6b3a"
+      ]
+    },
+    "0x74e8": {
+      "kind": "BL",
+      "sites": [
+        "0x55e4",
+        "0x77e8",
+        "0x78c0"
+      ]
+    },
+    "0x7868": {
+      "kind": "B",
+      "sites": [
+        "0x7990",
+        "0x7a16"
+      ]
+    }
+  },
+  "reset_transfer": {
+    "site": "0x4088",
+    "target": "0x77b8"
+  },
+  "literal_witnesses": {
+    "0x4084": {
+      "literal": "0x410c",
+      "value": "0x77b9",
+      "register": "r0"
+    },
+    "0x4116": {
+      "literal": "0x4144",
+      "value": "0x96c4",
+      "register": "r4"
+    },
+    "0x4118": {
+      "literal": "0x4148",
+      "value": "0x96e8",
+      "register": "r5"
+    },
+    "0x5786": {
+      "literal": "0x59d8",
+      "value": "0x2005c4",
+      "register": "r6"
+    },
+    "0x59ee": {
+      "literal": "0x5cdc",
+      "value": "0x2005c4",
+      "register": "r4"
+    },
+    "0x5cf6": {
+      "literal": "0x5df0",
+      "value": "0x2005c4",
+      "register": "r5"
+    },
+    "0x5e30": {
+      "literal": "0x5eb0",
+      "value": "0x2005c4",
+      "register": "r7"
+    },
+    "0x6b4e": {
+      "literal": "0x6b60",
+      "value": "0xfffff43c",
+      "register": "r0"
+    },
+    "0x6bae": {
+      "literal": "0x6bd4",
+      "value": "0xfffe0008",
+      "register": "r0"
+    },
+    "0x5388": {
+      "literal": "0x5620",
+      "value": "0xfffa0000",
+      "register": "r0"
+    },
+    "0x6fb6": {
+      "literal": "0x70cc",
+      "value": "0x2006f8",
+      "register": "r5"
+    },
+    "0x73f0": {
+      "literal": "0x7430",
+      "value": "0x104004",
+      "register": "r2"
+    },
+    "0x7498": {
+      "literal": "0x77a8",
+      "value": "0x200788",
+      "register": "r0"
+    },
+    "0x74b4": {
+      "literal": "0x77a8",
+      "value": "0x200788",
+      "register": "r0"
+    },
+    "0x74ee": {
+      "literal": "0x77a8",
+      "value": "0x200788",
+      "register": "r0"
+    },
+    "0x77c6": {
+      "literal": "0x7a40",
+      "value": "0x200788",
+      "register": "r5"
+    },
+    "0x7866": {
+      "literal": "0x7a88",
+      "value": "0x200ad2",
+      "register": "r0"
+    },
+    "0x798e": {
+      "literal": "0x7ae4",
+      "value": "0x200713",
+      "register": "r0"
+    },
+    "0x7a14": {
+      "literal": "0x7a78",
+      "value": "0x200716",
+      "register": "r0"
+    }
+  },
+  "spi_callers": {
+    "0x5790": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x578e"
+    },
+    "0x57b2": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x57b0"
+    },
+    "0x57e2": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x57e0"
+    },
+    "0x57f8": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x57f6"
+    },
+    "0x580e": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x580c"
+    },
+    "0x5824": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5822"
+    },
+    "0x583a": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5838"
+    },
+    "0x5850": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x584e"
+    },
+    "0x5866": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5864"
+    },
+    "0x587c": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x587a"
+    },
+    "0x5892": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5890"
+    },
+    "0x58a8": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x58a6"
+    },
+    "0x58be": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x58bc"
+    },
+    "0x58d4": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x58d2"
+    },
+    "0x58ea": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x58e8"
+    },
+    "0x58fe": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x58fc"
+    },
+    "0x5914": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5912"
+    },
+    "0x592a": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5928"
+    },
+    "0x5940": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x593e"
+    },
+    "0x5956": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5954"
+    },
+    "0x596c": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x596a"
+    },
+    "0x5982": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5980"
+    },
+    "0x5998": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x5996"
+    },
+    "0x57cc": {
+      "entry": "0x575c",
+      "state_base_load": "0x5786",
+      "r0_load": "0x57ca"
+    },
+    "0x5ab4": {
+      "entry": "0x59e8",
+      "state_base_load": "0x59ee",
+      "r0_load": "0x59fe"
+    },
+    "0x5af4": {
+      "entry": "0x59e8",
+      "state_base_load": "0x59ee",
+      "r0_load": "0x59fe"
+    },
+    "0x5a7c": {
+      "entry": "0x59e8",
+      "state_base_load": "0x59ee",
+      "r0_load": "0x5a7a"
+    },
+    "0x5c8a": {
+      "entry": "0x59e8",
+      "state_base_load": "0x59ee",
+      "r0_load": "0x5c88"
+    },
+    "0x5d40": {
+      "entry": "0x5cf0",
+      "state_base_load": "0x5cf6",
+      "r0_load": "0x5d1a"
+    },
+    "0x5d72": {
+      "entry": "0x5cf0",
+      "state_base_load": "0x5cf6",
+      "r0_load": "0x5d1a"
+    },
+    "0x5d94": {
+      "entry": "0x5cf0",
+      "state_base_load": "0x5cf6",
+      "r0_load": "0x5d8a"
+    },
+    "0x5dc8": {
+      "entry": "0x5cf0",
+      "state_base_load": "0x5cf6",
+      "r0_load": "0x5d8a"
+    },
+    "0x5e38": {
+      "entry": "0x5e04",
+      "state_base_load": "0x5e30",
+      "r0_load": "0x5e36"
+    },
+    "0x5e7e": {
+      "entry": "0x5e04",
+      "state_base_load": "0x5e30",
+      "r0_load": "0x5e7c"
+    }
+  },
+  "main_state_predecessors": [
+    {
+      "site": "0x7866",
+      "literal_load": "0x7866",
+      "address": "0x200ad2"
+    },
+    {
+      "site": "0x7990",
+      "literal_load": "0x798e",
+      "address": "0x200713"
+    },
+    {
+      "site": "0x7a16",
+      "literal_load": "0x7a14",
+      "address": "0x200716"
+    }
+  ],
+  "instruction_visit_witnesses": {
+    "audit/data/startup_table_lifetime.json": {
+      "starts": [
+        "0x77ca",
+        "0x7866",
+        "0x7868"
+      ],
+      "cases": 16
+    },
+    "audit/data/main_loop_dispatch_emulation.json": {
+      "starts": [
+        "0x7868",
+        "0x7a14",
+        "0x7a16"
+      ],
+      "cases": 2
+    }
+  },
+  "evidence": {
+    "direct_transfers": "audit/data/execution_discovery_audit.json",
+    "reset_transfer": "audit/data/indirect_transfer_provenance.json",
+    "prior_stores": "audit/data/thumb_store_provenance.json"
+  },
+  "limits": [
+    "Audit applies to immutable V2.8.4HF bytes and the reviewed normal entries, direct transfers and returns.",
+    "SPI caller R0 provenance relies on the reviewed ordinary paths from the listed loads to their calls.",
+    "SRAM pointer values assume descriptor initialization and intact slots at each load.",
+    "Address evidence is checked where an existing trace records the store address and width. Visits to 0x77CA and 0x7868 are instruction-path evidence.",
+    "Destination contracts cover only these 19 CPU store sites. Alternate entries, other writers and DMA access remain separate."
+  ]
+}
