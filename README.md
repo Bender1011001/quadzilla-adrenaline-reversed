@@ -26,10 +26,16 @@ Run from the repo root with Python 3.10 or newer. These commands use the committ
 ```sh
 python tools/aid_lookup.py 85
 python tools/aid_lookup.py 85 --json
+python tools/entry_lookup.py 0x4d38 --json
 python -m unittest discover -s tests -t .
 ```
 
 For AID 85, **Maximum Fuel Stretch**, the V2 Dodge profile lists 1,200–2,200 microseconds. The reviewed firmware handler clamps the raw value to **800–2,200** and copies the clamped value to the readback field. Actual pump pulse width depends on later gates and calculations. [Handler review](docs/REMAINING_AID_UPDATE_REVIEW.md#scalar-clamp-and-echo-contracts) · [Control path](docs/BACKDOWN_STRETCH_REVIEW.md)
+
+The address lookup shows the role, instruction range, direct transfer sites
+and evidence for a recorded firmware entry. Copied helpers can also be
+queried by their SRAM address, such as `0x200C94`. Follow the linked review
+for input, output and state details.
 
 ## How far the analysis goes
 
