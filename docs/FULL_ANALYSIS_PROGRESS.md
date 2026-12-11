@@ -502,6 +502,10 @@ joins the normal six-byte Settings write to the original AID 226 handler,
 AID-only acknowledgement and gauge values. It is the only variable-width
 AID with an in-table staging pointer. The open transport scope includes
 alternate admission and additional raw-staging consumers.
+The [app source summary](TUNE_FILE_IMPORT_REVIEW.md#where-the-other-values-come-from)
+accounts for the seven connection-time Settings writes, the dashboard power
+selector and the built-in default path alongside the Custom Tuning list.
+Imported tune values stay scoped to the activation list.
 
 ## Outstanding requirements
 

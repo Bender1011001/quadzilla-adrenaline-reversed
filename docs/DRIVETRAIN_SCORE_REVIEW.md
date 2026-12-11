@@ -159,7 +159,8 @@ AID 226. `MainActivity$1.handleMessage` calls
 `BluetoothChatService.writeSettingAIDtoDevice` if connected. The service
 reads the saved circumference and sends the profile's two option values
 through formatter 8, `AVDriveTrainInfoFormatter`. This setting is outside
-the normal Custom Tuning import path. [V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json) · [Tune activation](TUNE_FILE_IMPORT_REVIEW.md)
+the normal Custom Tuning import path. Connection setup can also resend the
+saved value before activating the tune. [V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json) · [Settings and tune activation](TUNE_FILE_IMPORT_REVIEW.md#where-the-other-values-come-from)
 
 The formatter parses the circumference as a binary32 float, widens it to
 binary64, multiplies by 10 and truncates to an integer. Of the 253 exact
