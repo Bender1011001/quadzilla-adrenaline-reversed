@@ -1,0 +1,449 @@
+{
+  "format": "quadzilla-function-reviews-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "entries": [
+    {
+      "entry": "0x5f34",
+      "role": "Mirror working configuration into AID response SRAM",
+      "inputs": "Working configuration at 0x2006CC, with the current response byte at 0x200BD9 supplying retained bits.",
+      "outputs": "Refreshes the response fields from configuration. The AID 151 mirror leaves the final response byte at 0x200BE9 unchanged.",
+      "side_effects": "Copies configuration bytes and halfwords, masks 0x2006CD to seven bits for 0x200BC4, and updates bits 0 and 1 of 0x200BD9 from the corresponding source flags. Writes both bytes of the AID 151 halfword in sequence to 0x200BE8.",
+      "callers": [
+        "0x5f14 at 0x5f26, after conditional configuration restore"
+      ],
+      "callees": [],
+      "confidence": "Original-byte executions visit all 92 starts and record ordered stores plus the subsequent original AID 151 readback.",
+      "evidence": [
+        "docs/INITIAL_STATE_CONFIG_REVIEW.md",
+        "audit/data/config_response_mirror_emulation.json",
+        "audit/data/config_restore_emulation.json"
+      ],
+      "limits": [
+        "The restore source lies outside the application image. Actual unit configuration and which response reads occur after startup are unverified."
+      ]
+    },
+    {
+      "entry": "0x601c",
+      "role": "Receive staged AIDs and dispatch parameter updates",
+      "inputs": "Active foreground cycle and initialized receive, staging and working state. The helper 0x8038 writes a reported AID list and byte count into the local frame.",
+      "outputs": "Processes reported AIDs in list order only when 0x8038 returns 1 and the list is nonempty. Dispatches supported handlers and unwinds the original frame when complete.",
+      "side_effects": "Handlers clamp and apply staging values, update derived fields and response echoes, and mark refresh or configuration-change state where selected.",
+      "callers": [
+        "0x76cc at 0x76dc"
+      ],
+      "callees": [
+        "0x8038",
+        "0x4384",
+        "0x47b0",
+        "0x6b08",
+        "0x6b10",
+        "0x7128",
+        "0x7138",
+        "0x7160",
+        "0x8574",
+        "0x8584"
+      ],
+      "confidence": "Raw dispatch and continuation review, original-byte handler executions, and parent-frame store analysis.",
+      "evidence": [
+        "docs/AID_DISPATCH_SELECTOR_UPDATES.md",
+        "docs/REMAINING_AID_UPDATE_REVIEW.md",
+        "docs/DISPATCHER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/aid_validation_dispatch.json",
+        "audit/data/remaining_update_emulation.json",
+        "audit/data/dispatcher_store_context.json"
+      ],
+      "limits": [
+        "Handler campaign supplies receive metadata through a scripted boundary. Local handler and store evidence leaves complete transport admission, parameter meanings and wider writer provenance open."
+      ]
+    },
+    {
+      "entry": "0x6042",
+      "role": "Apply the lower limit for the AID 136 curve endpoint",
+      "inputs": "Active 0x601C frame, R3 with the endpoint candidate, and R0 with the curve base.",
+      "outputs": "Raises R3 to 50 if below 50, then falls through to 0x6048.",
+      "side_effects": "Changes the candidate register. The following continuations produce the stores.",
+      "callers": [
+        "0x601c AID 136 handler at 0x6a3e"
+      ],
+      "callees": [],
+      "confidence": "Original Thumb bytes, parent-frame transfer analysis and bounded handler replay.",
+      "evidence": [
+        "docs/REMAINING_AID_UPDATE_REVIEW.md",
+        "audit/data/remaining_entry_emulation.json",
+        "audit/data/dispatcher_store_context.json"
+      ],
+      "limits": [
+        "Requires the parent frame and register state. Eventual return uses the original 0x601C frame."
+      ]
+    },
+    {
+      "entry": "0x6048",
+      "role": "Store the AID 136 working endpoint and select its echo",
+      "inputs": "Active 0x601C frame, R0 with the curve base and R3 with the selected endpoint byte.",
+      "outputs": "Passes R0=0x200C35 and the endpoint in R3 to 0x604C.",
+      "side_effects": "Stores the low R3 byte at curve base plus 0xF.",
+      "callers": [
+        "0x6042 fall-through",
+        "0x601c AID 136 upper path at 0x6a44"
+      ],
+      "callees": [],
+      "confidence": "Original Thumb bytes, parent-frame transfer analysis and bounded handler replay.",
+      "evidence": [
+        "docs/REMAINING_AID_UPDATE_REVIEW.md",
+        "audit/data/remaining_entry_emulation.json",
+        "audit/data/dispatcher_store_context.json"
+      ],
+      "limits": [
+        "The endpoint store assumes the curve base supplied by the parent handler. Eventual return uses the original 0x601C frame."
+      ]
+    },
+    {
+      "entry": "0x604c",
+      "role": "Store a selected curve response echo byte",
+      "inputs": "Active 0x601C frame, R0 with the selected echo address, and R3 with the value.",
+      "outputs": "Falls through to loop advance at 0x604E.",
+      "side_effects": "Stores the low R3 byte to [R0]. The admitted handler contexts select the 16 odd-byte addresses 0x200C17 through 0x200C35.",
+      "callers": [
+        "0x601c curve handler transfers for AIDs 121–135",
+        "0x6048 fall-through for AID 136"
+      ],
+      "callees": [],
+      "confidence": "Original Thumb bytes and parent-frame finite destination analysis checked against observed stores.",
+      "evidence": [
+        "docs/REMAINING_AID_UPDATE_REVIEW.md",
+        "docs/DISPATCHER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/remaining_entry_emulation.json",
+        "audit/data/dispatcher_store_context.json"
+      ],
+      "limits": [
+        "The listed addresses depend on known parent-handler paths and a valid parent frame."
+      ]
+    },
+    {
+      "entry": "0x604e",
+      "role": "Advance the parent AID dispatcher loop",
+      "inputs": "Active 0x601C frame with byte index at SP+4, count at SP+8, AID list at SP+12, and original saved return state.",
+      "outputs": "Advances the index modulo 256, then dispatches the next AID or unwinds through the parent epilogue.",
+      "side_effects": "Updates the index in the existing frame. Further stores depend on the selected handler.",
+      "callers": [
+        "0x601c ordinary handler continuations, including the AID 116/120 transfer at 0x684c",
+        "0x604c fall-through"
+      ],
+      "callees": [
+        "0x4384",
+        "0x47b0",
+        "0x6b08",
+        "0x6b10",
+        "0x7128",
+        "0x7138",
+        "0x7160",
+        "0x8574",
+        "0x8584"
+      ],
+      "confidence": "Original Thumb loop, frame-aware control flow and bounded original-byte handler coverage.",
+      "evidence": [
+        "docs/REMAINING_AID_UPDATE_REVIEW.md",
+        "docs/DISPATCHER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/remaining_entry_emulation.json",
+        "audit/data/dispatcher_store_context.json"
+      ],
+      "limits": [
+        "Listed calls are reachable through subsequent handler dispatches. The loop advance itself requires the valid 0x601C frame and uses no scalar register arguments."
+      ]
+    },
+    {
+      "entry": "0x7b60",
+      "role": "Calculate CRC-8/SAE-J1850",
+      "inputs": "R0 points to readable bytes. The low byte of R1 supplies the count.",
+      "outputs": "Returns the CRC in R0 using initial value 0xFF, MSB-first polynomial 0x1D, and final XOR 0xFF.",
+      "side_effects": "Reads the supplied byte range. Writes are confined to the local stack.",
+      "callers": [
+        "0x7bcc",
+        "0x7e64",
+        "0x7eb4"
+      ],
+      "callees": [],
+      "confidence": "Original instruction trace and bounded CRC and frame executions.",
+      "evidence": [
+        "docs/PAYLOAD_WALKER_REVIEW.md",
+        "audit/data/payload_walker_emulation.json",
+        "audit/data/frame_reader_emulation.json"
+      ],
+      "limits": [
+        "The pointer and count must describe readable input. The helper has no capacity parameter."
+      ]
+    },
+    {
+      "entry": "0x7bf8",
+      "role": "Select the encoded width of an AID value",
+      "inputs": "R1 supplies the AID. R0 supplies the caller's lookahead value.",
+      "outputs": "Returns 1 for AIDs 0–74, 2 for 75–149, 3 for 150–184, and 4 for 185–219. For AIDs 220 and above the helper retains incoming R0.",
+      "side_effects": "Only register state changes.",
+      "callers": [
+        "0x7cc4",
+        "0x7d80"
+      ],
+      "callees": [],
+      "confidence": "Static comparison sequence and bounded original-byte width checks.",
+      "evidence": [
+        "docs/PAYLOAD_WALKER_REVIEW.md",
+        "audit/data/payload_walker_emulation.json",
+        "audit/data/frame_reader_emulation.json"
+      ],
+      "limits": [
+        "The calling routine owns validation and capacity for any variable-width value."
+      ]
+    },
+    {
+      "entry": "0x7c1c",
+      "role": "Resolve an AID to its table-1 staging pointer",
+      "inputs": "R0 supplies an AID in the documented table domain.",
+      "outputs": "Returns the pointer from the table beginning at 0xA91C. An unmapped slot returns zero.",
+      "side_effects": "Reads the table and its address-calculation literals.",
+      "callers": [
+        "0x7cc4 at 0x7d4e"
+      ],
+      "callees": [],
+      "confidence": "Raw address calculation and original-byte resolver checks.",
+      "evidence": [
+        "docs/PAYLOAD_WALKER_REVIEW.md",
+        "docs/AID_TABLE_BOUNDARY_REVIEW.md",
+        "audit/data/payload_walker_emulation.json"
+      ],
+      "limits": [
+        "The defined table contains 255 slots. A nonzero result does not independently establish destination capacity or writer ownership."
+      ]
+    },
+    {
+      "entry": "0x7c68",
+      "role": "Resolve an AID to its table-2 response pointer",
+      "inputs": "R0 supplies an AID in the documented table domain.",
+      "outputs": "Returns the pointer from the table beginning at 0xAD18. An unmapped slot returns zero.",
+      "side_effects": "Reads the table and its address-calculation literals.",
+      "callers": [
+        "0x7d80 at 0x7dd8"
+      ],
+      "callees": [],
+      "confidence": "Original-byte resolver and frame reader checks with separately reviewed literals.",
+      "evidence": [
+        "docs/FRAME_READER_REVIEW.md",
+        "docs/AID_TABLE_BOUNDARY_REVIEW.md",
+        "audit/data/frame_reader_emulation.json",
+        "audit/data/frame_reader_literals.json"
+      ],
+      "limits": [
+        "The defined table contains 255 slots. The result describes a source address, with storage width determined by the caller."
+      ]
+    },
+    {
+      "entry": "0x7cc4",
+      "role": "Walk the incoming payload and report admitted AIDs",
+      "inputs": "R0 payload pointer, low byte of R1 length capped at 14, low byte of R2 frame type, R3 output list, and a stack argument pointing to the output count. The frame caller also supplies payload length in R7.",
+      "outputs": "Returns 1 on completed value parsing and 2 when a value remains incomplete. Type 2 and 4 lists are copied as AIDs and the return follows the supplied completion state.",
+      "side_effects": "Writes bytes for resolved staging entries while walking the payload, and writes the reported list and count. Staging writes precede the final completion test.",
+      "callers": [
+        "0x7e64 at 0x7ea2"
+      ],
+      "callees": [
+        "0x7bf8",
+        "0x7c1c"
+      ],
+      "confidence": "Raw walker state and bounded original-byte comparisons including the actual frame-helper caller state.",
+      "evidence": [
+        "docs/PAYLOAD_WALKER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/payload_walker_emulation.json"
+      ],
+      "limits": [
+        "Requires caller-provided readable frame and output capacities. The underlying staging cursor has observed destinations, while its wider writer footprint remains open."
+      ]
+    },
+    {
+      "entry": "0x7d80",
+      "role": "Pack response values and retain deferred AIDs",
+      "inputs": "R0 payload destination, R1 frame type, R2 mutable AID list, and R3 pointer to its byte count.",
+      "outputs": "Returns the emitted payload length. Types 2 and 4 emit AID bytes; other types emit mapped AID and value pairs within the 14-byte output budget.",
+      "side_effects": "Writes payload bytes, compacts unresolved or nonfitting AIDs to the front of the list, and replaces the input count with the deferred count.",
+      "callers": [
+        "0x7eb4 at 0x7eca"
+      ],
+      "callees": [
+        "0x7c68",
+        "0x7bf8"
+      ],
+      "confidence": "Original Thumb review and bounded reader/model agreement with scheduler list and count bindings.",
+      "evidence": [
+        "docs/FRAME_READER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/frame_reader_emulation.json"
+      ],
+      "limits": [
+        "The scheduler supplies payload capacity. Source count and backing storage depend on the admitted producer state and wider writer exclusions."
+      ]
+    },
+    {
+      "entry": "0x7e64",
+      "role": "Validate frame CRC and dispatch the payload walker",
+      "inputs": "R0 frame pointer, R1 type output pointer, R2 AID list pointer, and R3 list-count output pointer.",
+      "outputs": "Initializes type to 6 and count to zero. Returns 5 for a zero length nibble and 4 for CRC rejection. Otherwise reports the type and returns the walker status.",
+      "side_effects": "Reads the encoded frame extent, checks its CRC, and passes the payload length in R7 when calling the walker. The walker may write staging and reported metadata.",
+      "callers": [
+        "0x8038"
+      ],
+      "callees": [
+        "0x7b60",
+        "0x7cc4"
+      ],
+      "confidence": "Raw instructions and original-byte wrapper and payload tests.",
+      "evidence": [
+        "docs/PAYLOAD_WALKER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/payload_walker_emulation.json"
+      ],
+      "limits": [
+        "Uses the frame extent encoded by the header and the receive caller's allocated frame. Outer type admission belongs to 0x8038."
+      ]
+    },
+    {
+      "entry": "0x7eb4",
+      "role": "Build an outgoing frame from a mutable AID list",
+      "inputs": "R0 frame destination, R1 frame type, R2 mutable AID list, and R3 pointer to the byte count.",
+      "outputs": "Returns 1 when the deferred count is zero and 2 otherwise. Header length nibble is the low four bits of payload length plus one.",
+      "side_effects": "Writes header, payload and trailing CRC. Its reader compacts the deferred list and updates the count.",
+      "callers": [
+        "0x81a8, eleven direct calls with header at 0x200890"
+      ],
+      "callees": [
+        "0x7d80",
+        "0x7b60"
+      ],
+      "confidence": "Original-byte builder and caller executions with reader/model agreement.",
+      "evidence": [
+        "docs/FRAME_READER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/frame_reader_emulation.json",
+        "audit/data/outgoing_state_emulation.json"
+      ],
+      "limits": [
+        "Inputs inherit the admitted list, count and buffer bindings of the scheduler and reader."
+      ]
+    },
+    {
+      "entry": "0x7efc",
+      "role": "Accept a type-3 data queue request when idle",
+      "inputs": "R0 source list and R1 requested byte count. Checks queue state bytes at 0x2007D6 and 0x2007D7.",
+      "outputs": "Returns 0 if either state byte is nonzero. Otherwise returns 1 after marking the queue busy and invoking the capped copier.",
+      "side_effects": "On acceptance writes 1 to 0x2007D6 and routes up to 14 bytes to 0x200840 with count at 0x2007D5. A zero request still sets the busy flag and leaves the count unchanged.",
+      "callers": [
+        "0x76cc at 0x7706, 0x7724, 0x7744, 0x7764 and 0x7780"
+      ],
+      "callees": [
+        "0x7fd8"
+      ],
+      "confidence": "Original-byte busy, accepting and count-boundary checks with reviewed foreground callsites.",
+      "evidence": [
+        "docs/QUEUE_STATE_OWNER_REVIEW.md",
+        "docs/CYCLE_QUEUE_SELECTION_REVIEW.md",
+        "audit/data/queue_state_owners_emulation.json"
+      ],
+      "limits": [
+        "The accepting path assumes a readable source for a nonzero count. Later transport and asynchronous state changes depend on the wider queue schedule."
+      ]
+    },
+    {
+      "entry": "0x7f58",
+      "role": "Remove comparison-list AIDs from a working queue",
+      "inputs": "R0 mutable current list, R1 pointer to current count, R2 comparison list and R3 comparison count.",
+      "outputs": "Returns the retained count. With a null current pointer or zero comparison count, clears the count and returns zero.",
+      "side_effects": "Caps nonzero comparison count at 14, retains current AIDs absent from the comparison list in original order, and writes back the retained list and count.",
+      "callers": [
+        "0x8038 at 0x8126 and 0x8172",
+        "0x81a8 at 0x83c4 and 0x84ec"
+      ],
+      "callees": [],
+      "confidence": "Static callsite binding and bounded original-byte comparisons with independent model.",
+      "evidence": [
+        "docs/OUTGOING_QUEUE_FILTER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/queue_filter_emulation.json",
+        "audit/data/queue_filter_callers.json"
+      ],
+      "limits": [
+        "Admitted working count comes from the reviewed queue producers. All aliases and wider writers remain a separate obligation."
+      ]
+    },
+    {
+      "entry": "0x7fd8",
+      "role": "Copy a capped AID list and update its count",
+      "inputs": "R0 destination, R1 destination-count pointer, R2 source, and R3 requested count.",
+      "outputs": "Copies min(R3, 14) bytes for a nonzero destination and count, then reports the copied size through R1. With zero count or a null destination the count is retained.",
+      "side_effects": "Writes destination bytes and the copied count on the copying path.",
+      "callers": [
+        "0x7efc",
+        "0x8038",
+        "0x81a8"
+      ],
+      "callees": [],
+      "confidence": "Original-byte sweep across the byte count range and static bindings for all seven direct callers.",
+      "evidence": [
+        "docs/FRAME_READER_REVIEW.md",
+        "docs/BUFFER_STORE_CONTEXT_REVIEW.md",
+        "audit/data/frame_reader_emulation.json"
+      ],
+      "limits": [
+        "Readable source and adequate destination and count storage are caller obligations. The helper's cap applies to the copy it performs."
+      ]
+    },
+    {
+      "entry": "0x800c",
+      "role": "Clear queue service flags and rearm USART0 receive",
+      "inputs": "Initialized queue block at 0x2007C8 with saved receive-buffer pointer at 0x2007E8.",
+      "outputs": "Rearms receive via 0x7B1C. No meaningful scalar return.",
+      "side_effects": "Clears selected receive and transmit queue flags while retaining list counts at offsets +0x13, +0x14, +0x18 and +0x19. The receive helper applies the saved buffer pointer.",
+      "callers": [
+        "0x74e8 at 0x758e"
+      ],
+      "callees": [
+        "0x7b1c"
+      ],
+      "confidence": "Original-byte queue reset and rearm with observed flags, retained counts and pointer argument.",
+      "evidence": [
+        "docs/QUEUE_STATE_OWNER_REVIEW.md",
+        "docs/CONTROL_REINITIALIZATION_REVIEW.md",
+        "audit/data/queue_state_owners_emulation.json"
+      ],
+      "limits": [
+        "Retained-count observations cover the reset helper. Complete lifetime and asynchronous producer behavior remain open."
+      ]
+    },
+    {
+      "entry": "0x81a8",
+      "role": "Select and submit one pending USART0 response frame",
+      "inputs": "Initialized queue block at 0x2007C8, pending flags, working and source list/count pairs, and transmit-ready byte read by 0x7B04.",
+      "outputs": "Returns 7 when transmit-ready is clear, zero when no category is selected, or 8–18 according to the selected queue and count transition. Services at most one frame.",
+      "side_effects": "Builds the selected frame at 0x200890, submits a USART0/PDC descriptor, and updates queue flags. List A/B paths copy the working list, retain deferred source AIDs and filter the working list.",
+      "callers": [
+        "0x76cc at 0x779c"
+      ],
+      "callees": [
+        "0x7af8",
+        "0x7b04",
+        "0x7b38",
+        "0x7b4c",
+        "0x7bf0",
+        "0x7eb4",
+        "0x7f58",
+        "0x7fd8"
+      ],
+      "confidence": "Static scheduler body, bounded original-byte scheduler cases and a normal request/turnaround composition.",
+      "evidence": [
+        "docs/OUTGOING_STATE_REVIEW.md",
+        "audit/data/outgoing_state_emulation.json",
+        "audit/data/usart_request_turnaround.json"
+      ],
+      "limits": [
+        "Source counts depend on producer and alias state. The turnaround replay supplies peripheral events and does not measure wire timing or DMA completion."
+      ]
+    }
+  ]
+}

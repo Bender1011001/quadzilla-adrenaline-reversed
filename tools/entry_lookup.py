@@ -11,7 +11,8 @@ COPIED_BOUNDS = {0xB114: 0xB122, 0xB124: 0xB17C, 0xB18C: 0xB1B0}
 LABEL_FILES = ("execution_entry_catalog", "entry_adjudications", "reviewed_instruction_ranges",
                "execution_discovery_audit")
 CONTRACT_FILES = ("control_function_reviews", "integer_function_reviews", "soft_float_function_reviews",
-                  "uart_function_reviews", "system_function_reviews")
+                  "uart_function_reviews", "system_function_reviews", "app_function_reviews",
+                  "control_peripheral_function_reviews", "startup_peripheral_function_reviews")
 
 
 class EntryLookupError(ValueError):
@@ -90,6 +91,7 @@ def lookup(address):
     if COPY_SOURCE <= candidate < COPY_SOURCE + COPY_LENGTH:
         runtime_alias = hex(COPY_RUNTIME + candidate - COPY_SOURCE)
     edges = [r for r in transfers["direct_transfers"] if r["source_target"] == key]
+    tool_calls = baseline["calls"]["outgoing"] if baseline else []
     return {"queried_address": hex(address), "source_entry": key, "isa": isa, "runtime_alias": runtime_alias,
             "role": labels[0]["label"] if labels else additional["role"],
             "entry_status": baseline["adjudication"] if baseline else additional["status"],
@@ -98,7 +100,7 @@ def lookup(address):
             "role_evidence": list(dict.fromkeys(path for label in labels for path in label["evidence"])),
             "containing_instruction_span": span, "supplemental_adjudication": additional,
             "direct_incoming_transfers": edges,
-            "catalog_call_targets": baseline["calls"]["outgoing"] if baseline else [],
+            "catalog_call_targets": tool_calls,
             "baseline_referenced_regions": baseline["reference_region_counts"] if baseline else {},
             "contract": contract,
             "numeric_contract": {field: contract[field] for field in
@@ -154,7 +156,8 @@ def main(argv=None):
         print(json.dumps(row, indent=2))
     elif args.coverage:
         print(f"{row['structured_contracts']}/{row['known_source_entries']} recorded source entries have structured contracts.")
-        print(f"{row['entries_without_structured_contract']} have no structured row. Use --coverage --json for addresses.")
+        if row["entries_without_structured_contract"]:
+            print(f"{row['entries_without_structured_contract']} have no structured row. Use --coverage --json for addresses.")
     else:
         print_entry(row)
 

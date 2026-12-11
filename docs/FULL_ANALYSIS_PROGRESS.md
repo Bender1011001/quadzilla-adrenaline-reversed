@@ -16,13 +16,12 @@ new entries and aliases are recorded separately in
 Use `python tools/entry_lookup.py ADDRESS --json` to query one recorded
 source entry or executable SRAM alias. The result links the documented role
 and covering bytes to the audited direct transfers and existing contracts.
-The structured lookup currently includes 85 of 157 recorded source entries,
-with startup, exception wrappers, the control cycle, capture, ADC, TC2,
-USART, flash helpers and numeric routines represented. The other 72 still
-have role evidence and review links. Use
-`python tools/entry_lookup.py --coverage --json` for their current addresses.
-These counts track structured records. The constraints inside each record
-still govern what it establishes.
+All 157 recorded source entries now have structured inputs, outputs,
+side effects, confidence and limits, with caller and callee evidence or a
+link to the supporting trace. Run `python tools/entry_lookup.py --coverage --json`
+for the machine-readable totals. The underlying evidence is bounded by
+each entry's local assumptions, including the scope of the direct transfer
+inventory and the input or peripheral conditions used in replays.
 The empty baseline semantic queue does not close the full analysis. The
 [residual code audit](RESIDUAL_CODE_ADJUDICATION.md) and
 [PC-literal audit](PC_LITERAL_POOL_REVIEW.md) give every image byte a supported
@@ -491,18 +490,13 @@ controlled schedules that an earlier RXB0 or newer RXB1 completion can
 satisfy the state-5 check. The physical ordering of chip select, PA9 and
 CAN transmission remains open.
 
-1. Correct mode/item boundaries, map relocated executable aliases, and adjudicate
-   every additional entry candidate (including interrupt/vector alternate entries).
-2. Give every cataloged and newly accepted entry a reviewed account of inputs,
-   outputs, side effects, references, confidence and unresolved questions.
-3. Complete startup/clock/interrupt, persistence, receive/transmit-state,
-   variable-width-AID, control arithmetic and sensor/capture analyses.
-4. Trace alternate raw-staging consumers and interrupt interactions; validate
-   potential defects with bounded models and instruction evidence.
-5. Consolidate the global architecture and reference, then audit every
-   original completion requirement against its supporting evidence. The
-   [hardware checklist](HARDWARE_VALIDATION.md) now records distinct board,
-   transport, timer and persistence observations. The remaining semantic,
-   entry-discovery and integration questions stay open.
+| Goal area | Current evidence | Remaining question |
+| --- | --- | --- |
+| Byte layout and entry discovery | [Image ledger](../audit/data/image_coverage_ledger.json), [direct targets](EXECUTION_DISCOVERY_REVIEW.md) and [computed transfers](INDIRECT_TRANSFER_PROVENANCE.md) | Can runtime-mutated pointers, alternate contexts or physical/remap aliases add targets outside the recorded set? |
+| Per-entry accounts | [157 structured source entries](../tools/entry_lookup.py), with contracts and bounded evidence | Which recorded assumptions can be closed by direct caller, writer or interrupt review? |
+| Startup, clock and persistence | [Reset and clocks](STARTUP_VECTOR_CLOCK_REVIEW.md), [exceptions](ARM_EXCEPTION_FRAME_REVIEW.md) and [configuration restore](CONFIG_CHANGE_PERSISTENCE_REVIEW.md) | Installed page zero and saved configuration require separate evidence. Other IRQ schedules and alternate writer contexts remain open offline. |
+| Transport and settings | [Receive dispatcher](RECEIVE_STATE_REVIEW.md), [outgoing scheduler](OUTGOING_STATE_REVIEW.md), [AID handlers](REMAINING_AID_UPDATE_REVIEW.md) and [app activation](TUNE_FILE_IMPORT_REVIEW.md) | Complete the ordinary variable-width and raw-staging paths, then join writers and consumers where the local contracts stop. |
+| Vehicle control and sensors | [Truck notes](VEHICLE_INTEGRATION.md), [control phase map](MAIN_CONTROL_STRUCTURE_REVIEW.md) and [timer and capture evidence](INDEX.md#control-timing-and-telemetry) | Separate remaining stable-state arithmetic from decisions that can change with asynchronous peripheral and shared-state events. |
+| Publication and validation | [Research guide](INDEX.md), [runtime memory map](TECHNICAL_REFERENCE.md#runtime-memory-and-peripherals) and [hardware checklist](HARDWARE_VALIDATION.md) | Keep current evidence reproducible and synchronized. Physical wiring, measured timing, bootloader and hardware acceptance remain separate observations. |
 
 No hardware traffic, flash operation or engine-setting change was performed.

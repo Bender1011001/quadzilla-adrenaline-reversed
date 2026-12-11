@@ -4,6 +4,8 @@
   "entries": [
     {
       "entry": "0x7178",
+      "callers": ["AIC_SVR6 via 0x4090"],
+      "callees": [],
       "role": "USART0 interrupt handler for receive timeout and enabled end-of-transmit event",
       "inputs": "No explicit arguments; samples US_CSR and PDC status",
       "outputs": "No declared return value",
@@ -22,6 +24,8 @@
     },
     {
       "entry": "0x71d0",
+      "callers": ["0x7afa"],
+      "callees": [],
       "role": "USART0 PDC current/next transmit-buffer staging helper",
       "inputs": "R0 source pointer, R1 transfer count",
       "outputs": "No explicit acceptance result",
@@ -40,6 +44,8 @@
     },
     {
       "entry": "0x720c",
+      "callers": ["0x7b20"],
+      "callees": [],
       "role": "USART0 PDC current/next receive-buffer staging helper",
       "inputs": "R0 destination pointer, R1 transfer count",
       "outputs": "No explicit acceptance result",
@@ -59,6 +65,8 @@
     },
     {
       "entry": "0x725c",
+      "callers": ["0x758a"],
+      "callees": [],
       "role": "USART0 and PDC initialization with AIC handler installation",
       "inputs": "No explicit arguments",
       "outputs": "No declared return value",
@@ -78,6 +86,8 @@
     },
     {
       "entry": "0x7af8",
+      "callers": ["0x81a8 outgoing scheduler, with exact calls in the direct-transfer inventory"],
+      "callees": ["0x71d0"],
       "role": "Transmit staging call wrapper",
       "inputs": "R0 source pointer, R1 count",
       "outputs": "No explicit acceptance result",
@@ -96,6 +106,8 @@
     },
     {
       "entry": "0x7b04",
+      "callers": ["0x81ae"],
+      "callees": [],
       "role": "Getter for SRAM flag at 0x20070B",
       "inputs": "No explicit arguments",
       "outputs": "R0 = unsigned byte at 0x20070B",
@@ -114,6 +126,8 @@
     },
     {
       "entry": "0x7b10",
+      "callers": ["0x8042"],
+      "callees": [],
       "role": "Getter for USART0 receive-timeout completion flag",
       "inputs": "No explicit arguments",
       "outputs": "R0 = unsigned byte at 0x200AFD",
@@ -132,6 +146,8 @@
     },
     {
       "entry": "0x7b1c",
+      "callers": ["0x802c", "0x8066"],
+      "callees": ["0x720c"],
       "role": "Fixed 16-transfer receive rearm wrapper",
       "inputs": "R0 destination pointer",
       "outputs": "No explicit acceptance result",
@@ -150,6 +166,8 @@
     },
     {
       "entry": "0x7b28",
+      "callers": ["0x817e"],
+      "callees": [],
       "role": "Clear SRAM flag at 0x20070E",
       "inputs": "No explicit arguments",
       "outputs": "No declared return value",
@@ -168,6 +186,8 @@
     },
     {
       "entry": "0x7b30",
+      "callers": ["0x8132"],
+      "callees": [],
       "role": "Clear SRAM flag at 0x20070C",
       "inputs": "No explicit arguments",
       "outputs": "No declared return value",
@@ -186,6 +206,8 @@
     },
     {
       "entry": "0x7b38",
+      "callers": ["0x8472", "0x84ca"],
+      "callees": [],
       "role": "Set SRAM flag pair at 0x20070F/0x20070E",
       "inputs": "No explicit arguments",
       "outputs": "No declared return value",
@@ -204,6 +226,8 @@
     },
     {
       "entry": "0x7b4c",
+      "callers": ["0x839e", "0x8408"],
+      "callees": [],
       "role": "Set SRAM flag pair at 0x20070D/0x20070C",
       "inputs": "No explicit arguments",
       "outputs": "No declared return value",
@@ -222,6 +246,8 @@
     },
     {
       "entry": "0x7bcc",
+      "callers": ["0x8074"],
+      "callees": ["0x7b60"],
       "role": "Header-length CRC checker returning status 3 or 4",
       "inputs": "R0 frame pointer, R1 CRC-byte index",
       "outputs": "R0=3 if CRC residue matches, otherwise 4",
@@ -239,6 +265,8 @@
     },
     {
       "entry": "0x7be8",
+      "callers": ["0x8082"],
+      "callees": [],
       "role": "Frame message-type nibble getter",
       "inputs": "R0 frame pointer",
       "outputs": "R0=header byte shifted right four bits",
@@ -256,6 +284,8 @@
     },
     {
       "entry": "0x7bf0",
+      "callers": ["0x8038 receive and 0x81a8 outgoing scheduler, with exact calls in the direct-transfer inventory"],
+      "callees": [],
       "role": "Frame CRC-index low-nibble getter",
       "inputs": "R0 frame pointer",
       "outputs": "R0=header byte AND 15",

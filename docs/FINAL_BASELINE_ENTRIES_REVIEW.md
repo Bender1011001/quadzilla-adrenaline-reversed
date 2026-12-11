@@ -58,8 +58,9 @@ body. The source remains classified in the byte ledger as part of a copied
 executable template, rather than counted twice as both data and in-place
 instructions.
 
-There is no direct call to source `0xB114`, but `0x6B20` calls runtime alias
-`0x200C84`, and the page-write template also reaches this ready check.
+The original `0x6B20` wrapper calls runtime alias `0x200C84`. The copied
+security-bit helper also calls it from source `0xB19E`. The copied page-write
+helper contains its own status loop before returning.
 The [startup/persistence review](STARTUP_PERSISTENCE_REVIEW.md) accounts for
 the template and flash-controller command path. Status bit semantics come
 from the [SAM7S datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc6175.pdf).
