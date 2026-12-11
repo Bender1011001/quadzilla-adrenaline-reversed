@@ -72,9 +72,11 @@ Three further counters have different rules:
 | `0x200714` resets; `0x200713` enables | `0x200734` | After increment, if prior count is **greater than** variable threshold `0x20072C`, set `0x200715=1` and clear active flag. |
 | `0x20071A` resets; `0x200719` enables | `0x200784` | After increment, if prior count is **greater than** variable threshold `0x200730`, set `0x20071B=1` and clear active flag. |
 
-These counters and flags are software state. The vector association suggests
-a TC2-driven service path, but no timer frequency, scheduling interval, or
-physical output timing follows from the static thresholds alone.
+These counters and flags are software state. The [timer setup review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
+calculates the peripheral compare interval under provisional clock assumptions.
+The [cooldown review](TURBO_TIMER_STATE_REVIEW.md) joins the variable threshold
+at `0x20072C` to the foreground timer states. Actual callback cadence and
+physical output timing remain unmeasured.
 
 The [input gate state review](INPUT_GATE_STATE_REVIEW.md) identifies `0x4818`
 as the starter and completion-event consumer for the `0x200719..71B` counter

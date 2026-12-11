@@ -1,0 +1,59 @@
+# How the cooldown mode is scheduled
+
+Quadzilla documents a TurboGuard mode that can keep the truck running after
+key-off. The iQuad instructions offer a timed mode and an EGT mode.
+In the exact V2.8.4HF application, the matching foreground state sets a
+GPIO output, continues the control loop while its exit tests permit, and
+clears the output on exit. The image identifies the MCU pads and software
+conditions. The driver circuit and connection to the ignition feed remain open.
+[Quadzilla product description](https://quadzillapower.com/1998-5-2002-dodge-5-9l-cummins-adrenaline-kit/) · [iQuad instructions, page 10](https://quadzillapower.com/content/Forms/Instructions/iQuad_Instructions.pdf#page=10)
+
+## From the setting to the output
+
+AID 152 stores the enable bit at `0x2006DF`, the timed-mode bit at
+`0x2006DE` and its 16-bit value at `0x2006E0`. In ordinary state 1, PA28
+low permits continued normal control. With PA28 high, the path checks the
+setting. PA28 is an ignition-sense candidate based on the state changes.
+PA24 is the candidate keep-running command based on the output writes.
+The board connections and polarity at the harness remain unverified.
+[AID handler](COMPOUND_AID_UPDATE_REVIEW.md) · [Main dispatcher](MAIN_LOOP_STATE_REVIEW.md#dispatcher-and-state-bytes) · [Atmel pinout, table 4-1](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=10)
+
+| Branch | Verified instruction behavior |
+| --- | --- |
+| Timed mode enabled | State 1 loads the long counter limit with the setting multiplied by 10,000, clears expiry, enables the counter and changes to state 2. At the nominal 100 µs timer period, that is approximately one second per unit of the setting, conditional on one callback per compare. |
+| EGT mode enabled | State 1 saves the configured EGT target, starts state 2 and loads a long counter limit of 6,000,000. At the same nominal cadence that is about ten minutes in this image. The older Pulse V2 manual describes 15 minutes. [Pulse V2 instructions, page 7](https://www.dieselbombers.com/attachments/24-valve-2nd-gen-dodge-cummins-98-5-02-89/fix-my-speedo-100761/pulse_instructions_12_10-25298d1345088347#page=7) |
+| Normal state 2 | It commands PA25 clear at `0x79B0`, then PA24 set at `0x79B6`. In timed mode it continues the normal control cycle while the long expiry is clear, the pedal word is zero and captured RPM is nonzero. The EGT mode can also exit when its short timer expires. An above-target EGT clears that short expiry. |
+| Exit from state 2 | At `0x7A06` it commands PA24 clear and changes to state 3. The bounded original-code cases reach this transition on timer expiry, nonzero pedal, zero RPM or the expired EGT short timer at or below target. |
+| Separate latch branch | If the PA17-derived status byte and the RXB1 latch are both set, state 1 can load a fixed limit of 100,000 before consulting the normal enable bits. Within state 2 that predicate selects a branch that still checks long expiry and skips the ordinary pedal and RPM tests. The installed role of the CAN message that sets the latch remains unknown. |
+
+The TC2 callback sets long expiry when the count **before** its increment
+exceeds the configured limit. From zero, the branch fires on call
+`limit + 2`, assuming no other reset or writer. The EGT condition uses
+a different short counter with a prior-count condition of 4,001 or more,
+about 0.4 seconds at one callback per compare. The actual elapsed time
+requires interrupt and clock evidence. [TC2 counter rules](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions) · [Conditional 100 µs hardware period](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#what-the-compare-value-means)
+
+## Relation to the key-on symptom
+
+An intended cooldown command exists in the image. Its MCU output sequence
+is established, including the clear command on exit. The owner's V2.2
+module reportedly powers the key-on circuit while connected, and changing
+MOSFETs did not resolve it. Quadzilla's troubleshooting page separately
+lists key-out cluster illumination after a jump or charger event and
+attributes that reported failure pattern to processor damage. The offline
+evidence establishes neither which component failed on this module nor
+whether its PA24 output is involved.
+[Quadzilla troubleshooting](https://quadzillapower.com/troubleshoot/) · [Truck integration notes](VEHICLE_INTEGRATION.md)
+
+## Reproduce the evidence
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_turbo_timer_state.py firmware_v2.8.4HF.bin --output audit/data/turbo_timer_state.json --json
+```
+
+The [replay](../audit/data/turbo_timer_state.json) records four entry cases,
+eight state-2 decisions and two TC2 count-boundary calls. It runs original
+dispatcher and callback instructions with supplied memory and pin state.
+It records GPIO command writes as evidence of firmware intent. Those
+writes do not establish relay or transistor conduction, key-circuit
+voltage, or a specific root cause.
