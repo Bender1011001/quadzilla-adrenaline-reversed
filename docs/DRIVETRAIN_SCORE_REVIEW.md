@@ -81,15 +81,87 @@ The arithmetic inherits the [software floating point review's](SOFT_FLOAT_REVIEW
 exceptional-value limitations. This review probes a small set of finite inputs
 and does not prove all possible selectors, RAM mutation paths or caller states.
 
+## Why the lock and gear readbacks can disagree
+
+The original capture-to-response replay first runs the reset path, then
+supplies completed RXB0 RPM and RXB1 wheel-speed records after their
+original DMA descriptors. With the image's default ratio selectors and
+1,200 captured RPM, the first wheel-speed record yields corrected speed 5.
+The original scorer selects code 3 from candidate 512 after its narrowing to
+zero. The ordinary control path writes the zero slip score and arms the
+converter-lock timer. The original AID reader returns the staged values.
+
+The same score holds while the harness supplies 20,001 TC2 callbacks. On
+callback 20,002 the original IRQ handler sets `0x200AD8`. The outgoing
+response remains zero until the next foreground call reads the expiry.
+That call writes the **Torque Converter Lock** response as 1. The next
+wheel-speed record yields corrected speed 6 and no candidate beats the
+initial score of 100. In that branch the previous gear code is retained,
+the converter response becomes zero, and the same foreground path asks to
+reset the timer. The speed-zero branch separately stores gear code `0xF2`.
+
+| Replay state | Speed AID 8 | Gear AID 32 | Lock AID 39 | Slip AID 40 |
+| --- | ---: | ---: | ---: | ---: |
+| Corrected speed 5, before expiry | 5 | 3 | 0 | 0 |
+| Timer expires, before foreground refresh | 5 | 3 | 0 | 0 |
+| After foreground uses the expiry | 5 | 3 | 1 | 0 |
+| Corrected speed 6, no candidate below 100 | 6 | 3 | 0 | 100 |
+
+With the provisional TC2 compare period, 20,002 regularly delivered callbacks
+correspond to approximately two seconds, plus the wait for the next
+foreground update. This reports a timer computed from the ratio-fit score.
+The replay supplies callback arrivals and ordinary completed records. It
+does not measure the converter, actual cadence or app formatting of the
+raw values. The threshold helper, call tail and TC2 expiry slice total
+45 instruction starts with matching fresh Binary Ninja and byte-verified IDA
+boundaries. [Original-byte readbacks](../audit/data/drivetrain_readback.json) · [TC2 counter](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions) · [Conditional clock](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#what-the-compare-value-means)
+
+## What changes first after a tire-circumference update
+
+A separate replay sends a complete ordinary variable-width AID 226 value
+through the original completed-buffer, CRC and handler path. AID 226 is
+the only in-table variable-width ID with a staging pointer and non-default
+update handler in V2.8.4HF. It has no table-2 response pointer. The original
+handler writes the new coefficient before scoring that foreground cycle.
+The stored speed byte still comes from the last capture. The next matching
+speed record runs the original conversion with the new coefficient.
+[Variable-width map](FRAME_READER_REVIEW.md#local-contracts) · [AID 226 handler](REMAINING_AID_UPDATE_REVIEW.md#aid-226-configuration-and-floating-coefficient)
+
+| Sequence at the same supplied 1,200 RPM | Speed AID 8 | Gear AID 32 | Lock AID 39 | Slip AID 40 |
+| --- | ---: | ---: | ---: | ---: |
+| Before the update | 58 | 4 | 0 | 23 |
+| After the 120.9-inch update, before a new speed record | 58 | 4 | 3 | 3 |
+| After a new record with the same speed bytes | 74 | 4 | 0 | 24 |
+
+At the intermediate step the raw lock response is 3 because the score is
+below six and the timer has yet to expire. The helper returns the score in
+that state. The 95.7-inch comparison returns speed 58 and slip 23 at all
+three points for the supplied input. [Original reader evidence](../audit/data/drivetrain_readback.json) · [Lock helper](CONTROL_HELPER_REVIEW.md#three-byte-threshold-state-at-0x4698)
+
+### What iQuad does with the value
+
+In the reviewed iQuad Android 2.1.0 APK, the native receive walker stores one
+value byte for AID 39. Its JNI getter returns this slot as a four-byte
+array. The V2 Dodge profile selects formatter 1, which uses
+`AVBooleanFormatter.dataFromAV`. That method tests whether the four-byte
+value is zero. A stored `03 00 00 00` sets flag 2, as does `01 00 00 00`.
+Both dashboard layouts select the on icon for flag 2. Therefore, once the
+app receives and refreshes that value, the raw 3 selects the same icon as
+raw 1. This is a static app trace. Actual delivery and whether a transient
+value lasts long enough to reach the display remain unmeasured.
+[V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json) · [App identity and decode](TUNE_FILE_IMPORT_REVIEW.md#check-the-evidence-offline) · [Formatter and JNI landmarks](../audit/data/iquad_lock_readback.json)
+
 ## Reproduction
 
 ```text
 PYTHONPATH=<Binary Ninja Python path> python audit/tools/decode_image_ranges.py firmware_v2.8.4HF.bin --ranges 0x46d0:0x4790:thumb2 --output audit/data/drivetrain_score_binaryninja.json
 uv run --with unicorn==2.1.4 python audit/tools/audit_drivetrain_score.py firmware_v2.8.4HF.bin --output audit/data/drivetrain_score_emulation.json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_drivetrain_readback.py firmware_v2.8.4HF.bin --output audit/data/drivetrain_readback.json --json
 python -m unittest discover -s tests -t .
 ```
 
-The script rejects a different image hash and maps no peripherals. Binary
+The scorer script rejects a different image hash and maps no peripherals.
+The readback script uses supplied peripheral state in memory. Binary
 Ninja's selected Thumb decoder accepts a superset of ARMv4T; the decoded
 instruction mode and bounds are explicit hypotheses corroborated on these
 visited paths by original-byte execution.

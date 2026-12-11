@@ -1,0 +1,40 @@
+{
+  "format": "quadzilla-iquad-lock-readback-v1",
+  "apk": {
+    "application_id": "com.quadzillapower.iQuad",
+    "version_name": "2.1.0",
+    "version_code": 80,
+    "sha256": "aaa74676736ed016e3f698893b7cfa926b247ae2070a6eab4d57e9d03b6da54a"
+  },
+  "aid": 39,
+  "wire_width_bytes": 1,
+  "jni_array_bytes": 4,
+  "native": {
+    "symbol": "Java_com_quadzillapower_iQuad_bluetooth_BluetoothChatService_getAID",
+    "arm64-v8a": {
+      "sha256": "83e092497e5271a90a37a9e091a0d1a6280a075285537a5523ef7f584cdb3e52",
+      "getter": "0x4068c4",
+      "receive_value_walker": "0x406230",
+      "aid_39_table_slot": "0x40bd20",
+      "aid_39_storage": "0x40d60b",
+      "initial_bytes": "00000000"
+    },
+    "x86_64": {
+      "sha256": "8ea7a55cf00ffe5526696e38b3fd2d00c6f8037800a6a83e61bf093dc54f9715",
+      "getter": "0x406720",
+      "aid_39_table_slot": "0x40bc98",
+      "aid_39_storage": "0x40d0bc",
+      "initial_bytes": "00000000"
+    }
+  },
+  "app_path": [
+    "MainActivity.TimerMethod obtains AID 39 and its current vehicle attribute, passes the JNI bytes to the attribute formatter, and updates DashboardLayout.",
+    "QuadAttribute.loadAttributes maps V2 Dodge formatter 1 to AVBooleanFormatter.",
+    "AVBooleanFormatter.dataFromAV reads four little-endian bytes. Value zero yields flag 1; any nonzero value yields flag 2.",
+    "GaugeLayout.updateDisplay and HybridLayout.updateDisplay both look up AID 39 and select bmp_difflock_on (0x7f07013b) for flag 2, otherwise bmp_difflock_off (0x7f07013a)."
+  ],
+  "limits": [
+    "Static Java and native inspection with Apktool 2.12.1 and Binary Ninja. Addresses refer to the disassembler's mapped library views.",
+    "No app run, actual notification delivery or indicator refresh was observed."
+  ]
+}

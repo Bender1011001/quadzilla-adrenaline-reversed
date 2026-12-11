@@ -1,0 +1,399 @@
+{
+  "format": "quadzilla-drivetrain-readback-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "initial_capture_rpm": 1200,
+  "first_expiry_callback": 20002,
+  "expiry_store": {
+    "callback": 1,
+    "site": "0x6e14",
+    "value": "0x1"
+  },
+  "readbacks": [
+    {
+      "step": "corrected_5_mph_initial",
+      "rpm": 1200,
+      "corrected_speed": 5,
+      "active": 1,
+      "reset": 1,
+      "ready": 0,
+      "count": 0,
+      "candidates": [
+        {
+          "full": 149,
+          "byte": 149
+        },
+        {
+          "full": 322,
+          "byte": 66
+        },
+        {
+          "full": 512,
+          "byte": 0
+        },
+        {
+          "full": 787,
+          "byte": 19
+        }
+      ],
+      "reply_values": {
+        "8": 5,
+        "32": 3,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "step": "corrected_5_mph_before_expiry",
+      "rpm": 1200,
+      "corrected_speed": 5,
+      "active": 1,
+      "reset": 0,
+      "ready": 0,
+      "count": 20001,
+      "candidates": [
+        {
+          "full": 149,
+          "byte": 149
+        },
+        {
+          "full": 322,
+          "byte": 66
+        },
+        {
+          "full": 512,
+          "byte": 0
+        },
+        {
+          "full": 787,
+          "byte": 19
+        }
+      ],
+      "reply_values": {
+        "8": 5,
+        "32": 3,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "step": "expiry_before_foreground_refresh",
+      "rpm": 1200,
+      "corrected_speed": 5,
+      "active": 0,
+      "reset": 0,
+      "ready": 1,
+      "count": 20002,
+      "candidates": [
+        {
+          "full": 149,
+          "byte": 149
+        },
+        {
+          "full": 322,
+          "byte": 66
+        },
+        {
+          "full": 512,
+          "byte": 0
+        },
+        {
+          "full": 787,
+          "byte": 19
+        }
+      ],
+      "reply_values": {
+        "8": 5,
+        "32": 3,
+        "39": 0,
+        "40": 0
+      }
+    },
+    {
+      "step": "corrected_5_mph_after_expiry",
+      "rpm": 1200,
+      "corrected_speed": 5,
+      "active": 1,
+      "reset": 0,
+      "ready": 1,
+      "count": 20002,
+      "candidates": [
+        {
+          "full": 149,
+          "byte": 149
+        },
+        {
+          "full": 322,
+          "byte": 66
+        },
+        {
+          "full": 512,
+          "byte": 0
+        },
+        {
+          "full": 787,
+          "byte": 19
+        }
+      ],
+      "reply_values": {
+        "8": 5,
+        "32": 3,
+        "39": 1,
+        "40": 0
+      }
+    },
+    {
+      "step": "corrected_6_mph_clears_lock",
+      "rpm": 1200,
+      "corrected_speed": 6,
+      "active": 0,
+      "reset": 1,
+      "ready": 0,
+      "count": 20002,
+      "candidates": [
+        {
+          "full": 108,
+          "byte": 108
+        },
+        {
+          "full": 251,
+          "byte": 251
+        },
+        {
+          "full": 410,
+          "byte": 154
+        },
+        {
+          "full": 639,
+          "byte": 127
+        }
+      ],
+      "reply_values": {
+        "8": 6,
+        "32": 3,
+        "39": 0,
+        "40": 100
+      }
+    }
+  ],
+  "aid_226_updates": [
+    {
+      "setting": {
+        "circumference_tenths": 957,
+        "working_f32_bits": "0x42bf6666"
+      },
+      "readbacks": [
+        {
+          "step": "before_aid_226",
+          "rpm": 1200,
+          "corrected_speed": 58,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 78,
+              "byte": 78
+            },
+            {
+              "full": 63,
+              "byte": 63
+            },
+            {
+              "full": 47,
+              "byte": 47
+            },
+            {
+              "full": 23,
+              "byte": 23
+            }
+          ],
+          "reply_values": {
+            "8": 58,
+            "32": 4,
+            "39": 0,
+            "40": 23
+          }
+        },
+        {
+          "step": "after_aid_226_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 58,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 78,
+              "byte": 78
+            },
+            {
+              "full": 63,
+              "byte": 63
+            },
+            {
+              "full": 47,
+              "byte": 47
+            },
+            {
+              "full": 23,
+              "byte": 23
+            }
+          ],
+          "reply_values": {
+            "8": 58,
+            "32": 4,
+            "39": 0,
+            "40": 23
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 58,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 78,
+              "byte": 78
+            },
+            {
+              "full": 63,
+              "byte": 63
+            },
+            {
+              "full": 47,
+              "byte": 47
+            },
+            {
+              "full": 23,
+              "byte": 23
+            }
+          ],
+          "reply_values": {
+            "8": 58,
+            "32": 4,
+            "39": 0,
+            "40": 23
+          }
+        }
+      ]
+    },
+    {
+      "setting": {
+        "circumference_tenths": 1209,
+        "working_f32_bits": "0x42f1cccd"
+      },
+      "readbacks": [
+        {
+          "step": "before_aid_226",
+          "rpm": 1200,
+          "corrected_speed": 58,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 78,
+              "byte": 78
+            },
+            {
+              "full": 63,
+              "byte": 63
+            },
+            {
+              "full": 47,
+              "byte": 47
+            },
+            {
+              "full": 23,
+              "byte": 23
+            }
+          ],
+          "reply_values": {
+            "8": 58,
+            "32": 4,
+            "39": 0,
+            "40": 23
+          }
+        },
+        {
+          "step": "after_aid_226_before_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 58,
+          "active": 1,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 72,
+              "byte": 72
+            },
+            {
+              "full": 53,
+              "byte": 53
+            },
+            {
+              "full": 33,
+              "byte": 33
+            },
+            {
+              "full": 3,
+              "byte": 3
+            }
+          ],
+          "reply_values": {
+            "8": 58,
+            "32": 4,
+            "39": 3,
+            "40": 3
+          }
+        },
+        {
+          "step": "after_new_speed",
+          "rpm": 1200,
+          "corrected_speed": 74,
+          "active": 0,
+          "reset": 1,
+          "ready": 0,
+          "count": 0,
+          "candidates": [
+            {
+              "full": 78,
+              "byte": 78
+            },
+            {
+              "full": 63,
+              "byte": 63
+            },
+            {
+              "full": 47,
+              "byte": 47
+            },
+            {
+              "full": 24,
+              "byte": 24
+            }
+          ],
+          "reply_values": {
+            "8": 74,
+            "32": 4,
+            "39": 0,
+            "40": 24
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The replay supplies ordinary completed SPI records, startup readiness and selected ADC/SPI status. Ratio settings use the image's defaults.",
+    "TC2 arrivals are supplied between foreground calls. Original IRQ entry, callback, scoring and response reader execute.",
+    "AID names are the V2 Dodge profile labels. Installed speed, converter behavior and elapsed time remain unmeasured."
+  ]
+}

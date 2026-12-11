@@ -94,6 +94,15 @@ timing-word writer order and the latch-gated replacement. Installed
 sender, receiver, pin routing and physical behavior
 remain open. See the [truck integration notes](VEHICLE_INTEGRATION.md) for
 the 2000 factory wiring evidence.
+The [drivetrain readback replay](DRIVETRAIN_SCORE_REVIEW.md#why-the-lock-and-gear-readbacks-can-disagree)
+joins the original SPI receive descriptors, captured RPM and speed, score
+narrowing, TC2 expiry and the original AID reader. The lock byte changes
+only after the foreground consumes the timer flag. A later speed record
+can clear lock and update slip while retaining the previous gear code.
+In two [ordinary AID 226 updates](DRIVETRAIN_SCORE_REVIEW.md#what-changes-first-after-a-tire-circumference-update),
+the variable-width handler changes the coefficient before scoring. Speed
+can retain the previous capture's conversion until a new record. The
+120.9-inch case also reproduces a transient raw lock value of 3.
 
 The [timer pin review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) resolves the MCU
 side of the stretch waveform. It identifies the PA0 and PA15 hardware
