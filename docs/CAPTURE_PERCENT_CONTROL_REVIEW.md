@@ -36,6 +36,11 @@ establishing physical delivery under the same timing/status conditions.
 
 ## Retained values and writer limits
 
+The [combined store audit](STORE_CONTEXT_COVERAGE.md#capture-percent-and-queue-state)
+ties the startup value to image word `0x9CD8` and the initialized-data copy.
+That copy writes zero to this word before the ordinary capture producer can
+replace it. The two writer contexts remain distinct from live stability.
+
 The subsequent [callback compositions](CONTROL_CALLBACK_INTERLEAVING_REVIEW.md)
 execute selected callback bodies between control's repeated loads. Their
 bounded no-change result does not establish exhaustive interrupt-time stability.

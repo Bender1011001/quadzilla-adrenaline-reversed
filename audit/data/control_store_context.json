@@ -1,0 +1,578 @@
+{
+  "format": "quadzilla-control-store-context-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "kind_counts": {
+    "finite-address-set": 5,
+    "fixed": 6,
+    "conditional-stack-offset-set": 1,
+    "stack-relative": 2
+  },
+  "previously_unresolved_sites": [
+    "0x41aa",
+    "0x41fc",
+    "0x4208",
+    "0x465c",
+    "0x4668",
+    "0x4680",
+    "0x468c",
+    "0x476c",
+    "0x4936",
+    "0x4938",
+    "0x4cc2",
+    "0x4ebe",
+    "0x5156",
+    "0x5176"
+  ],
+  "filter_call_bases": {
+    "0x425a": "0x200934",
+    "0x4284": "0x2008b4",
+    "0x42b0": "0x200a34",
+    "0x42dc": "0x2009b4",
+    "0x54da": "0x200480",
+    "0x5574": "0x200500"
+  },
+  "division_contract_entries": [
+    "0x8574",
+    "0x8584"
+  ],
+  "score_row_counts": [
+    4,
+    5,
+    6
+  ],
+  "stores": [
+    {
+      "site": "0x41aa",
+      "entry": "0x414c",
+      "kind": "finite-address-set",
+      "form": {
+        "kind": "register-offset store",
+        "base": 2,
+        "source": 3,
+        "width": 4,
+        "offset_register": 1
+      },
+      "width": 4,
+      "addresses": [
+        "0xfffff084",
+        "0xfffff088",
+        "0xfffff08c",
+        "0xfffff090",
+        "0xfffff094",
+        "0xfffff098",
+        "0xfffff09c",
+        "0xfffff0a0",
+        "0xfffff0a4",
+        "0xfffff0a8",
+        "0xfffff0ac",
+        "0xfffff0b0",
+        "0xfffff0b4",
+        "0xfffff0b8",
+        "0xfffff0bc",
+        "0xfffff0c0",
+        "0xfffff0c4",
+        "0xfffff0c8",
+        "0xfffff0cc",
+        "0xfffff0d0",
+        "0xfffff0d4",
+        "0xfffff0d8",
+        "0xfffff0dc",
+        "0xfffff0e0",
+        "0xfffff0e4",
+        "0xfffff0e8",
+        "0xfffff0ec",
+        "0xfffff0f0",
+        "0xfffff0f4",
+        "0xfffff0f8"
+      ],
+      "conditions": [],
+      "observed_distinct_destinations": 30
+    },
+    {
+      "site": "0x41fc",
+      "entry": "0x41f0",
+      "kind": "finite-address-set",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 5,
+        "width": 4,
+        "offset": 0
+      },
+      "width": 4,
+      "addresses": [
+        "0x2008b4",
+        "0x2008b8",
+        "0x2008bc",
+        "0x2008c0",
+        "0x2008c4",
+        "0x2008c8",
+        "0x2008cc",
+        "0x2008d0",
+        "0x2008d4",
+        "0x2008d8",
+        "0x2008dc",
+        "0x2008e0",
+        "0x2008e4",
+        "0x2008e8",
+        "0x2008ec",
+        "0x2008f0",
+        "0x2008f4",
+        "0x2008f8",
+        "0x2008fc",
+        "0x200900",
+        "0x200904",
+        "0x200908",
+        "0x20090c",
+        "0x200910",
+        "0x200914",
+        "0x200918",
+        "0x20091c",
+        "0x200920",
+        "0x200924",
+        "0x200928",
+        "0x20092c",
+        "0x200934",
+        "0x200938",
+        "0x20093c",
+        "0x200940",
+        "0x200944",
+        "0x200948",
+        "0x20094c",
+        "0x200950",
+        "0x200954",
+        "0x200958",
+        "0x20095c",
+        "0x200960",
+        "0x200964",
+        "0x200968",
+        "0x20096c",
+        "0x200970",
+        "0x200974",
+        "0x200978",
+        "0x20097c",
+        "0x200980",
+        "0x200984",
+        "0x200988",
+        "0x20098c",
+        "0x200990",
+        "0x200994",
+        "0x200998",
+        "0x20099c",
+        "0x2009a0",
+        "0x2009a4",
+        "0x2009a8",
+        "0x2009ac",
+        "0x2009b4",
+        "0x2009b8",
+        "0x2009bc",
+        "0x2009c0",
+        "0x2009c4",
+        "0x2009c8",
+        "0x2009cc",
+        "0x2009d0",
+        "0x2009d4",
+        "0x2009d8",
+        "0x2009dc",
+        "0x2009e0",
+        "0x2009e4",
+        "0x2009e8",
+        "0x2009ec",
+        "0x2009f0",
+        "0x2009f4",
+        "0x2009f8",
+        "0x2009fc",
+        "0x200a00",
+        "0x200a04",
+        "0x200a08",
+        "0x200a0c",
+        "0x200a10",
+        "0x200a14",
+        "0x200a18",
+        "0x200a1c",
+        "0x200a20",
+        "0x200a24",
+        "0x200a28",
+        "0x200a2c",
+        "0x200a34",
+        "0x200a38",
+        "0x200a3c",
+        "0x200a40",
+        "0x200a44",
+        "0x200a48",
+        "0x200a4c",
+        "0x200a50",
+        "0x200a54",
+        "0x200a58",
+        "0x200a5c",
+        "0x200a60",
+        "0x200a64",
+        "0x200a68",
+        "0x200a6c",
+        "0x200a70",
+        "0x200a74",
+        "0x200a78",
+        "0x200a7c",
+        "0x200a80",
+        "0x200a84",
+        "0x200a88",
+        "0x200a8c",
+        "0x200a90",
+        "0x200a94",
+        "0x200a98",
+        "0x200a9c",
+        "0x200aa0",
+        "0x200aa4",
+        "0x200aa8",
+        "0x200aac"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4208",
+      "entry": "0x41f0",
+      "kind": "finite-address-set",
+      "form": {
+        "kind": "register-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset_register": 3
+      },
+      "width": 4,
+      "addresses": [
+        "0x200930",
+        "0x2009b0",
+        "0x200a30",
+        "0x200ab0"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x465c",
+      "entry": "0x4650",
+      "kind": "finite-address-set",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 5,
+        "width": 4,
+        "offset": 0
+      },
+      "width": 4,
+      "addresses": [
+        "0x200500",
+        "0x200504",
+        "0x200508",
+        "0x20050c",
+        "0x200510",
+        "0x200514",
+        "0x200518",
+        "0x20051c",
+        "0x200520",
+        "0x200524",
+        "0x200528",
+        "0x20052c",
+        "0x200530",
+        "0x200534",
+        "0x200538",
+        "0x20053c",
+        "0x200540",
+        "0x200544",
+        "0x200548",
+        "0x20054c",
+        "0x200550",
+        "0x200554",
+        "0x200558",
+        "0x20055c",
+        "0x200560",
+        "0x200564",
+        "0x200568",
+        "0x20056c",
+        "0x200570",
+        "0x200574",
+        "0x200578"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4668",
+      "entry": "0x4650",
+      "kind": "fixed",
+      "form": {
+        "kind": "register-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset_register": 3
+      },
+      "width": 4,
+      "addresses": [
+        "0x20057c"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4680",
+      "entry": "0x4674",
+      "kind": "finite-address-set",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 4,
+        "source": 5,
+        "width": 4,
+        "offset": 0
+      },
+      "width": 4,
+      "addresses": [
+        "0x200480",
+        "0x200484",
+        "0x200488",
+        "0x20048c",
+        "0x200490",
+        "0x200494",
+        "0x200498",
+        "0x20049c",
+        "0x2004a0",
+        "0x2004a4",
+        "0x2004a8",
+        "0x2004ac",
+        "0x2004b0",
+        "0x2004b4",
+        "0x2004b8",
+        "0x2004bc",
+        "0x2004c0",
+        "0x2004c4",
+        "0x2004c8",
+        "0x2004cc",
+        "0x2004d0",
+        "0x2004d4",
+        "0x2004d8",
+        "0x2004dc",
+        "0x2004e0",
+        "0x2004e4",
+        "0x2004e8",
+        "0x2004ec",
+        "0x2004f0",
+        "0x2004f4",
+        "0x2004f8"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 31
+    },
+    {
+      "site": "0x468c",
+      "entry": "0x4674",
+      "kind": "fixed",
+      "form": {
+        "kind": "register-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset_register": 3
+      },
+      "width": 4,
+      "addresses": [
+        "0x2004fc"
+      ],
+      "conditions": [
+        "Known direct calls with the derived R0 buffer base, ordinary callee register preservation"
+      ],
+      "observed_distinct_destinations": 1
+    },
+    {
+      "site": "0x476c",
+      "entry": "0x46d0",
+      "kind": "conditional-stack-offset-set",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 6,
+        "source": 0,
+        "width": 1,
+        "offset": 0
+      },
+      "width": 1,
+      "entry_sp_offsets": [
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31
+      ],
+      "conditions": [
+        "The selector load at 0x46FA returns 0, 1 or 2",
+        "Ordinary numeric callees preserve the candidate pointer in R6 and use intact frames"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4936",
+      "entry": "0x48e8",
+      "kind": "fixed",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 5,
+        "width": 4,
+        "offset": 88
+      },
+      "width": 4,
+      "addresses": [
+        "0x20047c"
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4938",
+      "entry": "0x48e8",
+      "kind": "fixed",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 3,
+        "width": 4,
+        "offset": 84
+      },
+      "width": 4,
+      "addresses": [
+        "0x200478"
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4cc2",
+      "entry": "0x4b38",
+      "kind": "fixed",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 3,
+        "source": 2,
+        "width": 4,
+        "offset": 0
+      },
+      "width": 4,
+      "addresses": [
+        "0x200604"
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return",
+        "Bounded 0x4B80 and 0x4C30 dispatch targets from indirect-transfer audit"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x4ebe",
+      "entry": "0x4d38",
+      "kind": "fixed",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 0,
+        "width": 4,
+        "offset": 44
+      },
+      "width": 4,
+      "addresses": [
+        "0x200450"
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return"
+      ],
+      "observed_distinct_destinations": 1
+    },
+    {
+      "site": "0x5156",
+      "entry": "0x50f0",
+      "kind": "stack-relative",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 1,
+        "width": 1,
+        "offset": 0
+      },
+      "width": 1,
+      "entry_sp_offsets": [
+        -40
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return"
+      ],
+      "observed_distinct_destinations": 0
+    },
+    {
+      "site": "0x5176",
+      "entry": "0x50f0",
+      "kind": "stack-relative",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 2,
+        "source": 1,
+        "width": 1,
+        "offset": 1
+      },
+      "width": 1,
+      "entry_sp_offsets": [
+        -39
+      ],
+      "conditions": [
+        "Normal body entry and SP/R4\u2013R11 call preservation",
+        "ARM division preserves R2/R3 on normal return"
+      ],
+      "observed_distinct_destinations": 0
+    }
+  ],
+  "evidence": [
+    "audit/data/adc_pipeline_binaryninja.json",
+    "audit/data/aic_vector_installation.json",
+    "audit/data/capture_scalar_binaryninja.json",
+    "audit/data/control_helper_binaryninja.json",
+    "audit/data/drivetrain_score_binaryninja.json",
+    "audit/data/entry_adjudications.json",
+    "audit/data/execution_discovery_audit.json",
+    "audit/data/execution_entry_catalog.json",
+    "audit/data/indirect_transfer_provenance.json",
+    "audit/data/integer_runtime_emulation.json",
+    "audit/data/main_control_binaryninja.json",
+    "audit/data/reviewed_instruction_ranges.json",
+    "audit/data/scalar_telemetry_binaryninja.json",
+    "audit/data/soft_float_emulation.json",
+    "audit/data/startup_persistence_binaryninja.json",
+    "audit/data/store_inventory.json",
+    "audit/data/thumb_store_provenance.json"
+  ],
+  "limits": [
+    "Only documented ordinary entries, returns and indirect dispatch targets are modeled",
+    "Fixed-image code and literals; retained stack and bank/register integrity are conditions",
+    "Vector writes identify addresses, not peripheral behavior or interrupt delivery",
+    "Score bounds need a valid selector at the point of use; configuration restore and other writes remain separate",
+    "Prior observations are bounded independent witnesses, not exhaustive runtime coverage",
+    "No global writer exclusion, asynchronous stability or hardware behavior claim"
+  ]
+}

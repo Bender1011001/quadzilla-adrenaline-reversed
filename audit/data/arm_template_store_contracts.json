@@ -1,0 +1,733 @@
+{
+  "format": "quadzilla-arm-template-store-contracts-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "counts": {
+    "stack-relative": 16,
+    "fixed": 7,
+    "bounded-computed": 1
+  },
+  "isa_counts": {
+    "arm": 17,
+    "thumb": 7
+  },
+  "evidence_directory": "audit/data",
+  "contexts": {
+    "fiq_and_reset": {
+      "start": "0x401c",
+      "end": "0x408c",
+      "sha256": "848560d60a15a8e02b32e55ef65f11b01f36ea5a198f12db45eef6cdc0abe811"
+    },
+    "irq": {
+      "start": "0x4090",
+      "end": "0x40e0",
+      "sha256": "296c18d55fe25ff174f114732ba772445efa77d6e0a55a747b17d5ae96df8620"
+    },
+    "division_veneers": {
+      "start": "0x8574",
+      "end": "0x858c",
+      "sha256": "66caa2f29129e8c489aa8de4da692d5e65d5076b145ed11c1ca54436077c2b7d"
+    },
+    "numeric_status": {
+      "start": "0x8958",
+      "end": "0x8968",
+      "sha256": "17a63fce3d722fbfe159f369761b82156e20d47ce8d2e149c478fb0d8323d87a"
+    },
+    "page_write_wrapper": {
+      "start": "0x6b20",
+      "end": "0x6b44",
+      "sha256": "e76bed5453dbaddcda7309479d4fc8336b93c73c9f137e2f366b67250b857944"
+    },
+    "vector_maintenance": {
+      "start": "0x73e4",
+      "end": "0x742e",
+      "sha256": "c9363cb57996383c4d73011f5327c0e295bb193d931ddec2269c6b013da9de32"
+    },
+    "startup_calls": {
+      "start": "0x77da",
+      "end": "0x77e8",
+      "sha256": "f9f659c124a3d09ba9191a92c83ca774829ceb5670cf6188cdf2bc4ec1c50dec"
+    },
+    "copied_page_write": {
+      "start": "0xb124",
+      "end": "0xb17c",
+      "sha256": "1cb44e24df33fb27d5e504170bd299df5d41156def556949369e8450671370ad"
+    },
+    "copied_security_command": {
+      "start": "0xb18c",
+      "end": "0xb1b0",
+      "sha256": "07e5134a1eff26ad2a4f0a5648b5fd016c8a1ffc76de8a44fc5eca9f77ff90cb"
+    }
+  },
+  "startup_stack_seeds": {
+    "irq": "0x204000",
+    "irq_install_site": "0x4064",
+    "supervisor": "0x203fa0",
+    "supervisor_install_site": "0x4070",
+    "supervisor_initial_scratch_seed": "0x204000",
+    "initial_install_site": "0x4044",
+    "unmask_site_before_final_supervisor_stack": "0x406c"
+  },
+  "template_copy": {
+    "descriptor": "0x96dc",
+    "source": "0xb114",
+    "runtime": "0x200c84",
+    "byte_count": 164
+  },
+  "page_writer_normal_caller": {
+    "call_sites": [
+      "0x77da",
+      "0x7422",
+      "0x6b36"
+    ],
+    "guard_branch": "0x73f8",
+    "condition": "word at CPU address 0x4 differs from adjusted application word",
+    "destination_arg": "0x0",
+    "byte_count_arg": 128,
+    "source_arg": "0x200000",
+    "write_range": {
+      "start": "0x0",
+      "end": "0x80",
+      "word_starts": 32,
+      "stride_bytes": 4
+    },
+    "synthetic_staging_write_counts": {
+      "match": 0,
+      "different_sentinel": 32,
+      "different_image_prefix": 32
+    },
+    "evidence": "vector_table_alias.json"
+  },
+  "stores": [
+    {
+      "site": "0x4028",
+      "end": "0x402c",
+      "isa": "arm",
+      "instruction": "push    {r1, r2, r3, r12, lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          1,
+          2,
+          3,
+          12,
+          14
+        ],
+        "width": 4,
+        "offset": -20,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "supervisor",
+      "byte_offset": -20,
+      "byte_count": 20,
+      "context": "fiq_and_reset"
+    },
+    {
+      "site": "0x4094",
+      "end": "0x4098",
+      "isa": "arm",
+      "instruction": "push    {lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "irq",
+      "byte_offset": -4,
+      "byte_count": 4,
+      "irq_entry_sp_offset": -4,
+      "context": "irq"
+    },
+    {
+      "site": "0x409c",
+      "end": "0x40a0",
+      "isa": "arm",
+      "instruction": "push    {lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "irq",
+      "byte_offset": -4,
+      "byte_count": 4,
+      "irq_entry_sp_offset": -8,
+      "context": "irq"
+    },
+    {
+      "site": "0x40a0",
+      "end": "0x40a4",
+      "isa": "arm",
+      "instruction": "push    {r0}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          0
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "irq",
+      "byte_offset": -4,
+      "byte_count": 4,
+      "irq_entry_sp_offset": -12,
+      "context": "irq"
+    },
+    {
+      "site": "0x40ac",
+      "end": "0x40b0",
+      "isa": "arm",
+      "instruction": "str     lr, [lr,  #0x100]",
+      "form": {
+        "base": 14,
+        "condition": 14,
+        "kind": "single-data store",
+        "source": 14,
+        "width": 4,
+        "pre_index": true,
+        "increment": true,
+        "writeback": false,
+        "offset": 256,
+        "index_adjustment": 256
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "fixed",
+      "address": "0xfffff100",
+      "byte_count": 4,
+      "context": "irq"
+    },
+    {
+      "site": "0x40b4",
+      "end": "0x40b8",
+      "isa": "arm",
+      "instruction": "push    {r1, r2, r3, r12, lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          1,
+          2,
+          3,
+          12,
+          14
+        ],
+        "width": 4,
+        "offset": -20,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "supervisor",
+      "byte_offset": -20,
+      "byte_count": 20,
+      "context": "irq"
+    },
+    {
+      "site": "0x40cc",
+      "end": "0x40d0",
+      "isa": "arm",
+      "instruction": "str     lr, [lr,  #0x130]",
+      "form": {
+        "base": 14,
+        "condition": 14,
+        "kind": "single-data store",
+        "source": 14,
+        "width": 4,
+        "pre_index": true,
+        "increment": true,
+        "writeback": false,
+        "offset": 304,
+        "index_adjustment": 304
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "kind": "fixed",
+      "address": "0xfffff130",
+      "byte_count": 4,
+      "context": "irq"
+    },
+    {
+      "site": "0x8578",
+      "end": "0x857c",
+      "isa": "arm",
+      "instruction": "push    {r2, r3}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          2,
+          3
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "integer_runtime_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -8,
+      "byte_count": 8,
+      "context": "division_veneers"
+    },
+    {
+      "site": "0x8588",
+      "end": "0x858c",
+      "isa": "arm",
+      "instruction": "push    {r2, r3}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          2,
+          3
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "integer_runtime_binaryninja.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -8,
+      "byte_count": 8,
+      "context": "division_veneers"
+    },
+    {
+      "site": "0x893c",
+      "end": "0x8940",
+      "isa": "arm",
+      "instruction": "push    {lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -4,
+      "byte_count": 4
+    },
+    {
+      "site": "0x8964",
+      "end": "0x8968",
+      "isa": "arm",
+      "instruction": "strb    r12, [r2]",
+      "form": {
+        "base": 2,
+        "condition": 14,
+        "kind": "single-data store",
+        "source": 12,
+        "width": 1,
+        "pre_index": true,
+        "increment": true,
+        "writeback": false,
+        "offset": 0,
+        "index_adjustment": 0
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "fixed",
+      "address": "0x200af8",
+      "byte_count": 1,
+      "context": "numeric_status"
+    },
+    {
+      "site": "0x89b0",
+      "end": "0x89b4",
+      "isa": "arm",
+      "instruction": "push    {lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -4,
+      "byte_count": 4
+    },
+    {
+      "site": "0x8a4c",
+      "end": "0x8a50",
+      "isa": "arm",
+      "instruction": "push    {r4, r5, r6, r7}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "width": 4,
+        "offset": -16,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -16,
+      "byte_count": 16
+    },
+    {
+      "site": "0x8a50",
+      "end": "0x8a54",
+      "isa": "arm",
+      "instruction": "push    {lr}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -4,
+      "byte_count": 4
+    },
+    {
+      "site": "0x8aa8",
+      "end": "0x8aac",
+      "isa": "arm",
+      "instruction": "push    {r4, r5, r6, r7}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "width": 4,
+        "offset": -16,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -16,
+      "byte_count": 16
+    },
+    {
+      "site": "0x8cfc",
+      "end": "0x8d00",
+      "isa": "arm",
+      "instruction": "push    {r4, r6}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          4,
+          6
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -8,
+      "byte_count": 8
+    },
+    {
+      "site": "0x8ef4",
+      "end": "0x8ef8",
+      "isa": "arm",
+      "instruction": "push    {r4, r6}",
+      "form": {
+        "base": 13,
+        "condition": 14,
+        "kind": "STM register list",
+        "registers": [
+          4,
+          6
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true,
+        "user_bank": false
+      },
+      "evidence": [
+        "soft_float_binaryninja.json",
+        "callback_transitive_stores.json"
+      ],
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -8,
+      "byte_count": 8
+    },
+    {
+      "site": "0xb124",
+      "end": "0xb126",
+      "isa": "thumb",
+      "instruction": "push    {r4, r5}",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          4,
+          5
+        ],
+        "width": 4,
+        "offset": -8,
+        "writeback": true
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200c94",
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -8,
+      "byte_count": 8,
+      "context": "copied_page_write"
+    },
+    {
+      "site": "0xb12c",
+      "end": "0xb12e",
+      "isa": "thumb",
+      "instruction": "str     r4, [r3]",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 3,
+        "source": 4,
+        "width": 4,
+        "offset": 0
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200c9c",
+      "kind": "fixed",
+      "address": "0xffffff60",
+      "byte_count": 4,
+      "context": "copied_page_write"
+    },
+    {
+      "site": "0xb13c",
+      "end": "0xb13e",
+      "isa": "thumb",
+      "instruction": "str     r5, [r0]",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 5,
+        "width": 4,
+        "offset": 0
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200cac",
+      "kind": "bounded-computed",
+      "address_origin": "entry R0",
+      "count_origin": "signed entry R1",
+      "byte_count_per_write": 4,
+      "stride_bytes": 4,
+      "max_writes": 128,
+      "write_count": "min(128, ceil(max(signed32(entry R1), 0) / 4))",
+      "address_bits": 32,
+      "context": "copied_page_write"
+    },
+    {
+      "site": "0xb158",
+      "end": "0xb15a",
+      "isa": "thumb",
+      "instruction": "str     r1, [r0]",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200cc8",
+      "kind": "fixed",
+      "address": "0xffffff64",
+      "byte_count": 4,
+      "context": "copied_page_write"
+    },
+    {
+      "site": "0xb18c",
+      "end": "0xb18e",
+      "isa": "thumb",
+      "instruction": "push    {lr}",
+      "form": {
+        "kind": "PUSH register list",
+        "base": 13,
+        "registers": [
+          14
+        ],
+        "width": 4,
+        "offset": -4,
+        "writeback": true
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200cfc",
+      "kind": "stack-relative",
+      "stack_bank": "current",
+      "byte_offset": -4,
+      "byte_count": 4,
+      "context": "copied_security_command"
+    },
+    {
+      "site": "0xb194",
+      "end": "0xb196",
+      "isa": "thumb",
+      "instruction": "str     r1, [r0]",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200d04",
+      "kind": "fixed",
+      "address": "0xffffff60",
+      "byte_count": 4,
+      "context": "copied_security_command"
+    },
+    {
+      "site": "0xb19c",
+      "end": "0xb19e",
+      "isa": "thumb",
+      "instruction": "str     r1, [r0]",
+      "form": {
+        "kind": "immediate-offset store",
+        "base": 0,
+        "source": 1,
+        "width": 4,
+        "offset": 0
+      },
+      "evidence": [
+        "startup_relocation_binaryninja.json"
+      ],
+      "runtime_alias": "0x200d0c",
+      "kind": "fixed",
+      "address": "0xffffff64",
+      "byte_count": 4,
+      "context": "copied_security_command"
+    }
+  ],
+  "limits": [
+    "Normal accepted entries, intact code and literals, valid frames and returns, and valid word accesses are required.",
+    "IRQ/FIQ nesting, actual interrupt admission across startup, and current stack placement remain conditional.",
+    "Reaching the IRQ end-of-interrupt store requires handler return.",
+    "Template stores require execution from the intact startup copy, with its PC-relative literals.",
+    "The page-writer range is conditional on the recorded direct caller and guard. The helper itself accepts pointer arguments.",
+    "Synthetic page staging is a CPU-address observation. Physical remap and flash effects remain unmeasured.",
+    "This store-address account makes no reachability claim for every numeric site or whole-image writer exclusion."
+  ]
+}

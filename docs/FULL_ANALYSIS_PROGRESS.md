@@ -93,6 +93,16 @@ authentication and global writer exclusion remain unproven.
 
 ## Full-image baseline
 
+The [store coverage ledger](STORE_CONTEXT_COVERAGE.md) now joins the 1,063
+store sites to their current destination evidence. Across the dispatcher,
+control/ADC, peripheral and buffer passes, 96 of the broad Thumb pass's 97
+unresolved sites have scoped contracts. All 24 ARM/copied Thumb exclusions
+also have separate contexts. The remaining staging site has an existing
+resolved-value footprint and an open general binding. The comparison identifies
+both the startup copy and the capture parser as writers to the same percent
+word under their respective contexts. Queue count, frame, remap, alternate
+entry and DMA limits remain explicit.
+
 The [ordinary dispatcher-frame review](DISPATCHER_STORE_CONTEXT_REVIEW.md)
 uses eighteen non-returning BL continuation edges, explicit helper contracts
 and capped finite address joins to classify all 118 local stores: 104 fixed,
