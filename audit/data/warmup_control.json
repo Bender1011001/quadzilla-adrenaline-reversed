@@ -1,0 +1,746 @@
+{
+  "format": "quadzilla-warmup-control-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "window": {
+    "discovery": {
+      "source": "0x9db7",
+      "initialized_runtime_window": "0x2006cf",
+      "aligned_word": false,
+      "value": "0x8c00",
+      "source_target": "0x8c00",
+      "requested_isa": "arm",
+      "accepted_target_isa": "arm",
+      "accepted_instruction_start": true,
+      "pc_literal_load_sites": [],
+      "disposition": "overlapping data window; no identified code-pointer consumer; not promoted to entry"
+    },
+    "initialized_bytes": "008c0000",
+    "components": [
+      {
+        "address": "0x2006cf",
+        "initial": 0,
+        "role": "warmup enable",
+        "writers": [
+          "0x6294",
+          "0x853c"
+        ],
+        "unresolved_store_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x2006d0",
+        "initial": 140,
+        "role": "warmup limit",
+        "writers": [
+          "0x62b0",
+          "0x853c"
+        ],
+        "unresolved_store_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x2006d1",
+        "initial": 0,
+        "role": "first AID 80 byte",
+        "writers": [
+          "0x631c",
+          "0x853c"
+        ],
+        "unresolved_store_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x2006d2",
+        "initial": 0,
+        "role": "second AID 80 byte",
+        "writers": [
+          "0x6330",
+          "0x853c"
+        ],
+        "unresolved_store_contexts": [
+          "0x7d6c"
+        ]
+      }
+    ]
+  },
+  "startup_default": {
+    "accepted_saved_block": false,
+    "working": [
+      0,
+      140,
+      0,
+      0
+    ],
+    "startup_mirror": [
+      0,
+      140,
+      0,
+      0
+    ],
+    "working_store_sites": [],
+    "field_reads": [
+      {
+        "site": "0x5f4a",
+        "address": "0x2006cf",
+        "width": 1,
+        "bytes": "00"
+      },
+      {
+        "site": "0x5f4e",
+        "address": "0x2006d0",
+        "width": 1,
+        "bytes": "8c"
+      },
+      {
+        "site": "0x5f54",
+        "address": "0x2006d1",
+        "width": 1,
+        "bytes": "00"
+      },
+      {
+        "site": "0x5f58",
+        "address": "0x2006d2",
+        "width": 1,
+        "bytes": "00"
+      }
+    ]
+  },
+  "startup_with_supplied_saved_config": {
+    "accepted_saved_block": true,
+    "working": [
+      1,
+      160,
+      11,
+      22
+    ],
+    "startup_mirror": [
+      1,
+      160,
+      11,
+      22
+    ],
+    "working_store_sites": [
+      "0x853c",
+      "0x853c",
+      "0x853c",
+      "0x853c"
+    ],
+    "field_reads": [
+      {
+        "site": "0x5f4a",
+        "address": "0x2006cf",
+        "width": 1,
+        "bytes": "01"
+      },
+      {
+        "site": "0x5f4e",
+        "address": "0x2006d0",
+        "width": 1,
+        "bytes": "a0"
+      },
+      {
+        "site": "0x5f54",
+        "address": "0x2006d1",
+        "width": 1,
+        "bytes": "0b"
+      },
+      {
+        "site": "0x5f58",
+        "address": "0x2006d2",
+        "width": 1,
+        "bytes": "16"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "disabled_sets_ready",
+      "coolant_working_word": 100,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        0,
+        140
+      ],
+      "latch": [
+        120,
+        0,
+        1,
+        0
+      ],
+      "reported_aid9": 5,
+      "cycle_selector": 50,
+      "tc0_write_admitted": true,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "00"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "00"
+        }
+      ]
+    },
+    {
+      "name": "enable_at_cold_coolant",
+      "coolant_working_word": 100,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": [
+        1,
+        140
+      ],
+      "rx_status": 1,
+      "warmup_working_bytes": [
+        1,
+        140
+      ],
+      "latch": [
+        120,
+        0,
+        1,
+        0
+      ],
+      "reported_aid9": 5,
+      "cycle_selector": 50,
+      "tc0_write_admitted": true,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x628c",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "00"
+        },
+        {
+          "site": "0x62a8",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        }
+      ]
+    },
+    {
+      "name": "cold_after_reset",
+      "coolant_working_word": 100,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        1,
+        140
+      ],
+      "latch": [
+        140,
+        0,
+        0,
+        0
+      ],
+      "reported_aid9": 228,
+      "cycle_selector": 0,
+      "tc0_write_admitted": false,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        }
+      ]
+    },
+    {
+      "name": "raise_live_limit_past_cached_limit",
+      "coolant_working_word": 150,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": [
+        1,
+        180
+      ],
+      "rx_status": 1,
+      "warmup_working_bytes": [
+        1,
+        180
+      ],
+      "latch": [
+        140,
+        1,
+        0,
+        1
+      ],
+      "reported_aid9": 228,
+      "cycle_selector": 0,
+      "tc0_write_admitted": false,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x628c",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x62a8",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "8c"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        }
+      ]
+    },
+    {
+      "name": "meet_live_limit_at_boost_gate",
+      "coolant_working_word": 180,
+      "boost_fixture": 15,
+      "boost_working_word": 15,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        1,
+        180
+      ],
+      "latch": [
+        140,
+        1,
+        0,
+        1
+      ],
+      "reported_aid9": 228,
+      "cycle_selector": 0,
+      "tc0_write_admitted": false,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        }
+      ]
+    },
+    {
+      "name": "meet_live_limit_below_boost_gate",
+      "coolant_working_word": 180,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        1,
+        180
+      ],
+      "latch": [
+        140,
+        1,
+        1,
+        1
+      ],
+      "reported_aid9": 5,
+      "cycle_selector": 50,
+      "tc0_write_admitted": true,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x400"
+        }
+      ],
+      "scalar_sample_read": true,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        }
+      ]
+    },
+    {
+      "name": "cool_again_ready_retained",
+      "coolant_working_word": 100,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        1,
+        180
+      ],
+      "latch": [
+        140,
+        1,
+        1,
+        1
+      ],
+      "reported_aid9": 5,
+      "cycle_selector": 50,
+      "tc0_write_admitted": true,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x400"
+        }
+      ],
+      "scalar_sample_read": true,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        }
+      ]
+    },
+    {
+      "name": "cool_after_explicit_reset",
+      "coolant_working_word": 100,
+      "boost_fixture": 5,
+      "boost_working_word": 5,
+      "warmup_update": null,
+      "rx_status": 0,
+      "warmup_working_bytes": [
+        1,
+        180
+      ],
+      "latch": [
+        180,
+        0,
+        0,
+        0
+      ],
+      "reported_aid9": 228,
+      "cycle_selector": 0,
+      "tc0_write_admitted": false,
+      "timing_source_writes": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "scalar_sample_read": false,
+      "field_reads": [
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        },
+        {
+          "site": "0x47d8",
+          "address": "0x2006cf",
+          "width": 1,
+          "bytes": "01"
+        },
+        {
+          "site": "0x47ea",
+          "address": "0x2006d0",
+          "width": 1,
+          "bytes": "b4"
+        }
+      ]
+    }
+  ],
+  "readbacks_before": {
+    "9": {
+      "length": 2,
+      "outstanding": 0,
+      "value": [
+        5
+      ]
+    },
+    "79": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        0,
+        140
+      ]
+    },
+    "80": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        0,
+        0
+      ]
+    },
+    "154": {
+      "length": 0,
+      "outstanding": 1,
+      "value": []
+    }
+  },
+  "readbacks_after": {
+    "9": {
+      "length": 2,
+      "outstanding": 0,
+      "value": [
+        5
+      ]
+    },
+    "79": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        0,
+        140
+      ]
+    },
+    "80": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        0,
+        0
+      ]
+    },
+    "154": {
+      "length": 0,
+      "outstanding": 1,
+      "value": []
+    }
+  },
+  "readbacks_after_restore": {
+    "9": {
+      "length": 2,
+      "outstanding": 0,
+      "value": [
+        5
+      ]
+    },
+    "79": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        1,
+        160
+      ]
+    },
+    "80": {
+      "length": 3,
+      "outstanding": 0,
+      "value": [
+        11,
+        22
+      ]
+    },
+    "154": {
+      "length": 0,
+      "outstanding": 1,
+      "value": []
+    }
+  },
+  "limits": [
+    "Ordinary complete updates delivered through completed receive buffers in the emulator",
+    "Original startup restore helper, foreground cycles, reset helper and AID value reader",
+    "Supplied coolant working words and initialized bounded control fixture",
+    "No device traffic, persistence programming, actual timer movement or vehicle output"
+  ]
+}

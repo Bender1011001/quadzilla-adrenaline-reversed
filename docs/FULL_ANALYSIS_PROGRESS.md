@@ -90,6 +90,13 @@ cover entry, exit and expiry checks, including the independent CAN/status
 latch. The actual ignition power path and fault on the reported V2.2 unit
 are unresolved.
 
+The [warmup review](WARMUP_CONTROL_REVIEW.md) traces the `0x9DB7` byte
+window to four initialized configuration fields. Eight original cycles
+join ordinary AID 154 admission to the latch, power-level report, timing
+source and TC0 write, alongside two startup mirror cases. The warmup ready
+flag and the threshold captured by reset can outlive a setting change.
+Other writer contexts and physical timing remain open.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,

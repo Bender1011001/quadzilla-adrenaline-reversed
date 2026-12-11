@@ -60,6 +60,11 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   replace it with the received word before the CAN output routine reads it.
   The separate timer write follows its own gates.
   [CAN output and store order](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-goes-back-toward-the-truck)
+- **Warmup readiness can survive a settings change.** A normal update
+  changes the live limit. A previous ready flag can still permit control
+  at cold coolant, and the edge test continues to use the threshold from
+  the last reset. The cold replay checks the power-level response and the
+  timer-write gate. [Warmup setting and latch](WARMUP_CONTROL_REVIEW.md)
 - **Settings, computed values and pump output are different measurements.**
   AID 85 clamps the requested value in the handler. The control routine later
   applies a stretch calculation and backdown. Its optional clamp requires

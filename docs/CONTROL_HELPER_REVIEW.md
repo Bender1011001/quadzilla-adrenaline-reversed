@@ -82,6 +82,9 @@ threshold; the mode reset or another writer is needed. The 480 checked calls
 include negative sources, threshold crossings, counter 14/15, reset calls and
 both initially clear and already-latched states. Several callers pass reset mode;
 their scheduling and any interrupt interactions still require a full account.
+The [warmup review](WARMUP_CONTROL_REVIEW.md) follows the ordinary AID 154
+update through eight complete foreground cycles and records consumers
+that distinguish the live limit, cached edge threshold and retained ready byte.
 
 ## Fresh-sample accumulator at `0x48E8`
 
