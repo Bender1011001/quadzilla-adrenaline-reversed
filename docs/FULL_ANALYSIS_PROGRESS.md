@@ -13,6 +13,9 @@ now stands at 145 roles with no unlabeled baseline entries after the
 [final baseline-entry review](FINAL_BASELINE_ENTRIES_REVIEW.md). The
 new entries and aliases are recorded separately in
 `audit/data/entry_adjudications.json`. Neither inventory is claimed exhaustive.
+Use `python tools/entry_lookup.py ADDRESS --json` to query one recorded
+source entry or executable SRAM alias. The result links the documented role
+and covering bytes to the audited direct transfers and existing contracts.
 The empty baseline semantic queue does not close the full analysis. The
 [residual code audit](RESIDUAL_CODE_ADJUDICATION.md) and
 [PC-literal audit](PC_LITERAL_POOL_REVIEW.md) give every image byte a supported
