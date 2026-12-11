@@ -41,19 +41,9 @@ def canonical(address):
     return address
 
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('image',type=Path)
-    p.add_argument('--output',type=Path,required=True)
-    args=p.parse_args();raw=args.image.read_bytes();root=Path(__file__).resolve().parents[2]
-    if hashlib.sha256(raw).hexdigest()!=SHA:raise ValueError('source identity mismatch')
-    def load(path):
-        doc=json.loads((root/path).read_text())
-        if doc.get('raw_sha256')!=SHA:raise ValueError(f'evidence identity mismatch: {path}')
-        return doc
+def accepted_instructions(load):
+    """Load the source instruction map, including the copied Thumb helper bodies."""
     manifest=load('audit/data/reviewed_instruction_ranges.json')
-    catalog=load('audit/data/execution_entry_catalog.json');extra=load('audit/data/entry_adjudications.json')
-    known={int(e['entry'],0) for e in catalog['entries']}|{int(e['start'],0) for e in extra['entries']}
     instructions={};code=set();cache={}
     spans=[(int(r['start'],0),int(r['end'],0),r['isa'],r['decoder_artifact']) for r in manifest['ranges']]
     spans += [(a,b,'thumb','audit/data/startup_persistence_binaryninja.json') for a,b in TEMPLATE_CODE]
@@ -69,6 +59,22 @@ def main():
             instructions[at]=(isa,ins['length'],ins['text'])
         if cursor!=hi:raise ValueError('incomplete accepted code span')
         code.update(range(lo,hi))
+    return instructions, code
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('image',type=Path)
+    p.add_argument('--output',type=Path,required=True)
+    args=p.parse_args();raw=args.image.read_bytes();root=Path(__file__).resolve().parents[2]
+    if hashlib.sha256(raw).hexdigest()!=SHA:raise ValueError('source identity mismatch')
+    def load(path):
+        doc=json.loads((root/path).read_text())
+        if doc.get('raw_sha256')!=SHA:raise ValueError(f'evidence identity mismatch: {path}')
+        return doc
+    catalog=load('audit/data/execution_entry_catalog.json');extra=load('audit/data/entry_adjudications.json')
+    known={int(e['entry'],0) for e in catalog['entries']}|{int(e['start'],0) for e in extra['entries']}
+    instructions, code = accepted_instructions(load)
     if not known.issubset(instructions):raise ValueError(('known entries not decoded',known-set(instructions)))
     edges=[];literal_refs={};indirect=[]
     for at,(isa,size,text) in sorted(instructions.items()):

@@ -1,0 +1,589 @@
+{
+  "format": "quadzilla-config-change-persistence-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "static": {
+    "decoded_instruction_starts": 8051,
+    "exact_literal_uses": [
+      {
+        "site": "0x5f16",
+        "literal": "0x5f30",
+        "value": "0x10ff00"
+      },
+      {
+        "site": "0x6036",
+        "literal": "0x63ac",
+        "value": "0x200ac4"
+      },
+      {
+        "site": "0x73cc",
+        "literal": "0x73d0",
+        "value": "0x10fd00"
+      },
+      {
+        "site": "0x73dc",
+        "literal": "0x73e0",
+        "value": "0x10fe00"
+      },
+      {
+        "site": "0x792a",
+        "literal": "0x7aa8",
+        "value": "0x200ac4"
+      }
+    ],
+    "direct_references": [
+      {
+        "site": "0x6b36",
+        "target": "0x200c94",
+        "source_target": "0xb124"
+      },
+      {
+        "site": "0x7422",
+        "target": "0x6b20",
+        "source_target": "0x6b20"
+      },
+      {
+        "site": "0x77d2",
+        "target": "0x73cc",
+        "source_target": "0x73cc"
+      },
+      {
+        "site": "0x77d6",
+        "target": "0x73dc",
+        "source_target": "0x73dc"
+      },
+      {
+        "site": "0x77e4",
+        "target": "0x200cfc",
+        "source_target": "0xb18c"
+      },
+      {
+        "site": "0x77ec",
+        "target": "0x5f14",
+        "source_target": "0x5f14"
+      }
+    ],
+    "change_flag_candidate_writers": [
+      "0x6270",
+      "0x6298",
+      "0x62b4",
+      "0x62ca",
+      "0x6320",
+      "0x6346",
+      "0x636c",
+      "0x6392",
+      "0x63fe",
+      "0x642a",
+      "0x6440",
+      "0x6468",
+      "0x7932",
+      "0x8556"
+    ],
+    "unresolved_store_contexts": [
+      "0x7d6c"
+    ]
+  },
+  "cases": [
+    {
+      "accepted_startup_source": false,
+      "ordinary_update_supplied": false,
+      "saved_source_sha256": "f05b2f29ba4ddcaf141a92b9f86e13693f7746bd3bd11f878f9a50aa0e45049b",
+      "saved_source_preserved": true,
+      "stages": [
+        {
+          "name": "first_dispatch",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_control",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_pin_high",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 0
+        },
+        {
+          "name": "after_pin_low_reinit",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_resumed_cycle",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        }
+      ],
+      "flag_decisions": [
+        {
+          "site": "0x7930",
+          "label": "before_change_test",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x7934",
+          "label": "after_change_test",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x78c4",
+          "label": "after_pio_reinit",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 0
+        }
+      ],
+      "flag_stores": [],
+      "receive_statuses": [
+        0,
+        0
+      ],
+      "restore_calls": [
+        {
+          "site": "0x5f14",
+          "before_dispatcher": true
+        }
+      ],
+      "flash_command_stores": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f",
+          "before_dispatcher": true
+        }
+      ]
+    },
+    {
+      "accepted_startup_source": false,
+      "ordinary_update_supplied": true,
+      "saved_source_sha256": "f05b2f29ba4ddcaf141a92b9f86e13693f7746bd3bd11f878f9a50aa0e45049b",
+      "saved_source_preserved": true,
+      "stages": [
+        {
+          "name": "first_dispatch",
+          "flag": 0,
+          "selector": 0,
+          "warmup": [
+            0,
+            140
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_control",
+          "flag": 1,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_pin_high",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 0
+        },
+        {
+          "name": "after_pin_low_reinit",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_resumed_cycle",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        }
+      ],
+      "flag_decisions": [
+        {
+          "site": "0x7930",
+          "label": "before_change_test",
+          "flag": 1,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x7934",
+          "label": "after_change_test",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x78c4",
+          "label": "after_pio_reinit",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 0
+        }
+      ],
+      "flag_stores": [
+        {
+          "site": "0x6270",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x6298",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x62b4",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x6270",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x7932",
+          "width": 1,
+          "value": 0
+        }
+      ],
+      "receive_statuses": [
+        1,
+        0
+      ],
+      "restore_calls": [
+        {
+          "site": "0x5f14",
+          "before_dispatcher": true
+        }
+      ],
+      "flash_command_stores": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f",
+          "before_dispatcher": true
+        }
+      ]
+    },
+    {
+      "accepted_startup_source": true,
+      "ordinary_update_supplied": false,
+      "saved_source_sha256": "0ba472cbf643b5bc03a3b50535f35ef0b5ec27787b42da14592874393ac39830",
+      "saved_source_preserved": true,
+      "stages": [
+        {
+          "name": "first_dispatch",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_control",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_pin_high",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 0
+        },
+        {
+          "name": "after_pin_low_reinit",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_resumed_cycle",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        }
+      ],
+      "flag_decisions": [
+        {
+          "site": "0x7930",
+          "label": "before_change_test",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x7934",
+          "label": "after_change_test",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x78c4",
+          "label": "after_pio_reinit",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 0
+        }
+      ],
+      "flag_stores": [],
+      "receive_statuses": [
+        0,
+        0
+      ],
+      "restore_calls": [
+        {
+          "site": "0x5f14",
+          "before_dispatcher": true
+        }
+      ],
+      "flash_command_stores": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f",
+          "before_dispatcher": true
+        }
+      ]
+    },
+    {
+      "accepted_startup_source": true,
+      "ordinary_update_supplied": true,
+      "saved_source_sha256": "0ba472cbf643b5bc03a3b50535f35ef0b5ec27787b42da14592874393ac39830",
+      "saved_source_preserved": true,
+      "stages": [
+        {
+          "name": "first_dispatch",
+          "flag": 0,
+          "selector": 2,
+          "warmup": [
+            0,
+            150
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_control",
+          "flag": 1,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_pin_high",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 0
+        },
+        {
+          "name": "after_pin_low_reinit",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "name": "after_resumed_cycle",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        }
+      ],
+      "flag_decisions": [
+        {
+          "site": "0x7930",
+          "label": "before_change_test",
+          "flag": 1,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x7934",
+          "label": "after_change_test",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 1
+        },
+        {
+          "site": "0x78c4",
+          "label": "after_pio_reinit",
+          "flag": 0,
+          "selector": 5,
+          "warmup": [
+            1,
+            160
+          ],
+          "state": 0
+        }
+      ],
+      "flag_stores": [
+        {
+          "site": "0x6270",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x6298",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x62b4",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x6270",
+          "width": 1,
+          "value": 1
+        },
+        {
+          "site": "0x7932",
+          "width": 1,
+          "value": 0
+        }
+      ],
+      "receive_statuses": [
+        1,
+        0
+      ],
+      "restore_calls": [
+        {
+          "site": "0x5f14",
+          "before_dispatcher": true
+        }
+      ],
+      "flash_command_stores": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f",
+          "before_dispatcher": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The saved source is supplied off-image memory and is read-only in the harness.",
+    "The PA28 sequence is a supplied pin state; the board route and actual power events are unmeasured.",
+    "The original restore and foreground reinitialization instructions run. No physical flash is modeled.",
+    "The direct reference audit cannot exclude synthesized pointers, uncovered indirect targets or code outside the image."
+  ]
+}

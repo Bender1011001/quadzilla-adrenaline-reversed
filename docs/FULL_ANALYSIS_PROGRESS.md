@@ -112,6 +112,13 @@ table reach D4–D5 of the staged TXB2 payload. The no-update comparison
 bypasses that lookup and produces the same timing-word sequence in both
 startup cases. Installed startup state and CAN delivery remain open.
 
+The [configuration-change review](CONFIG_CHANGE_PERSISTENCE_REVIEW.md)
+traces the startup restore, direct flash-helper callers and PA28 branch.
+Four startup replays show how an ordinary update stays in RAM through
+the selected foreground reinitialization even after the flag is cleared.
+The supplied startup configuration source is preserved. Its source outside
+the application and other possible writer contexts remain open.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,

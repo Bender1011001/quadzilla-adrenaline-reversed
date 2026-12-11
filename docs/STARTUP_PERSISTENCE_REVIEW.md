@@ -110,6 +110,9 @@ entry starts, branch/command anchors, explicit mode boundaries, signed count
 behavior and page-selector wrap. The model is pure arithmetic, not a flash driver
 or a CPU emulator. No hardware traffic was sent.
 
-Next: map every persistence caller, identify its address/count/source bounds,
-correct the rest of the ARM runtime region, and reconstruct interrupt scheduling
-and peripheral configuration. The full firmware-analysis goal remains incomplete.
+The [configuration-change review](CONFIG_CHANGE_PERSISTENCE_REVIEW.md) now
+joins the direct flash-helper callers to the startup restore and traces the
+PA28 branch that clears the configuration-change flag. The selected pin
+cycle retains the new values in RAM and issues no foreground flash command.
+The off-image configuration block's source and full runtime writer coverage
+remain open.
