@@ -15,27 +15,32 @@ DISPATCH, WAIT = 0x78E4, 0x7836
 
 
 class ExceptionReplay:
-    def __init__(self, raw):
+    def __init__(self, raw, stop_at_wait=False):
         import unicorn
 
         self.cpu, self.arm, _, _ = prepare_startup_case(
             raw, {"vector_match": True, "config_accepted": False, "pin17": 0, "spi_ready": True}
         )
         self.reset_frames = []
+        self.startup_aic_commands = []
         self.exception_reads = []
         self.exception_writes = []
         self.callback_state = None
         self.stack_floor = {}
         self.target = None
         self.wait_releases = 0
+        self.stop_at_wait = stop_at_wait
+        self.resume_pc = RETURN_PC
         self.cpu.hook_add(unicorn.UC_HOOK_CODE, self.code)
         self.cpu.hook_add(unicorn.UC_HOOK_MEM_READ, self.read)
         self.cpu.hook_add(unicorn.UC_HOOK_MEM_WRITE, self.write)
         self.put(0xFFFFFC68, 0xD)
         self.set_reg("CPSR", 0xD3)
         self.cpu.emu_start(0x4000, RETURN_PC, count=60000)
-        if self.reg("PC") != DISPATCH or self.reg("SP") != SVC_SETUP_SP - 20 or self.wait_releases != 1:
-            raise ValueError("original ARM reset failed to reach the first initialized dispatcher")
+        if (self.reg("PC"), self.reg("SP"), self.wait_releases) != (
+            WAIT if stop_at_wait else DISPATCH, SVC_SETUP_SP - 20, int(not stop_at_wait)
+        ):
+            raise ValueError("original ARM reset failed to reach the selected initialized boundary")
         if self.reset_frames != [
             {"site": "0x406c", "mode_control": "0xd2", "sp": hex(IRQ_SP)},
             {"site": "0x4070", "mode_control": "0x13", "sp": hex(IRQ_SP)},
@@ -63,8 +68,13 @@ class ExceptionReplay:
             if self.callback_state is None and address == (self.target & ~1):
                 self.callback_state = {"site": hex(address), "cpsr_control": hex(self.reg("CPSR") & 0xFF),
                                        "sp": hex(self.reg("SP")), "lr": hex(self.reg("LR"))}
+            if address == self.resume_pc:
+                cpu.emu_stop()
             return
         if address == WAIT and self.wait_releases == 0:
+            if self.stop_at_wait:
+                cpu.emu_stop()
+                return
             self.put(0x200718, 1, 1)
             self.wait_releases += 1
         if address in (0x406C, 0x4070, 0x4074):
@@ -85,6 +95,17 @@ class ExceptionReplay:
             self.exception_writes.append({"site": hex(self.reg("PC")), "address": hex(address), "size": size,
                                           "value": hex(value & ((1 << (8 * size)) - 1)),
                                           "mode_control": hex(self.reg("CPSR") & 0xFF)})
+        elif address in (AIC + 0x120, AIC + 0x124):
+            self.startup_aic_commands.append({"site": hex(self.reg("PC")), "address": hex(address), "value": hex(value)})
+
+    def invoke_exception(self, is_irq, target, saved, resume_pc):
+        self.target = target
+        self.resume_pc = resume_pc
+        self.set_reg("CPSR", 0x92 if is_irq else 0xD1)
+        self.set_reg("LR", resume_pc + 4)
+        self.set_reg("SPSR", saved)
+        self.put(IRQ_VECTOR if is_irq else FIQ_VECTOR, target)
+        self.cpu.emu_start(0x4018 if is_irq else 0x401C, resume_pc, count=4096)
 
     def run(self, kind, source, saved, fallback):
         is_irq = kind == "irq"
@@ -103,18 +124,14 @@ class ExceptionReplay:
         for n, value in enumerate(frame):
             self.set_reg(f"R{n}", value)
         self.set_reg("LR", saved_lr)
-        self.set_reg("CPSR", 0x92 if is_irq else 0xD1)
-        self.set_reg("LR", RETURN_PC + 4)
-        self.set_reg("SPSR", saved)
         vector_reg = IRQ_VECTOR if is_irq else FIQ_VECTOR
-        self.put(vector_reg, target)
         if source == 2:
             self.put(0x200788, 1, 1)
             self.put(0x200789, 1, 1)
             self.put(0xFFFFF43C, 0x818)
         if source == 6:
             self.put(0xFFFC0014, 0x100)
-        self.cpu.emu_start(0x4018 if is_irq else 0x401C, RETURN_PC, count=4096)
+        self.invoke_exception(is_irq, target, saved, RETURN_PC)
         returned = self.reg("PC") == RETURN_PC
         if self.callback_state is None or returned == fallback or (fallback and self.reg("PC") != target):
             raise ValueError(f"{kind} from slot {source} stopped at {self.reg('PC'):#x}")
