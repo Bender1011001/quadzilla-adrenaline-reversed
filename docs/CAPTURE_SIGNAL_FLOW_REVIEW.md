@@ -47,6 +47,27 @@ The received identifier is unavailable at these stores, so the RPM path
 cannot be attributed to one filter or to J1939 SPN 190 from this evidence.
 [Controller configuration](SPI_CAN_CONTROLLER_REVIEW.md) · [Capture parser](CAPTURE_PARSER_REVIEW.md)
 
+## Two captured values with no identified consumer
+
+The F003 engine-load byte copied to `0x2005DA` and the FEF5 header-derived
+byte at `0x2005DC` have no exact staging or response pointer in the two
+in-image AID tables. A source-bound pass over 1,038 Thumb data reads finds
+no fixed or finite address-set read of either byte. As a comparison, the
+same pass finds the direct consumers of both adjacent bytes. Main control
+reads `0x2005D9` at `0x55A2` for the intake-temperature response and reads
+`0x2005DB` at `0x517A` for its boost calculation.
+
+The pass also scans 780 accepted ARM and Thumb PC-relative word loads.
+None loads either address directly. Under the existing store contexts,
+each byte has its parser store and the startup copy as overlapping writer
+sites. The 150 unresolved Thumb data reads, possible alternate ARM pointer
+reads and DMA consumers remain open.
+[Read and writer inventory](../audit/data/capture_field_readers.json) · [Writer scope](STORE_CONTEXT_COVERAGE.md)
+
+```sh
+python audit/tools/audit_capture_field_readers.py firmware_v2.8.4HF.bin --output audit/data/capture_field_readers.json --json
+```
+
 ## What the control loop uses
 
 - `0x5594` publishes current speed to AID 8's `0x200BC3`. Later in that

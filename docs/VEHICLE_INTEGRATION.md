@@ -40,6 +40,11 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   ratio scorer. Two gated paths use the previous gauge byte before the same
   call publishes the new one. Pedal position comes from a different message.
   [Speed and pedal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-the-control-loop-uses)
+- **The Engine Load gauge uses a separate calculation.** The firmware
+  copies the truck's F003 load byte into working memory. The read audit
+  found no confirmed consumer of that byte. The Engine Load gauge uses
+  the normalized RXB0 capture or its computed replacement.
+  [Capture field readers](CAPTURE_SIGNAL_FLOW_REVIEW.md#two-captured-values-with-no-identified-consumer)
 - **Gear, slip and converter lock are calculated gauges.** The ratio scorer
   fits captured RPM and speed against the configured drivetrain ratios. Its
   selected gear and fit score feed two gauges. A stateful test on the score
