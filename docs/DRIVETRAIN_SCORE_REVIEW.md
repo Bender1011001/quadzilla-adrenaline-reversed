@@ -151,12 +151,65 @@ raw 1. This is a static app trace. Actual delivery and whether a transient
 value lasts long enough to reach the display remain unmeasured.
 [V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json) · [App identity and decode](TUNE_FILE_IMPORT_REVIEW.md#check-the-evidence-offline) · [Formatter and JNI landmarks](../audit/data/iquad_lock_readback.json)
 
+## What the iQuad circumference setting actually sends
+
+The **Drive Train Info** screen is in Settings. When the user exits that
+screen using Back, `DriveTrainInfoActivity.onKeyDown` requests a write of
+AID 226. `MainActivity$1.handleMessage` calls
+`BluetoothChatService.writeSettingAIDtoDevice` if connected. The service
+reads the saved circumference and sends the profile's two option values
+through formatter 8, `AVDriveTrainInfoFormatter`. This setting is outside
+the normal Custom Tuning import path. [V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json) · [Tune activation](TUNE_FILE_IMPORT_REVIEW.md)
+
+The formatter parses the circumference as a binary32 float, widens it to
+binary64, multiplies by 10 and truncates to an integer. Of the 253 exact
+one-decimal strings from 95.7 through 120.9, 101 encode one tenth below
+the displayed number. A Java reproduction of those operations matches the
+artifact across the full range. For example, 95.7 encodes 956, 100.1 encodes
+1000, and 120.9 encodes 1209.
+
+The six formatter bytes carry count 6, transmission, axle ratio, the two
+little-endian circumference bytes and a final vehicle-selection byte that
+defaults to zero on this path. The app caches that value through JNI and
+queues the AID for a type-0 write with acknowledgement. In the exact
+arm64-v8a native library, `setAID` starts at `0x4069B8` and the variable-slot
+copy is at `0x406A88..0x406A98`. The message-data builder starts at `0x4063BC`,
+obtains the variable width from the slot's first byte at `0x4064EC`, and
+copies that many bytes from the slot including the count. Matching entry
+points and the variable-slot path were checked in the other three APK
+architectures. The app and Bluetooth delivery were not exercised.
+[Native and formatter landmarks](../audit/data/iquad_drivetrain_formatter.json)
+
+Four original firmware replays admit the six-byte value. They stage an
+AID-only acknowledgement through the original USART descriptor. With
+No Selection for both selectors, the profile sends 100 for each. The
+module retains the previous selectors and still applies the circumference.
+There is no separate AID 226 response slot for reading back the accepted
+fields. The acknowledgement has the same value for all four cases.
+
+For a supplied 1,200 RPM and the same low-speed CAN record, the app's
+encoded 956 and an exact encoded 957 give different gauge values after the
+next speed capture. The intermediate speed byte still holds the prior value.
+
+| Setting used in the replay | Stored circumference | Speed AID 8 | Gear AID 32 | Slip AID 40 |
+| --- | ---: | ---: | ---: | ---: |
+| App formatter given 95.7 | 95.6 in | 4 mph | 242 | 100 |
+| Exact 957 comparison | 95.7 in | 5 mph | 3 | 0 |
+
+Gear 242 is the raw response carried into the replayed decision, where
+no candidate byte beats the initial score of 100. In the 957 comparison a
+candidate score of 512 narrows to zero and selects gear code 3. These are
+firmware gauge calculations under supplied inputs. Road speed, physical
+gear and the app's live display were not measured.
+[Original update, acknowledgement and gauge evidence](../audit/data/iquad_drivetrain_setting.json)
+
 ## Reproduction
 
 ```text
 PYTHONPATH=<Binary Ninja Python path> python audit/tools/decode_image_ranges.py firmware_v2.8.4HF.bin --ranges 0x46d0:0x4790:thumb2 --output audit/data/drivetrain_score_binaryninja.json
 uv run --with unicorn==2.1.4 python audit/tools/audit_drivetrain_score.py firmware_v2.8.4HF.bin --output audit/data/drivetrain_score_emulation.json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_drivetrain_readback.py firmware_v2.8.4HF.bin --output audit/data/drivetrain_readback.json --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_iquad_drivetrain_setting.py firmware_v2.8.4HF.bin --output audit/data/iquad_drivetrain_setting.json --json
 python -m unittest discover -s tests -t .
 ```
 

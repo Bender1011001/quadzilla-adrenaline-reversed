@@ -201,11 +201,12 @@ reference at each rounding stage. This does not erase the separate
 [numeric-runtime exceptional-value findings](SOFT_FLOAT_REVIEW.md).
 
 The coefficient is consumed by the [CAN parser's F1-header scaling](CAPTURE_PARSER_REVIEW.md).
-This establishes its parameter writer and software consumer. The profile
-label is Drive Train Info; physical units and complete downstream meaning
-remain unresolved. The variable-width payload walker and actual admission
-of a short value are not executed here: varying the first staging byte does
-not establish transport reachability of truncated data.
+The profile label is Drive Train Info and specifies circumference in inches.
+The [normal app setting trace](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
+follows the six-byte type-0 value through the original receive handler,
+acknowledgement and gauge calculations. This handler-local campaign treats
+the count as supplied data. Its varying first byte leaves admission of short
+values to the separate [payload-walker review](PAYLOAD_WALKER_REVIEW.md).
 
 ## Validation, coverage and remaining scope
 
