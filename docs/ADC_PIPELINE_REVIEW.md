@@ -63,6 +63,38 @@ also traces the word to iQuad EGT and the backdown calculation and checks
 the two downstream uses of the page-selection byte. Board routing and
 electrical thresholds still require physical evidence.
 
+## When the rolling averages take a sample
+
+The ADC initializer at `0x4330` arms the reset and active bytes for
+TC2's counter at `0x200768`. On each supplied callback the original
+TC2 handler increments that counter. When the prior count is at least
+32, it sets four separate averaging gates at `0x200721..0x200724`.
+The active flag stays set and the handler does not reset the counter
+at that threshold. In the replay the gates first set on callback 33.
+After foreground control consumes them, callback 34 sets them again.
+This establishes an initial threshold and a repeated opportunity
+to update, with no recurring 32-callback divider in this path.
+[TC2 counter rules](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions)
+
+| Original control cycle | Averaging writes | Conversion command |
+|---|---|---|
+| All channel-ready bits supplied after callback 32 | None, since the averaging gates are clear | Starts another conversion |
+| All bits ready after callback 33 | All four averages update and their gates clear | Starts another conversion |
+| All bits ready again before another TC2 callback | No further average update | Starts another conversion |
+| Only AD4 ready after callback 34 | AD4 updates. The other gates remain set | Waits for the remaining channel bits |
+| The remaining ready bits supplied in the next cycle | The other three averages update | Starts another conversion |
+
+All five cases run the original control cycle, with their sample rings
+and averages checked against the separate ADC model. The host supplies
+the ready bits and original IRQ entry state. The timing relationship on
+a board depends on ADC conversions, service cadence and interrupt
+ordering. These runs do not measure a fixed sample rate.
+[Five original cycles](../audit/data/adc_timer_gates.json) · [Analog gauges and backdown paths](VEHICLE_SENSOR_SOURCES_REVIEW.md)
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_adc_timer_gates.py firmware_v2.8.4HF.bin --output audit/data/adc_timer_gates.json --json
+```
+
 ## Four source-bound lookup tables
 
 The [table-layout artifact](../audit/data/adc_table_layout.json) checks

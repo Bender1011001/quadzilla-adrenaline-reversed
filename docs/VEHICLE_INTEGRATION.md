@@ -78,6 +78,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   with a zero-filled filter, the replay produced an ECO buffer value of 312.
   The value's physical units and how iQuad displays it remain unverified.
   [ECO fallback replay](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
+- **ADC completion can precede a gauge refresh.** The ADC poll can
+  start another conversion while the four averaging gates are clear.
+  The first gate set follows 33 supplied TC2 callbacks after the ADC
+  setup. The next callback can rearm each gate that control consumed.
+  The hardware sampling rate remains unmeasured.
+  [ADC readiness and averaging](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
 - **A startup comparison can change the CAN timing field.** One branch
   overwrites the first 128 bytes of a control table. With the same later
   settings and captured inputs, the replay selects the same table cell but
