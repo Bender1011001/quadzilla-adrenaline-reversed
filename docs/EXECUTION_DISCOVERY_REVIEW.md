@@ -76,26 +76,62 @@ other windows conflict with the reviewed target ISA or instruction alignment.
 That conflict is evidence against the proposed pointer in the current map;
 it does not prove every alternate ISA interpretation impossible.
 
-Six byte windows are compatible with the current target ISA but have no
-identified code-pointer consumer. The subsequent
-[SPI-template provenance review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) establishes
-the overlapping SPI-data interpretation for two. The
-[warmup review](WARMUP_CONTROL_REVIEW.md) traces all four bytes in a third
-window to their configuration fields. Other consumers and writers remain
-scoped in the coverage reports. The six windows are:
+All six unaligned windows with values compatible with the target ISA now
+have identified data consumers. The reviewed paths do not add any execution
+entries. Other writers and indirect targets remain within the scope of the
+ongoing coverage audit.
 
-| Window source | Apparent value | Established storage context and remaining question |
+| Window source | Apparent value | Observed use |
 |---|---|---|
-| `0x5676` | `0x42C7` | Unaligned overlap of accepted main-control literal words; no load of a pointer from this window identified. |
-| `0x96FA` | `0x645F` | Initialized-RAM bytes copied to `0x200012`; located in the byte-coefficient region used by scalar arithmetic. A pointer consumer is not established. |
-| `0x9D7B` | `0x9200` | Copied to `0x200693`; overlaps the last byte of the RXB1 interrupt-clear command and the RXB0 `92` template. Original transfer paths establish those SPI-data extents; exhaustive global use remains open. |
-| `0x9D87` | `0x9400` | Copied to `0x20069F`; overlaps a zero gap and the RXB1 `94` template. Original transfer paths establish the template extent; exhaustive global use remains open. |
-| `0x9DB7` | `0x8C00` | Copied to `0x2006CF`. The two warmup bytes and two AID 80 bytes have individual update and startup-mirror paths. The checked consumers read bytes. [Warmup replay](../audit/data/warmup_control.json) |
-| `0xB185` | `0x4901` | Unaligned overlap of the page-write helper's literal constants, including word `0x00490100`; no pointer consumer from the overlapping window identified. |
+| `0x5676` | `0x42C7` | Overlaps the binary32 fallback and scaling words in the ECO response calculation. |
+| `0x96FA` | `0x645F` | Copied to `0x200012`. The scalar path reads four independently addressed, signed table cells. |
+| `0x9D7B` | `0x9200` | Copied to `0x200693`. The window crosses the RXB1 interrupt-clear command and the RXB0 `92` template. [SPI template review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) |
+| `0x9D87` | `0x9400` | Copied to `0x20069F`. The window crosses a zero gap and the RXB1 `94` template. [SPI template review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) |
+| `0x9DB7` | `0x8C00` | Copied to `0x2006CF`. The two warmup bytes and two AID 80 bytes have individual update and startup-mirror paths. [Warmup review](WARMUP_CONTROL_REVIEW.md) |
+| `0xB185` | `0x4901` | Crosses two aligned constants in the copied flash page helper used by vector maintenance. |
 
-These windows are not promoted to entries without control-flow evidence.
-Their uncertainty belongs in the ongoing global writer/consumer audit, rather
-than being hidden by the completed byte classification pass.
+The [original-byte window replay](../audit/data/code_address_window_consumers.json)
+checks the three remaining overlaps from the initial scan:
+
+- At `0x54C0` the response builder loads binary32 `0x42C7FAE1` (about
+  99.99) from `0x5674` only on the zero-denominator branch. At `0x54C2`
+  both paths load `0x42C80000` (100) from `0x5678`. The original code
+  multiplies, converts and caps the sample at 9,999 before appending it
+  to the 32-word filter. With the previous filter words zero, the two
+  fixtures append 9,999 and 730 and publish 312 and 22, respectively, in
+  the two-byte AID 147 ECO response buffer. The display units and
+  correspondence to measured fuel economy remain unverified.
+  [Response arithmetic](CONTROL_RESPONSE_ARITHMETIC_REVIEW.md) · [AID pointers](../audit/data/aid_table_audit.json)
+- Descriptor `0x96C4` copies the bytes at `0x96FA` into four cells of
+  the 20 × 20 scalar table. The original `LDRSB` at `0x4E82` reads
+  row 0 columns 18 and 19 and row 1 columns 0 and 1 one byte at a time.
+  After an equal synthetic page-zero comparison the cells read as
+  `95, 100, 0, 0`. After a different comparison against a supplied
+  image-prefix page they read as `0, -22, 52, 16`. Three scalar returns
+  differ under the same other inputs. The second return is the same
+  because the subtraction reaches the same ceiling for both 100 and -22.
+  The initial vector contents and the later mode-0 lookup gates are
+  separate conditions. [Startup lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md) · [Scalar arithmetic](SCALAR_TELEMETRY_REVIEW.md)
+- The helper copied from `0xB114` to `0x200C84` loads `0x00490100`
+  and `0x0003FF00` from SRAM `0x200CF4` and `0x200CF8` (image
+  `0xB184` and `0xB188`). The first word goes to the flash mode register
+  and the second masks the page field before joining the command word.
+  In the different-vector replay the copied helper writes
+  `0x00490100` to synthetic `0xFFFFFF60` and `0x5A000001` to
+  synthetic `0xFFFFFF64`. The equal case issues neither write. The
+  harness does not model a flash programming or remap event.
+  [Vector scratch and flash-register trace](GLOBAL_STORE_INVENTORY_REVIEW.md#reproduced-scalar-table-writer-outside-the-parameter-handlers)
+
+The replay checks original instructions and scalar load results against
+the raw image and a separate arithmetic model. The bounded Binary Ninja
+5.2 decode covered 49 starts across the four relevant instruction spans.
+The two response spans and the scalar span agree with the byte-verified
+IDA exports at all 20 starts. The other 29 starts agree with the reviewed
+startup relocation decode.
+
+```sh
+python audit/tools/emulate_code_address_windows.py firmware_v2.8.4HF.bin --output audit/data/code_address_window_consumers.json --json
+```
 
 ## Remaining entry-discovery work
 
@@ -114,10 +150,9 @@ Absence from this scan does not prove runtime unreachability.
 
 The subsequent [indirect-transfer audit](INDIRECT_TRANSFER_PROVENANCE.md)
 classifies the local register sources of the 60 non-LR/non-PC sites and the
-six other computed PC writes. Their runtime frame/vector assumptions, the
-data windows above, and the global parameter, interrupt and subsystem accounts
-remain open. No exhaustive-entry or full-analysis completion claim follows
-from this pass.
+six other computed PC writes. Global writer, interrupt and subsystem coverage
+remain open, as do the runtime frame and vector assumptions of the indirect
+paths.
 
 ```sh
 python audit/tools/audit_execution_discovery.py firmware_v2.8.4HF.bin --output audit/data/execution_discovery_audit.json

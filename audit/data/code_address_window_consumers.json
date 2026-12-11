@@ -1,0 +1,258 @@
+{
+  "format": "quadzilla-code-address-window-consumers-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "windows": [
+    {
+      "source": "0x5676",
+      "bytes_le": "c7420000",
+      "apparent_word": "0x42c7",
+      "compatible_thumb_start": "0x42c6",
+      "checked_use": "binary32_overlap",
+      "consumer_evidence": {
+        "source_word_addresses": [
+          "0x5674",
+          "0x5678"
+        ],
+        "word_loads": [
+          {
+            "site": "0x54c0",
+            "address": "0x5674",
+            "size": 4,
+            "value": "0x42c7fae1"
+          },
+          {
+            "site": "0x54c2",
+            "address": "0x5678",
+            "size": 4,
+            "value": "0x42c80000"
+          }
+        ],
+        "cases": [
+          {
+            "case": "zero_denominator",
+            "multipliers": [
+              0,
+              0
+            ],
+            "loads": [
+              {
+                "site": "0x54c0",
+                "address": "0x5674",
+                "size": 4,
+                "value": "0x42c7fae1"
+              },
+              {
+                "site": "0x54c2",
+                "address": "0x5678",
+                "size": 4,
+                "value": "0x42c80000"
+              }
+            ],
+            "denominator_bits": "0x0",
+            "appended_sample": 9999,
+            "aid147_bytes": [
+              56,
+              1
+            ]
+          },
+          {
+            "case": "nonzero_denominator",
+            "multipliers": [
+              100,
+              100
+            ],
+            "loads": [
+              {
+                "site": "0x54c2",
+                "address": "0x5678",
+                "size": 4,
+                "value": "0x42c80000"
+              }
+            ],
+            "denominator_bits": "0x3de9b8ff",
+            "appended_sample": 730,
+            "aid147_bytes": [
+              22,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "0x96fa",
+      "bytes_le": "5f640000",
+      "apparent_word": "0x645f",
+      "compatible_thumb_start": "0x645e",
+      "checked_use": "scalar_signed_cells",
+      "consumer_evidence": {
+        "descriptor": "0x96c4",
+        "runtime_window": "0x200012",
+        "load_site": "0x4e82",
+        "cases": [
+          {
+            "case": "match",
+            "scratch_word_writes": 0,
+            "cells": [
+              {
+                "row": 0,
+                "column": 18,
+                "before": 95,
+                "signed_at_load": 95,
+                "load": {
+                  "address": "0x200012",
+                  "size": 1
+                },
+                "scalar_r0": "0xfffffeb0"
+              },
+              {
+                "row": 0,
+                "column": 19,
+                "before": 100,
+                "signed_at_load": 100,
+                "load": {
+                  "address": "0x200013",
+                  "size": 1
+                },
+                "scalar_r0": "0xfffffe90"
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "before": 0,
+                "signed_at_load": 0,
+                "load": {
+                  "address": "0x200014",
+                  "size": 1
+                },
+                "scalar_r0": "0x110"
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "before": 0,
+                "signed_at_load": 0,
+                "load": {
+                  "address": "0x200015",
+                  "size": 1
+                },
+                "scalar_r0": "0x110"
+              }
+            ]
+          },
+          {
+            "case": "different_image_prefix",
+            "scratch_word_writes": 37,
+            "cells": [
+              {
+                "row": 0,
+                "column": 18,
+                "before": 95,
+                "signed_at_load": 0,
+                "load": {
+                  "address": "0x200012",
+                  "size": 1
+                },
+                "scalar_r0": "0x110"
+              },
+              {
+                "row": 0,
+                "column": 19,
+                "before": 100,
+                "signed_at_load": -22,
+                "load": {
+                  "address": "0x200013",
+                  "size": 1
+                },
+                "scalar_r0": "0xfffffe90"
+              },
+              {
+                "row": 1,
+                "column": 0,
+                "before": 0,
+                "signed_at_load": 52,
+                "load": {
+                  "address": "0x200014",
+                  "size": 1
+                },
+                "scalar_r0": "0xffffffc4"
+              },
+              {
+                "row": 1,
+                "column": 1,
+                "before": 0,
+                "signed_at_load": 16,
+                "load": {
+                  "address": "0x200015",
+                  "size": 1
+                },
+                "scalar_r0": "0xaa"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "source": "0xb185",
+      "bytes_le": "01490000",
+      "apparent_word": "0x4901",
+      "compatible_thumb_start": "0x4900",
+      "checked_use": "flash_literal_overlap",
+      "consumer_evidence": {
+        "descriptor": "0x96dc",
+        "source_word_addresses": [
+          "0xb184",
+          "0xb188"
+        ],
+        "source_load_sites": [
+          "0xb12a",
+          "0xb150"
+        ],
+        "runtime_word_loads": [
+          {
+            "site": "0x200c9a",
+            "address": "0x200cf4",
+            "size": 4,
+            "value": "0x490100"
+          },
+          {
+            "site": "0x200cc0",
+            "address": "0x200cf8",
+            "size": 4,
+            "value": "0x3ff00"
+          }
+        ],
+        "cases": [
+          {
+            "case": "match",
+            "synthetic_mmio_writes": []
+          },
+          {
+            "case": "different_image_prefix",
+            "synthetic_mmio_writes": [
+              {
+                "site": "0x200c9c",
+                "address": "0xffffff60",
+                "size": 4,
+                "value": "0x490100"
+              },
+              {
+                "site": "0x200cc8",
+                "address": "0xffffff64",
+                "size": 4,
+                "value": "0x5a000001"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "Original response slice and scalar calls use controlled state.",
+    "The vector comparison sees supplied page-zero memory and a synthetic MMIO map.",
+    "The traces establish these data consumers and add no execution entry.",
+    "Live startup state, hardware writes, physical outputs and exhaustive indirect reachability remain open."
+  ]
+}

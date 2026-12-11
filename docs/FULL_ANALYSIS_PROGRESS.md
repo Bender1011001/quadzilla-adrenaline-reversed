@@ -97,6 +97,13 @@ source and TC0 write, alongside two startup mirror cases. The warmup ready
 flag and the threshold captured by reset can outlive a setting change.
 Other writer contexts and physical timing remain open.
 
+The [execution-discovery review](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
+now accounts for all six compatible unaligned windows named in the direct
+transfer scan. The final three trace to ECO response constants, signed scalar
+cells and a copied flash helper's constants. Original code confirms the ECO
+fallback, scalar read width and signedness, and conditional flash-register
+writes in the emulator. These windows add zero execution entries.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,
