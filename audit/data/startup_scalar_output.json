@@ -1,0 +1,2456 @@
+{
+  "format": "quadzilla-startup-scalar-output-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "ordinary_update_raw_values": {
+    "15": 11,
+    "9": 5,
+    "59": 50,
+    "60": 100
+  },
+  "cases": [
+    {
+      "vector_comparison": "equal",
+      "settings_supplied": true,
+      "wait_event_releases": 1,
+      "lookup_stores_before_dispatcher": 0,
+      "flash_register_requests": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f"
+        }
+      ],
+      "initial_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "final_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "cycles": [
+        {
+          "name": "first_cycle",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "coolant_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": "0x200000",
+          "scalar": {
+            "row": 0,
+            "column": 0,
+            "boost": 0,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 0,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200000",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x0",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1024
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1024
+            }
+          ],
+          "end": {
+            "timing": 1024,
+            "aid149_buffer": 0,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            },
+            {
+              "event": "supply_completed_usart_update",
+              "address": "0x2007f0"
+            }
+          ],
+          "receive_status": 1
+        },
+        {
+          "name": "coolant_release",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "rpm_and_base_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base",
+          "timing": 2560,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "speed_arm",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "pedal_16_arm",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16",
+          "timing": 2021,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003",
+          "scalar": {
+            "row": 0,
+            "column": 3,
+            "boost": 0,
+            "pedal_percent": 16,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200003",
+              "size": 1,
+              "sign_extended": 10
+            },
+            "r0": "0x7e5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 64,
+            "caller_store": 2021
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2021
+            }
+          ],
+          "end": {
+            "timing": 2021,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16_release",
+          "timing": 2021,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003"
+        },
+        {
+          "name": "pedal_96_arm",
+          "timing": 2021,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96",
+          "timing": 1477,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012",
+          "scalar": {
+            "row": 0,
+            "column": 18,
+            "boost": 0,
+            "pedal_percent": 96,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200012",
+              "size": 1,
+              "sign_extended": 95
+            },
+            "r0": "0x5c5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 608,
+            "caller_store": 1477
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1477
+            }
+          ],
+          "end": {
+            "timing": 1477,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96_release",
+          "timing": 1477,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012"
+        },
+        {
+          "name": "pedal_100_arm",
+          "timing": 1477,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013",
+          "scalar": {
+            "row": 0,
+            "column": 19,
+            "boost": 0,
+            "pedal_percent": 100,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200013",
+              "size": 1,
+              "sign_extended": 100
+            },
+            "r0": "0x5a5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 640,
+            "caller_store": 1445
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1445
+            }
+          ],
+          "end": {
+            "timing": 1445,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100_release",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013"
+        },
+        {
+          "name": "boost_row_1_arm",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1",
+          "timing": 1573,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027",
+          "scalar": {
+            "row": 1,
+            "column": 19,
+            "boost": 2,
+            "pedal_percent": 100,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200027",
+              "size": 1,
+              "sign_extended": 80
+            },
+            "r0": "0x625",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 512,
+            "caller_store": 1573
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1573
+            }
+          ],
+          "end": {
+            "timing": 1573,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1_release",
+          "timing": 1573,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027"
+        },
+        {
+          "name": "pedal_0_arm",
+          "timing": 1573,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014",
+          "scalar": {
+            "row": 1,
+            "column": 0,
+            "boost": 2,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200014",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x825",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2085
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2085
+            }
+          ],
+          "end": {
+            "timing": 2085,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014"
+        },
+        {
+          "name": "pedal_6_arm",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x825",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2085
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2085
+            }
+          ],
+          "end": {
+            "timing": 2085,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015"
+        },
+        {
+          "name": "rpm_and_release_arm",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015"
+        },
+        {
+          "name": "txb2_load",
+          "timing": 2085,
+          "aid149_buffer": 1628,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x825",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2085
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2085
+            }
+          ],
+          "end": {
+            "timing": 2085,
+            "aid149_buffer": 1628,
+            "aid9_buffer": 5,
+            "output_state": 5,
+            "response_source": "computed"
+          },
+          "txb2": {
+            "site": "0x6b82",
+            "tpr": "0x2006c0",
+            "count": 9,
+            "spi_data": "45620711222508401f",
+            "timing_d4_d5": 2085
+          }
+        },
+        {
+          "name": "tx_request",
+          "timing": 2096,
+          "aid149_buffer": 1637,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x830",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2096
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2096
+            }
+          ],
+          "end": {
+            "timing": 2096,
+            "aid149_buffer": 1637,
+            "aid9_buffer": 5,
+            "output_state": 1,
+            "response_source": "computed"
+          },
+          "events": [
+            {
+              "event": "clear_pa9",
+              "site": "0x5730"
+            }
+          ]
+        },
+        {
+          "name": "readback_cycle",
+          "timing": 2096,
+          "aid149_buffer": 1637,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x830",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2096
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2096
+            }
+          ],
+          "end": {
+            "timing": 2096,
+            "aid149_buffer": 1637,
+            "aid9_buffer": 5,
+            "output_state": 1,
+            "response_source": "computed"
+          }
+        }
+      ]
+    },
+    {
+      "vector_comparison": "different",
+      "settings_supplied": true,
+      "wait_event_releases": 1,
+      "lookup_stores_before_dispatcher": 37,
+      "flash_register_requests": [
+        {
+          "site": "0x200cc8",
+          "value": "0x5a000001"
+        },
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f"
+        }
+      ],
+      "initial_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "final_scalar_sha256": "904b9be8afcc4751648354e2143168f9bbe24080b89ad88037922d23a051a024",
+      "cycles": [
+        {
+          "name": "first_cycle",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "coolant_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant",
+          "timing": 3200,
+          "aid149_buffer": 0,
+          "table_load": "0x200000",
+          "scalar": {
+            "row": 0,
+            "column": 0,
+            "boost": 0,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 0,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200000",
+              "size": 1,
+              "sign_extended": 15
+            },
+            "r0": "0xffffffa0",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 96,
+            "caller_store": 3200
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 3200
+            }
+          ],
+          "end": {
+            "timing": 3200,
+            "aid149_buffer": 0,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            },
+            {
+              "event": "supply_completed_usart_update",
+              "address": "0x2007f0"
+            }
+          ],
+          "receive_status": 1
+        },
+        {
+          "name": "coolant_release",
+          "timing": 3200,
+          "aid149_buffer": 0,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "rpm_and_base_arm",
+          "timing": 3200,
+          "aid149_buffer": 0,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base",
+          "timing": 2560,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base_release",
+          "timing": 1989,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "speed_arm",
+          "timing": 1989,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "timing": 1989,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed_release",
+          "timing": 1989,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000"
+        },
+        {
+          "name": "pedal_16_arm",
+          "timing": 1989,
+          "aid149_buffer": 1171,
+          "table_load": "0x200000",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003",
+          "scalar": {
+            "row": 0,
+            "column": 3,
+            "boost": 0,
+            "pedal_percent": 16,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200003",
+              "size": 1,
+              "sign_extended": -22
+            },
+            "r0": "0x5a5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 640,
+            "caller_store": 1445
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1445
+            }
+          ],
+          "end": {
+            "timing": 1445,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16_release",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003"
+        },
+        {
+          "name": "pedal_96_arm",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200003",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012",
+          "scalar": {
+            "row": 0,
+            "column": 18,
+            "boost": 0,
+            "pedal_percent": 96,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200012",
+              "size": 1,
+              "sign_extended": 0
+            },
+            "r0": "0x825",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 2085
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 2085
+            }
+          ],
+          "end": {
+            "timing": 2085,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96_release",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012"
+        },
+        {
+          "name": "pedal_100_arm",
+          "timing": 2085,
+          "aid149_buffer": 1171,
+          "table_load": "0x200012",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013",
+          "scalar": {
+            "row": 0,
+            "column": 19,
+            "boost": 0,
+            "pedal_percent": 100,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200013",
+              "size": 1,
+              "sign_extended": -22
+            },
+            "r0": "0x5a5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 640,
+            "caller_store": 1445
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1445
+            }
+          ],
+          "end": {
+            "timing": 1445,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100_release",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013"
+        },
+        {
+          "name": "boost_row_1_arm",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200013",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027",
+          "scalar": {
+            "row": 1,
+            "column": 19,
+            "boost": 2,
+            "pedal_percent": 100,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200027",
+              "size": 1,
+              "sign_extended": -29
+            },
+            "r0": "0x5a5",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 640,
+            "caller_store": 1445
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1445
+            }
+          ],
+          "end": {
+            "timing": 1445,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1_release",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027"
+        },
+        {
+          "name": "pedal_0_arm",
+          "timing": 1445,
+          "aid149_buffer": 1171,
+          "table_load": "0x200027",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0",
+          "timing": 1753,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014",
+          "scalar": {
+            "row": 1,
+            "column": 0,
+            "boost": 2,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200014",
+              "size": 1,
+              "sign_extended": 52
+            },
+            "r0": "0x6d9",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 332,
+            "caller_store": 1753
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1753
+            }
+          ],
+          "end": {
+            "timing": 1753,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0_release",
+          "timing": 1753,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014"
+        },
+        {
+          "name": "pedal_6_arm",
+          "timing": 1753,
+          "aid149_buffer": 1171,
+          "table_load": "0x200014",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6",
+          "timing": 1983,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 16
+            },
+            "r0": "0x7bf",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 102,
+            "caller_store": 1983
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1983
+            }
+          ],
+          "end": {
+            "timing": 1983,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 5,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6_release",
+          "timing": 1983,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015"
+        },
+        {
+          "name": "rpm_and_release_arm",
+          "timing": 1983,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release",
+          "timing": 1983,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015",
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release_release",
+          "timing": 1983,
+          "aid149_buffer": 1171,
+          "table_load": "0x200015"
+        },
+        {
+          "name": "txb2_load",
+          "timing": 1983,
+          "aid149_buffer": 1549,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 16
+            },
+            "r0": "0x7bf",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 102,
+            "caller_store": 1983
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1983
+            }
+          ],
+          "end": {
+            "timing": 1983,
+            "aid149_buffer": 1549,
+            "aid9_buffer": 5,
+            "output_state": 5,
+            "response_source": "computed"
+          },
+          "txb2": {
+            "site": "0x6b82",
+            "tpr": "0x2006c0",
+            "count": 9,
+            "spi_data": "4562071122bf07401f",
+            "timing_d4_d5": 1983
+          }
+        },
+        {
+          "name": "tx_request",
+          "timing": 1994,
+          "aid149_buffer": 1557,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 16
+            },
+            "r0": "0x7ca",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 102,
+            "caller_store": 1994
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1994
+            }
+          ],
+          "end": {
+            "timing": 1994,
+            "aid149_buffer": 1557,
+            "aid9_buffer": 5,
+            "output_state": 1,
+            "response_source": "computed"
+          },
+          "events": [
+            {
+              "event": "clear_pa9",
+              "site": "0x5730"
+            }
+          ]
+        },
+        {
+          "name": "readback_cycle",
+          "timing": 1994,
+          "aid149_buffer": 1557,
+          "table_load": "0x200015",
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 50,
+            "edge_enable": 1,
+            "read": {
+              "site": "0x4e82",
+              "address": "0x200015",
+              "size": 1,
+              "sign_extended": 16
+            },
+            "r0": "0x7ca",
+            "cap": 3200,
+            "mode": 0,
+            "subtraction": 102,
+            "caller_store": 1994
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1994
+            }
+          ],
+          "end": {
+            "timing": 1994,
+            "aid149_buffer": 1557,
+            "aid9_buffer": 5,
+            "output_state": 1,
+            "response_source": "computed"
+          }
+        }
+      ]
+    },
+    {
+      "vector_comparison": "equal",
+      "settings_supplied": false,
+      "wait_event_releases": 1,
+      "lookup_stores_before_dispatcher": 0,
+      "flash_register_requests": [
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f"
+        }
+      ],
+      "initial_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "final_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "cycles": [
+        {
+          "name": "first_cycle",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "coolant_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "scalar": {
+            "row": 0,
+            "column": 0,
+            "boost": 0,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 0,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x0",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1024
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1024
+            }
+          ],
+          "end": {
+            "timing": 1024,
+            "aid149_buffer": 0,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant_release",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "rpm_and_base_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "speed_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_16_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_96_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_100_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "boost_row_1_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_0_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_6_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "rpm_and_release_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "txb2_load",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        },
+        {
+          "name": "tx_request",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        },
+        {
+          "name": "readback_cycle",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        }
+      ]
+    },
+    {
+      "vector_comparison": "different",
+      "settings_supplied": false,
+      "wait_event_releases": 1,
+      "lookup_stores_before_dispatcher": 37,
+      "flash_register_requests": [
+        {
+          "site": "0x200cc8",
+          "value": "0x5a000001"
+        },
+        {
+          "site": "0x200d0c",
+          "value": "0x5a00000f"
+        }
+      ],
+      "initial_scalar_sha256": "1d0a99ad623d85b30f25f4c150901116955243fd126c8998dd2826cc10699bbc",
+      "final_scalar_sha256": "904b9be8afcc4751648354e2143168f9bbe24080b89ad88037922d23a051a024",
+      "cycles": [
+        {
+          "name": "first_cycle",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "coolant_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "scalar": {
+            "row": 0,
+            "column": 0,
+            "boost": 0,
+            "pedal_percent": 0,
+            "coolant_word": 158,
+            "rpm": 0,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x0",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1024
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1024
+            }
+          ],
+          "end": {
+            "timing": 1024,
+            "aid149_buffer": 0,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          },
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "coolant_release",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null
+        },
+        {
+          "name": "rpm_and_base_arm",
+          "timing": 1024,
+          "aid149_buffer": 0,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_base_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "speed_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "speed_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_16_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_16_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_96_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_96_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_100_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_100_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "boost_row_1_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "boost_row_1_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_0_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_0_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "pedal_6_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x200ab4",
+              "length": 14
+            }
+          ]
+        },
+        {
+          "name": "pedal_6_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "rpm_and_release_arm",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "arm_spi_receive",
+              "site": "0x6bc2",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "events": [
+            {
+              "event": "supply_completed_spi_receive",
+              "address": "0x2005c4",
+              "length": 9
+            }
+          ]
+        },
+        {
+          "name": "rpm_and_release_release",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null
+        },
+        {
+          "name": "txb2_load",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        },
+        {
+          "name": "tx_request",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        },
+        {
+          "name": "readback_cycle",
+          "timing": 1500,
+          "aid149_buffer": 1171,
+          "table_load": null,
+          "scalar": {
+            "row": 1,
+            "column": 1,
+            "boost": 2,
+            "pedal_percent": 6,
+            "coolant_word": 158,
+            "rpm": 2000,
+            "selector": 0,
+            "edge_enable": 1,
+            "read": null,
+            "r0": "0x5dc",
+            "cap": 3840,
+            "mode": 0,
+            "subtraction": 0,
+            "caller_store": 1500
+          },
+          "timing_stores": [
+            {
+              "site": "0x5278",
+              "value": 1500
+            }
+          ],
+          "end": {
+            "timing": 1500,
+            "aid149_buffer": 1171,
+            "aid9_buffer": 0,
+            "output_state": 0,
+            "response_source": "capture"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The actual descriptor initializer and original post-descriptor startup execute.",
+    "Synthetic page zero is chosen as an equal control or the application image prefix.",
+    "Flash registers, an event flag, GPIO states and completed peripheral buffers are supplied.",
+    "SPI ENDTX is supplied high at each scheduled readiness sample; ENDRX tracks scripted completion.",
+    "USART buffers already contain a complete ordinary command when the pending flag is supplied.",
+    "The replay observes firmware RAM and register writes. It models no physical CAN delivery or timing."
+  ]
+}

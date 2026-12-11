@@ -111,6 +111,13 @@ reach control execution within the 30,000-instruction budget:
 These are bounded execution stops, not a measured startup duration, simulated
 hardware timeout, or proof that a physical device is stuck.
 
+## Later control cycles
+
+The [startup-to-CAN replay](STARTUP_SCALAR_OUTPUT_REVIEW.md) continues the
+dispatcher with ordinary settings and completed CAN captures. It reaches
+the overwritten cells during later cycles and shows different timing bytes
+in the staged TXB2 buffer under a supplied peripheral schedule.
+
 ## Remaining scope
 
 This closes the restoration question **for the executed post-descriptor setup
