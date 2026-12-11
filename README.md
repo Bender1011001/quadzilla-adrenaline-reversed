@@ -21,6 +21,7 @@ The Quadzilla Adrenaline (DADR9802) is an inline tuner for the 1998.5–2002 Dod
 ## Look up a setting
 
 An **AID** is the number iQuad uses for a setting, sensor or status value. The lookup shows the V2 Dodge profile declaration, Custom Tuning membership, where the firmware stages an incoming value, where a response comes from, and the relevant handler review.
+All 57 non-default update handlers also list the local update rule and links to the relevant consumers.
 
 Run from the repo root with Python 3.10 or newer. These commands use the committed evidence and standard library.
 

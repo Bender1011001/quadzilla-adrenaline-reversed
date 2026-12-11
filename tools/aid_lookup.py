@@ -11,6 +11,22 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "vehicles/vehicle_v2_dodge9802.json"
 DISPATCH = "audit/data/aid_validation_dispatch.json"
 SCALAR = "audit/data/remaining_update_emulation.json"
+COMPOUND = "audit/data/compound_parameter_contracts.json"
+SCALAR_CONSUMERS = {
+    17: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
+    18: ("docs/BACKDOWN_STRETCH_REVIEW.md",),
+    19: ("docs/BACKDOWN_STRETCH_REVIEW.md",),
+    22: ("docs/CONTROL_AXIS_CLAMP_REVIEW.md", "docs/REMAINING_AID_UPDATE_REVIEW.md"),
+    59: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
+    60: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
+    61: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
+    62: ("docs/SCALAR_TELEMETRY_REVIEW.md",),
+    85: ("docs/BACKDOWN_STRETCH_REVIEW.md", "docs/CONTROL_AXIS_CLAMP_REVIEW.md"),
+    104: ("docs/CAPTURE_SCALAR_REVIEW.md", "docs/CONTROL_AXIS_CLAMP_REVIEW.md"),
+    110: ("docs/BACKDOWN_STRETCH_REVIEW.md", "docs/CONTROL_AXIS_CLAMP_REVIEW.md"),
+    111: ("docs/CAPTURE_SCALAR_REVIEW.md",),
+    112: ("docs/CONTROL_AXIS_CLAMP_REVIEW.md",),
+}
 
 
 def read_json(path):
@@ -18,16 +34,54 @@ def read_json(path):
         return json.load(file)
 
 
-def lookup(aid):
+def update_contracts():
     dispatch = read_json(DISPATCH)
+    scalar = read_json(SCALAR)
+    compound = read_json(COMPOUND)
+    if len({dispatch["raw_sha256"], scalar["raw_sha256"], compound["raw_sha256"]}) != 1:
+        raise ValueError("firmware evidence hashes disagree")
+    scalars = {row["aid"]: row for row in scalar["scalar_contracts"]}
+    compounds = {row["aid"]: row for row in compound["entries"]}
+    expected = {row["aid"] for row in dispatch["rows"] if not row["default_path"]}
+    if scalars.keys() & compounds.keys() or (scalars.keys() | compounds.keys()) != expected:
+        raise ValueError("update contract rows do not match the non-default handler inventory")
+    return dispatch, scalars, compounds
+
+
+def scalar_update(row):
+    aid = row["aid"]
+    width = row["source_bytes_read"]
+    echo = f"Writes {row['echo_bytes_written']} byte(s) to {row['echo']}."
+    if width != row["transport_bytes"]:
+        echo += " The handler ignores the upper input byte and retains the upper readback byte."
+    minimum, maximum = row["minimum"], row["maximum"]
+    if aid == 22:
+        effect = ("For staged values at least 41, store 40. For lower values at most the AID 112 working byte, "
+                  "store that working byte plus five modulo 256. Otherwise store the larger of the staged value and 20.")
+    elif minimum:
+        effect = f"Clamp the consumed value to {minimum}–{maximum}."
+    else:
+        effect = f"Cap the consumed value at {maximum}."
+    working = [{"address": row["working"], "width": row["working_store_bytes"]}]
+    if row["derived_word"]:
+        working.append({"address": row["derived_word"], "width": 4})
+        effect += " Store an additional scaled word using floor(128 × value / 10)."
+    if row["sets_byte_200426"]:
+        effect += " Set the scalar refresh byte at 0x200426."
+    consumers = SCALAR_CONSUMERS.get(aid)
+    if consumers is None:
+        consumers = ("docs/CAPTURE_SCALAR_REVIEW.md",) if aid <= 136 else ("docs/KNOT_UPDATE_CONSUMER_REVIEW.md",)
+    return {"source_bytes_read": width, "working": working, "effect": effect, "readback": echo,
+            "consumers": list(consumers)}
+
+
+def lookup(aid):
+    dispatch, scalars, compounds = update_contracts()
     row = next(row for row in dispatch["rows"] if row["aid"] == aid)
     vehicle = read_json(PROFILE)
     profile = extract_aids(vehicle).get(aid)
     listed_for_tuning = any(int(item["aid"]) == aid for _, item in tuning_items(vehicle))
-    scalar = read_json(SCALAR)
-    if dispatch["raw_sha256"] != scalar["raw_sha256"]:
-        raise ValueError("firmware evidence hashes disagree")
-    contract = next((item for item in scalar["scalar_contracts"] if item["aid"] == aid), None)
+    contract = scalars.get(aid)
     firmware = {
         "wire_value_bytes": fixed_width(aid) if aid < 220 else None,
         "pointer_slot_in_bounds": row["pointer_slot_in_bounds"],
@@ -37,6 +91,7 @@ def lookup(aid):
         "default_handler": row["default_path"],
         "handler_review": row["handler_review"],
         "scalar_contract": contract,
+        "update_contract": scalar_update(contract) if contract else compounds.get(aid),
     }
     return {
         "aid": aid,
@@ -80,9 +135,17 @@ def display(result):
     target = firmware["handler"]
     print(f"Validation: default loop at {target}" if firmware["default_handler"] else f"Validation handler: {target}")
     contract = firmware["scalar_contract"]
-    if contract:
-        print(f"Reviewed handler clamp: {contract['minimum']} to {contract['maximum']} (raw units)")
-        print(f"Working value: {contract['working']} ({contract['working_store_bytes']} byte(s))")
+    if contract and contract["minimum"] is not None:
+        print(f"Reviewed handler range: {contract['minimum']} to {contract['maximum']} (raw units)")
+    update = firmware["update_contract"]
+    if update:
+        working = ", ".join(f"{f['address']} ({f['width']} B)" for f in update["working"])
+        if working:
+            print(f"Working fields: {working}")
+        print(update["effect"])
+        print(update["readback"])
+        for path in update["consumers"][:2]:
+            print(f"Consumer review: {path}")
     review = firmware["handler_review"] or "docs/AID_REFERENCE.md"
     if not firmware["pointer_slot_in_bounds"]:
         review = "docs/AID_TABLE_BOUNDARY_REVIEW.md"

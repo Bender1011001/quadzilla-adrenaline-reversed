@@ -5,7 +5,7 @@ import json
 import unittest
 
 from tests import _paths  # Adds tools/ to sys.path.
-from aid_lookup import lookup, main
+from aid_lookup import lookup, main, scalar_update, update_contracts
 
 
 class AidLookup(unittest.TestCase):
@@ -38,6 +38,27 @@ class AidLookup(unittest.TestCase):
         self.assertFalse(firmware["pointer_slot_in_bounds"])
         self.assertIsNone(firmware["staging_address"])
         self.assertIsNone(firmware["response_address"])
+
+    def test_each_nondefault_handler_has_an_update_contract(self):
+        dispatch, scalars, compounds = update_contracts()
+        expected = {row["aid"] for row in dispatch["rows"] if not row["default_path"]}
+        self.assertEqual(len(expected), 57)
+        rows = {aid: scalar_update(row) for aid, row in scalars.items()} | compounds
+        self.assertEqual(set(rows), expected)
+        for aid, row in rows.items():
+            with self.subTest(aid=aid):
+                self.assertTrue(all(row.get(field) for field in ("source_bytes_read", "effect", "readback", "consumers")))
+                for path in row["consumers"]:
+                    self.assertTrue((_paths.ROOT / path).is_file(), path)
+
+    def test_compound_and_width_differences_remain_visible(self):
+        drive = lookup(226)["firmware"]
+        self.assertIsNone(drive["response_address"])
+        self.assertEqual(drive["update_contract"]["source_bytes_read"], 4)
+        self.assertEqual([row["width"] for row in drive["update_contract"]["working"]], [1, 1, 4])
+        curve = lookup(113)["firmware"]
+        self.assertEqual((curve["wire_value_bytes"], curve["update_contract"]["source_bytes_read"]), (2, 1))
+        self.assertIn("retains the upper readback byte", curve["update_contract"]["readback"])
 
     def test_invalid_aid_exits_with_a_usage_error(self):
         stderr = io.StringIO()

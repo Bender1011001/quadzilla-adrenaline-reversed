@@ -4,6 +4,10 @@ An AID is the numeric identifier for a sensor, setting or status value. The
 tables below use names, units and ranges from 14 vendor profiles, which together
 declare 117 IDs. Firmware support and rules come from the linked code reviews.
 Use `python tools/aid_lookup.py 85` to inspect an individual ID.
+For each of the 57 non-default update handlers, the lookup includes the
+bytes it consumes, working fields, local rule, readback behavior and links
+to reviewed downstream uses or remaining questions. `--json` provides the
+same fields for scripting.
 
 - **Firmware coverage.** All 256 AID selections are mapped and all 57 non-default update handlers have bounded accounts. The default branch can still have a separate staging or response path. Complete transport and downstream semantics remain open. [Pointer tables](AID_TABLE_BOUNDARY_REVIEW.md) · [Dispatch](AID_DISPATCH_SELECTOR_UPDATES.md) · [Local handlers](REMAINING_AID_UPDATE_REVIEW.md)
 - **Tune-file import.** iQuad Android 2.1.0 activates IDs from the selected vehicle’s Custom Tuning list. V2.8.4HF has five reviewed handlers absent from all 14 profiles. [Import review](TUNE_FILE_IMPORT_REVIEW.md)

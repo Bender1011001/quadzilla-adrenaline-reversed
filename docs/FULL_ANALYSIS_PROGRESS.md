@@ -474,6 +474,10 @@ AID 226 floating configuration. A two-byte reader can return a retained upper
 echo byte after a one-byte handler store. Complete variable-width admission,
 all staging/echo writers, persistence and downstream control remain open;
 closing this local queue is not completion of the full parameter goal.
+The [AID lookup](AID_REFERENCE.md) now joins all 57 local handler contracts
+to their input widths, working entries and readback paths. Consumer links
+identify where to verify downstream effects. Unknown field semantics and
+the admitted versus controlled entry conditions remain explicit in each review.
 
 ## Outstanding requirements
 
