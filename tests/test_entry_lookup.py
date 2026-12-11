@@ -34,17 +34,19 @@ class EntryLookup(unittest.TestCase):
         self.assertIn("docs/SCALAR_TELEMETRY_REVIEW.md", row["contract"]["evidence"])
         self.assertIn("0x8574", row["catalog_call_targets"])
 
-    def test_coverage_distinguishes_role_evidence_from_structured_rows(self):
+    def test_every_recorded_source_entry_has_a_structured_row(self):
         coverage = contract_coverage()
         self.assertEqual(coverage["known_source_entries"],
                          coverage["structured_contracts"] + coverage["entries_without_structured_contract"])
-        self.assertGreaterEqual(coverage["structured_contracts"], 85)
-        self.assertNotIn("0x4090", coverage["missing_structured_contracts"])
+        self.assertEqual(coverage["missing_structured_contracts"], [])
         sources = evidence()
         rows = [row for name in coverage["artifact_counts"] for row in sources[Path(name).stem]["entries"]]
         for row in rows:
             with self.subTest(entry=row["entry"]):
                 self.assertTrue(all(row[k] for k in ("inputs", "outputs", "side_effects", "evidence", "limits")))
+                result = lookup(int(row["entry"], 0))
+                self.assertTrue(result["assurance"] and result["contract"]["confidence"])
+                self.assertTrue("callees" in row or "callee_evidence" in row)
                 for path in row["evidence"]:
                     filename = path.split("#", 1)[0].split(":", 1)[0]
                     self.assertTrue((_paths.ROOT / filename).exists(), path)

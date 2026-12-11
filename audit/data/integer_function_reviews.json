@@ -5,9 +5,11 @@
     {
       "entry": "0x8564",
       "role": "u8 division Thumb entry; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 unsigned numerator and R1 unsigned denominator, each reduced to its low byte in the shared ARM path.",
+      "outputs": "R0 remainder and R1 quotient. A zero low-byte denominator gives quotient zero and the low-byte numerator as remainder.",
+      "side_effects": "Changes from Thumb to ARM at 0x8568. Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte execution includes an exhaustive 256 by 256 low-byte input product and high-byte checks.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8564",
         "audit/data/integer_runtime_binaryninja.json",
@@ -22,9 +24,12 @@
     {
       "entry": "0x8568",
       "role": "u8 division ARM body; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 unsigned numerator and R1 unsigned denominator with the caller in ARM state. The body uses only their low bytes.",
+      "outputs": "R0 remainder and R1 quotient. A zero low-byte denominator gives quotient zero and the low-byte numerator as remainder.",
+      "side_effects": "Uses the shared integer core. Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callers": ["0x8564 via ISA interworking"],
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte ARM and Thumb entry comparison with a complete low-byte input sweep.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8568",
         "audit/data/integer_runtime_binaryninja.json",
@@ -39,9 +44,11 @@
     {
       "entry": "0x8574",
       "role": "u32 division Thumb entry; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 32-bit unsigned numerator and R1 32-bit unsigned denominator.",
+      "outputs": "R0 remainder and R1 quotient. Zero denominator gives quotient zero and the original numerator as remainder.",
+      "side_effects": "Changes from Thumb to ARM at 0x8578. Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte directed and randomized arithmetic checks, including zero divisors.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8574",
         "audit/data/integer_runtime_binaryninja.json",
@@ -56,9 +63,12 @@
     {
       "entry": "0x8578",
       "role": "u32 division ARM body; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 32-bit unsigned numerator and R1 32-bit unsigned denominator with entry in ARM state.",
+      "outputs": "R0 remainder and R1 quotient. Zero denominator gives quotient zero and the original numerator as remainder.",
+      "side_effects": "Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callers": ["0x8574 via ISA interworking", "0x8570 post-mask continuation"],
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte ARM and Thumb entry comparison over directed and randomized tests.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8578",
         "audit/data/integer_runtime_binaryninja.json",
@@ -73,9 +83,11 @@
     {
       "entry": "0x8584",
       "role": "s32 division Thumb entry; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 signed numerator and R1 signed denominator, both 32-bit.",
+      "outputs": "R0 remainder and R1 quotient with sign-aware truncation toward zero for nonzero divisors. Zero divisor gives quotient zero and the preprocessed magnitude of the numerator as remainder.",
+      "side_effects": "Changes from Thumb to ARM at 0x8588. Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte directed and randomized tests with explicit zero and overflow boundary behavior.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8584",
         "audit/data/integer_runtime_binaryninja.json",
@@ -90,9 +102,12 @@
     {
       "entry": "0x8588",
       "role": "s32 division ARM body; R0 remainder, R1 quotient",
-      "inputs": "R0 numerator, R1 denominator; u8 entries mask both to 8 bits",
-      "outputs": "R0 remainder, R1 quotient; signed nonzero division truncates toward zero",
-      "side_effects": "Stack saves/restores R2/R3; R2..R11 and SP preserved in checked cases; R12/flags may change",
+      "inputs": "R0 signed numerator and R1 signed denominator with entry in ARM state, both 32-bit.",
+      "outputs": "R0 remainder and R1 quotient with sign-aware truncation toward zero for nonzero divisors. Zero divisor gives quotient zero and the preprocessed magnitude of the numerator as remainder.",
+      "side_effects": "Preserves R2–R11 and SP in the checked cases. R12 and flags can change.",
+      "callers": ["0x8584 via ISA interworking"],
+      "callee_evidence": "audit/data/integer_runtime_binaryninja.json",
+      "confidence": "Original-byte ARM and Thumb entry comparison including the minimum signed integer and zero divisor.",
       "evidence": [
         "audit/data/integer_runtime_emulation.json:entry.0x8588",
         "audit/data/integer_runtime_binaryninja.json",

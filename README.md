@@ -37,8 +37,8 @@ For AID 85, **Maximum Fuel Stretch**, the V2 Dodge profile lists 1,200–2,200 m
 The address lookup shows the role, instruction range, direct transfer sites
 and evidence for a recorded firmware entry. Copied helpers can also be
 queried by their SRAM address, such as `0x200C94`. Follow the linked review
-for input, output and state details. When available, those fields appear in
-the lookup. `--coverage --json` lists the entries without a structured contract.
+for the complete source trace. Each recorded entry also has a structured
+description of its inputs, outputs, effects and evidence limits.
 
 ## How far the analysis goes
 
