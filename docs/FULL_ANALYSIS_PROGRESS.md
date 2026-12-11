@@ -452,9 +452,10 @@ CAN transmission remains open.
    variable-width-AID, control arithmetic and sensor/capture analyses.
 4. Trace alternate raw-staging consumers and interrupt interactions; validate
    potential defects with bounded models and instruction evidence.
-5. Consolidate the global architecture/reference and discriminating hardware
-   checklist, then audit every original completion requirement against its
-   authoritative evidence. Complete byte classification alone does not satisfy
-   the remaining semantic, entry-discovery and integration requirements.
+5. Consolidate the global architecture and reference, then audit every
+   original completion requirement against its supporting evidence. The
+   [hardware checklist](HARDWARE_VALIDATION.md) now records distinct board,
+   transport, timer and persistence observations. The remaining semantic,
+   entry-discovery and integration questions stay open.
 
 No hardware traffic, flash operation or engine-setting change was performed.

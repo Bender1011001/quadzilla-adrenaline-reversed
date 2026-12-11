@@ -133,4 +133,5 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   remain open. [Cooldown state](TURBO_TIMER_STATE_REVIEW.md)
 
 The software results above come from static traces and controlled original-byte
-emulation.
+emulation. The [hardware checklist](HARDWARE_VALIDATION.md) links each open
+board and bus question to an observation that can settle it.
