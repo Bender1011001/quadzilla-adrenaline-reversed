@@ -35,7 +35,7 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### Board, startup and image layout
 
-- [V2.2 component markings](BOARD_V2_2_COMPONENTS.md), [hardware evidence checklist](HARDWARE_VALIDATION.md) and [application memory and peripherals](TECHNICAL_REFERENCE.md#memory-map-application-image).
+- [V2.2 component markings](BOARD_V2_2_COMPONENTS.md), [hardware evidence checklist](HARDWARE_VALIDATION.md), [application image layout](TECHNICAL_REFERENCE.md#memory-map-application-image) and [runtime memory and peripherals](TECHNICAL_REFERENCE.md#runtime-memory-and-peripherals).
 - [Reset, clocks and interrupt vectors](STARTUP_VECTOR_CLOCK_REVIEW.md), [startup and stored configuration](STARTUP_PERSISTENCE_REVIEW.md), [initial configuration mirror](INITIAL_STATE_CONFIG_REVIEW.md), and [main state dispatcher](MAIN_LOOP_STATE_REVIEW.md).
 - [Configuration restore and working changes](CONFIG_CHANGE_PERSISTENCE_REVIEW.md) and [startup effects on staged CAN timing](STARTUP_SCALAR_OUTPUT_REVIEW.md).
 - [ADC setup and vector scratch writes](ADC_INIT_VECTOR_REVIEW.md), [installed interrupt vectors](AIC_VECTOR_INSTALLATION_REVIEW.md), [ARM exception frames](ARM_EXCEPTION_FRAME_REVIEW.md), [PIO setup](PIO_INTERRUPT_REVIEW.md), [three-channel timer setup](TIMER_SETUP_REVIEW.md), and [timer pin routing and conditional timing](TIMER_PIN_SIGNAL_FLOW_REVIEW.md).
