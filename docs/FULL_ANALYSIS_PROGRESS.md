@@ -478,6 +478,11 @@ The [AID lookup](AID_REFERENCE.md) now joins all 57 local handler contracts
 to their input widths, working entries and readback paths. Consumer links
 identify where to verify downstream effects. Unknown field semantics and
 the admitted versus controlled entry conditions remain explicit in each review.
+The [five unlisted setting replays](TUNE_FILE_IMPORT_REVIEW.md#working-values-and-readback-for-the-five-unlisted-ids)
+join complete original receive and response-reader paths. AIDs 10, 64, 80,
+82 and 151 change their working fields while their own response bytes retain
+startup values in the supplied schedule. AD4 averaging and the ratio response
+confirm a downstream effect for AIDs 10 and 64.
 
 ## Outstanding requirements
 
