@@ -72,6 +72,39 @@ for those fields is therefore still required before assigning ordinary-path
 reachability to the frame-reader defect. No physical exploitability or
 absence of risk is inferred from the synthetic cases.
 
+## A normal request through transmit readiness
+
+The replay starts from the original application reset and supplies a
+completed type-4 request for AID 9 in the initialized USART receive
+buffer. The original USART IRQ callback sees timeout, sets the pending
+byte and clears the current RX count. The foreground receive helper
+rearms the alternate buffer and queues the request. The scheduler
+builds a valid four-byte type-5 response and programs the current PDC
+descriptor at `0x200890`. It clears the transmit-ready byte when it
+submits the frame.
+
+A second normal request is admitted while transmit-ready remains clear.
+The scheduler returns 7 and leaves the response pending with no transmit
+descriptor store. In the comparison where the USART end event also sees
+PDC transmit enabled, the USART handler starts the TC2 delay. TC2 reads
+the prior count, so callbacks 1 through 101 leave the gate closed. At
+callback 102 the ready bit becomes 1 and the scheduler stages the second
+response. In the comparison with PDC transmit disabled when ENDTX is
+sampled, the handler skips starting the delay, and the scheduler remains
+blocked after all 102 supplied callbacks.
+
+At the provisional TC2 rate this delay represents about 10.2 ms under
+steady one-callback-per-compare delivery. It is a firmware counter
+condition after the supplied end event. The test supplies USART status,
+DMA progress and exception entry, then calls the actual receive and
+scheduler routines directly. It measures neither line delivery nor
+whether the alternate status can arise on a running board.
+[Two request/turnaround cases](../audit/data/usart_request_turnaround.json) · [USART IRQ behavior](USART0_BUFFER_REVIEW.md#interrupt-behavior) · [TC2 counters](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions)
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_usart_request_turnaround.py firmware_v2.8.4HF.bin --output audit/data/usart_request_turnaround.json --json
+```
+
 ## Reproduction and limits
 
 ```text
