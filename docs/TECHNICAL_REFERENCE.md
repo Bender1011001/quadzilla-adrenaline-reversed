@@ -150,11 +150,12 @@ separate conditions, and `0x6FA0` writes RC only when TC0 `CLKSTA` is clear.
 Its synthetic high-bit table case is a conditional path, with upstream
 table-writer reachability still unproven.
 
-Known SRAM locations include the capture-derived byte `0x2005D7`, the
-capture structure at `0x2005C4`, telemetry `0x200604`, and the boost-curve
-AIDs 113–136 at `0x200B3B`–`0x200B69`. The physical interpretation of
-`0x2005D7` and routing from TC0 to the pump wire remain open.
-[Vehicle interfaces](VEHICLE_INTEGRATION.md)
+Known SRAM locations include the capture structure at `0x2005C4`, its
+corrected wheel-speed byte at `0x2005D7`, the CAN timing-source word at
+`0x200604`, and the boost-curve AIDs 113–136 at `0x200B3B`–`0x200B69`.
+The timing-source word can take a calculated value or a captured replacement.
+The physical routing from TC0 to the pump wire remains open.
+[Truck signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) · [Vehicle interfaces](VEHICLE_INTEGRATION.md)
 
 ### Disassembly caveat
 

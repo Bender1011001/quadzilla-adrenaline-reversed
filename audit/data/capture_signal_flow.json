@@ -1,0 +1,673 @@
+{
+  "format": "quadzilla-capture-signal-flow-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "profile": "vehicles/vehicle_v2_dodge9802.json",
+  "requests": [
+    {
+      "table_record": "0x9ff0",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfeee",
+      "parser_identifier": "0x18feee00"
+    },
+    {
+      "table_record": "0x9ff9",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xf003",
+      "parser_identifier": "0xcf00300"
+    },
+    {
+      "table_record": "0xa002",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfef7",
+      "parser_identifier": "0x18fef700"
+    },
+    {
+      "table_record": "0xa00b",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfeef",
+      "parser_identifier": "0x18feef00"
+    },
+    {
+      "table_record": "0xa014",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfef1",
+      "parser_identifier": "0x18fef100"
+    },
+    {
+      "table_record": "0xa01d",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfef5",
+      "parser_identifier": "0x18fef500"
+    },
+    {
+      "table_record": "0xa026",
+      "request_identifier": "0xcea00f8",
+      "request_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xea",
+        "pdu_specific": "0x0",
+        "source_address": "0xf8",
+        "destination_address": "0x0",
+        "pgn": "0xea00"
+      },
+      "requested_pgn": "0xfef6",
+      "parser_identifier": "0x18fef600"
+    }
+  ],
+  "rxb1_comparisons": [
+    {
+      "compare": "0x5b02",
+      "image_header": "0x9d18",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0xcf00300",
+      "identifier_fields": {
+        "priority": 3,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xf0",
+        "pdu_specific": "0x3",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xf003"
+      },
+      "stores": [
+        {
+          "site": "0x5b22",
+          "address": "0x2005f0",
+          "width": 4
+        },
+        {
+          "site": "0x5b26",
+          "address": "0x2005da",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "compare": "0x5b2a",
+      "image_header": "0x9d24",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18fef100",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xf1",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfef1"
+      },
+      "stores": [
+        {
+          "site": "0x5b64",
+          "address": "0x2005d7",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "compare": "0x5b68",
+      "image_header": "0x9d14",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18feee00",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xee",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfeee"
+      },
+      "stores": [
+        {
+          "site": "0x5b86",
+          "address": "0x2005f4",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "compare": "0x5b8a",
+      "image_header": "0x9d1c",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18fef700",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xf7",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfef7"
+      },
+      "stores": [
+        {
+          "site": "0x5bac",
+          "address": "0x2005f8",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "compare": "0x5bb0",
+      "image_header": "0x9d20",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18feef00",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xef",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfeef"
+      },
+      "stores": [
+        {
+          "site": "0x5bcc",
+          "address": "0x2005d8",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "compare": "0x5bd0",
+      "image_header": "0x9cf0",
+      "compared_identifier_bytes": 2,
+      "extended": false,
+      "identifier": "0x112",
+      "identifier_fields": null,
+      "stores": [
+        {
+          "site": "0x5bf6",
+          "address": "0x2005fc",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "compare": "0x5bfa",
+      "image_header": "0x9d2c",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18fef500",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xf5",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfef5"
+      },
+      "stores": [
+        {
+          "site": "0x5c0e",
+          "address": "0x2005dc",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "compare": "0x5c12",
+      "image_header": "0x9d28",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x18fef600",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 0,
+        "data_page": 0,
+        "pdu_format": "0xfe",
+        "pdu_specific": "0xf6",
+        "source_address": "0x0",
+        "destination_address": null,
+        "pgn": "0xfef6"
+      },
+      "stores": [
+        {
+          "site": "0x5c40",
+          "address": "0x2005db",
+          "width": 1
+        },
+        {
+          "site": "0x5c4e",
+          "address": "0x2005d9",
+          "width": 1
+        }
+      ]
+    },
+    {
+      "compare": "0x5c52",
+      "image_header": "0x9d30",
+      "compared_identifier_bytes": 4,
+      "extended": true,
+      "identifier": "0x1a5aa5a5",
+      "identifier_fields": {
+        "priority": 6,
+        "extended_data_page": 1,
+        "data_page": 0,
+        "pdu_format": "0x5a",
+        "pdu_specific": "0xa5",
+        "source_address": "0xa5",
+        "destination_address": "0xa5",
+        "pgn": "0x25a00"
+      },
+      "stores": [
+        {
+          "site": "0x5c6a",
+          "address": "0x2005dd",
+          "width": 1
+        }
+      ]
+    }
+  ],
+  "rxb0": {
+    "configured_standard_filters": [
+      "0x7ff",
+      "0x100"
+    ],
+    "identifier_available_to_data_only_parser": false,
+    "stores": [
+      {
+        "site": "0x5aca",
+        "address": "0x2005e4",
+        "width": 4
+      },
+      {
+        "site": "0x5ad4",
+        "address": "0x2005e8",
+        "width": 4
+      },
+      {
+        "site": "0x5ae6",
+        "address": "0x2005ec",
+        "width": 4
+      }
+    ]
+  },
+  "txb2": {
+    "identifier": "0x100",
+    "dlc": 8,
+    "hardware_rts_enabled": true,
+    "transmit_interrupt_enabled": true,
+    "data_store_sites": [
+      "0x5d9e",
+      "0x5da2",
+      "0x5da6",
+      "0x5daa",
+      "0x5dba",
+      "0x5dbc",
+      "0x5dc0",
+      "0x5dc4"
+    ]
+  },
+  "response_links": [
+    {
+      "aid": 1,
+      "profile": {
+        "name": "Boost Pressure",
+        "unit": "PSI",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xad1c",
+      "response": "0x200bbb",
+      "width": 1,
+      "response_store_sites": [
+        "0x5448"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5c40",
+          "address": "0x2005db",
+          "width": 1
+        }
+      ],
+      "literal_source_use": null
+    },
+    {
+      "aid": 3,
+      "profile": {
+        "name": "Fuel Temp",
+        "unit": "DEGF",
+        "multiplyFactor": 1,
+        "offset": -40
+      },
+      "table_slot": "0xad24",
+      "response": "0x200bbe",
+      "width": 1,
+      "response_store_sites": [
+        "0x558c"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5bf6",
+          "address": "0x2005fc",
+          "width": 4
+        }
+      ],
+      "literal_source_use": "0x5580"
+    },
+    {
+      "aid": 4,
+      "profile": {
+        "name": "Intake Air Temperature",
+        "unit": "DEGF",
+        "multiplyFactor": 1,
+        "offset": -40
+      },
+      "table_slot": "0xad28",
+      "response": "0x200bbf",
+      "width": 1,
+      "response_store_sites": [
+        "0x55a4"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5c4e",
+          "address": "0x2005d9",
+          "width": 1
+        }
+      ],
+      "literal_source_use": "0x55a0"
+    },
+    {
+      "aid": 5,
+      "profile": {
+        "name": "Throttle Position",
+        "unit": "PERC",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xad2c",
+      "response": "0x200bc0",
+      "width": 1,
+      "response_store_sites": [
+        "0x559c"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5b22",
+          "address": "0x2005f0",
+          "width": 4
+        }
+      ],
+      "literal_source_use": "0x5598"
+    },
+    {
+      "aid": 6,
+      "profile": {
+        "name": "Oil Pressure",
+        "unit": "PSI",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xad30",
+      "response": "0x200bc1",
+      "width": 1,
+      "response_store_sites": [
+        "0x557e"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5bcc",
+          "address": "0x2005d8",
+          "width": 1
+        }
+      ],
+      "literal_source_use": "0x556a"
+    },
+    {
+      "aid": 7,
+      "profile": {
+        "name": "Engine Load",
+        "unit": "PERC",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xad34",
+      "response": "0x200bc2",
+      "width": 1,
+      "response_store_sites": [
+        "0x5428"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5aca",
+          "address": "0x2005e4",
+          "width": 4
+        }
+      ],
+      "literal_source_use": null
+    },
+    {
+      "aid": 8,
+      "profile": {
+        "name": "Vehicle Speed",
+        "unit": "MPH",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xad38",
+      "response": "0x200bc3",
+      "width": 1,
+      "response_store_sites": [
+        "0x5594"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5b64",
+          "address": "0x2005d7",
+          "width": 1
+        }
+      ],
+      "literal_source_use": "0x558e"
+    },
+    {
+      "aid": 12,
+      "profile": {
+        "name": "ECM Voltage",
+        "unit": "V",
+        "multiplyFactor": 0.1,
+        "offset": 0
+      },
+      "table_slot": "0xad48",
+      "response": "0x200bca",
+      "width": 1,
+      "response_store_sites": [
+        "0x5562"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5bac",
+          "address": "0x2005f8",
+          "width": 4
+        }
+      ],
+      "literal_source_use": "0x5556"
+    },
+    {
+      "aid": 78,
+      "profile": {
+        "name": "RPM",
+        "unit": "RPM",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xae50",
+      "response": "0x200bcb",
+      "width": 2,
+      "response_store_sites": [
+        "0x5550",
+        "0x5554"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5ae6",
+          "address": "0x2005ec",
+          "width": 4
+        }
+      ],
+      "literal_source_use": "0x554a"
+    },
+    {
+      "aid": 84,
+      "profile": {
+        "name": "Coolant",
+        "unit": "DEGF",
+        "multiplyFactor": 1,
+        "offset": -40
+      },
+      "table_slot": "0xae68",
+      "response": "0x200bbc",
+      "width": 2,
+      "response_store_sites": [
+        "0x5544",
+        "0x5548"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5b86",
+          "address": "0x2005f4",
+          "width": 4
+        }
+      ],
+      "literal_source_use": "0x553c"
+    },
+    {
+      "aid": 148,
+      "profile": {
+        "name": "CanBus Fuel",
+        "unit": "",
+        "multiplyFactor": 1,
+        "offset": 0
+      },
+      "table_slot": "0xaf68",
+      "response": "0x200bb8",
+      "width": 2,
+      "response_store_sites": [
+        "0x541c",
+        "0x5420"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5aca",
+          "address": "0x2005e4",
+          "width": 4
+        }
+      ],
+      "literal_source_use": null
+    },
+    {
+      "aid": 149,
+      "profile": {
+        "name": "Timing",
+        "unit": "DEG",
+        "multiplyFactor": 0.01,
+        "offset": 0
+      },
+      "table_slot": "0xaf6c",
+      "response": "0x200bb6",
+      "width": 2,
+      "response_store_sites": [
+        "0x5432",
+        "0x5436"
+      ],
+      "capture_dependencies": [
+        {
+          "site": "0x5ad4",
+          "address": "0x2005e8",
+          "width": 4
+        }
+      ],
+      "literal_source_use": null
+    }
+  ],
+  "evidence": [
+    "aid_table_audit.json",
+    "capture_parser_emulation.json",
+    "control_response_emulation.json",
+    "spi_can_command_audit.json",
+    "store_inventory.json"
+  ],
+  "limits": [
+    "Image comparators and configured filters are distinct from a captured message",
+    "RXB0 data-only read does not identify which matching frame supplied the bytes",
+    "Profile labels and scaling are declared display values",
+    "No installed sender, live transmission or physical pump behavior inferred"
+  ]
+}

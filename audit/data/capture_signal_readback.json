@@ -1,0 +1,594 @@
+{
+  "format": "quadzilla-capture-signal-readback-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "captured_speed_high_byte": 0,
+      "pedal_byte": 0,
+      "rpm_source_word": 0,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [],
+      "scorer_args": [
+        0,
+        0
+      ],
+      "readback": {
+        "5": 0,
+        "8": 0,
+        "78": 0
+      }
+    },
+    {
+      "captured_speed_high_byte": 0,
+      "pedal_byte": 0,
+      "rpm_source_word": 0,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [],
+      "scorer_args": [
+        0,
+        0
+      ],
+      "readback": {
+        "5": 0,
+        "8": 0,
+        "78": 0
+      }
+    },
+    {
+      "captured_speed_high_byte": 0,
+      "pedal_byte": 0,
+      "rpm_source_word": 0,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [],
+      "scorer_args": [
+        0,
+        0
+      ],
+      "readback": {
+        "5": 0,
+        "8": 0,
+        "78": 0
+      }
+    },
+    {
+      "captured_speed_high_byte": 0,
+      "pedal_byte": 0,
+      "rpm_source_word": 0,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [],
+      "scorer_args": [
+        0,
+        0
+      ],
+      "readback": {
+        "5": 0,
+        "8": 0,
+        "78": 0
+      }
+    },
+    {
+      "captured_speed_high_byte": 1,
+      "pedal_byte": 25,
+      "rpm_source_word": 3599,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        899,
+        0
+      ],
+      "readback": {
+        "5": 10,
+        "8": 0,
+        "78": 899
+      }
+    },
+    {
+      "captured_speed_high_byte": 1,
+      "pedal_byte": 25,
+      "rpm_source_word": 3599,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        899,
+        0
+      ],
+      "readback": {
+        "5": 10,
+        "8": 0,
+        "78": 899
+      }
+    },
+    {
+      "captured_speed_high_byte": 1,
+      "pedal_byte": 25,
+      "rpm_source_word": 3599,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        899,
+        0
+      ],
+      "readback": {
+        "5": 10,
+        "8": 0,
+        "78": 899
+      }
+    },
+    {
+      "captured_speed_high_byte": 1,
+      "pedal_byte": 25,
+      "rpm_source_word": 3599,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        899,
+        0
+      ],
+      "readback": {
+        "5": 10,
+        "8": 0,
+        "78": 899
+      }
+    },
+    {
+      "captured_speed_high_byte": 48,
+      "pedal_byte": 75,
+      "rpm_source_word": 4800,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        1200,
+        28
+      ],
+      "readback": {
+        "5": 30,
+        "8": 28,
+        "78": 1200
+      }
+    },
+    {
+      "captured_speed_high_byte": 48,
+      "pedal_byte": 75,
+      "rpm_source_word": 4800,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        1200,
+        28
+      ],
+      "readback": {
+        "5": 30,
+        "8": 28,
+        "78": 1200
+      }
+    },
+    {
+      "captured_speed_high_byte": 48,
+      "pedal_byte": 75,
+      "rpm_source_word": 4800,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        1200,
+        31
+      ],
+      "readback": {
+        "5": 30,
+        "8": 31,
+        "78": 1200
+      }
+    },
+    {
+      "captured_speed_high_byte": 48,
+      "pedal_byte": 75,
+      "rpm_source_word": 4800,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        1200,
+        31
+      ],
+      "readback": {
+        "5": 30,
+        "8": 31,
+        "78": 1200
+      }
+    },
+    {
+      "captured_speed_high_byte": 50,
+      "pedal_byte": 125,
+      "rpm_source_word": 6401,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        1600,
+        30
+      ],
+      "readback": {
+        "5": 50,
+        "8": 30,
+        "78": 1600
+      }
+    },
+    {
+      "captured_speed_high_byte": 50,
+      "pedal_byte": 125,
+      "rpm_source_word": 6401,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        1600,
+        30
+      ],
+      "readback": {
+        "5": 50,
+        "8": 30,
+        "78": 1600
+      }
+    },
+    {
+      "captured_speed_high_byte": 50,
+      "pedal_byte": 125,
+      "rpm_source_word": 6401,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        1600,
+        34
+      ],
+      "readback": {
+        "5": 50,
+        "8": 34,
+        "78": 1600
+      }
+    },
+    {
+      "captured_speed_high_byte": 50,
+      "pedal_byte": 125,
+      "rpm_source_word": 6401,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        1600,
+        34
+      ],
+      "readback": {
+        "5": 50,
+        "8": 34,
+        "78": 1600
+      }
+    },
+    {
+      "captured_speed_high_byte": 96,
+      "pedal_byte": 0,
+      "rpm_source_word": 8000,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x529c",
+          "response": 0
+        },
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        2000,
+        58
+      ],
+      "readback": {
+        "5": 0,
+        "8": 58,
+        "78": 2000
+      }
+    },
+    {
+      "captured_speed_high_byte": 96,
+      "pedal_byte": 0,
+      "rpm_source_word": 8000,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x529c",
+          "response": 31
+        },
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        2000,
+        58
+      ],
+      "readback": {
+        "5": 0,
+        "8": 58,
+        "78": 2000
+      }
+    },
+    {
+      "captured_speed_high_byte": 96,
+      "pedal_byte": 0,
+      "rpm_source_word": 8000,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x529c",
+          "response": 0
+        },
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        2000,
+        64
+      ],
+      "readback": {
+        "5": 0,
+        "8": 64,
+        "78": 2000
+      }
+    },
+    {
+      "captured_speed_high_byte": 96,
+      "pedal_byte": 0,
+      "rpm_source_word": 8000,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x529c",
+          "response": 31
+        },
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        2000,
+        64
+      ],
+      "readback": {
+        "5": 0,
+        "8": 64,
+        "78": 2000
+      }
+    },
+    {
+      "captured_speed_high_byte": 160,
+      "pedal_byte": 250,
+      "rpm_source_word": 12800,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        3200,
+        98
+      ],
+      "readback": {
+        "5": 100,
+        "8": 98,
+        "78": 3200
+      }
+    },
+    {
+      "captured_speed_high_byte": 160,
+      "pedal_byte": 250,
+      "rpm_source_word": 12800,
+      "circumference_f32_bits": "0x42bf3333",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        3200,
+        98
+      ],
+      "readback": {
+        "5": 100,
+        "8": 98,
+        "78": 3200
+      }
+    },
+    {
+      "captured_speed_high_byte": 160,
+      "pedal_byte": 250,
+      "rpm_source_word": 12800,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 0,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 0
+        }
+      ],
+      "scorer_args": [
+        3200,
+        108
+      ],
+      "readback": {
+        "5": 100,
+        "8": 108,
+        "78": 3200
+      }
+    },
+    {
+      "captured_speed_high_byte": 160,
+      "pedal_byte": 250,
+      "rpm_source_word": 12800,
+      "circumference_f32_bits": "0x42d20000",
+      "prior_speed_response": 31,
+      "early_speed_reads": [
+        {
+          "site": "0x549c",
+          "response": 31
+        }
+      ],
+      "scorer_args": [
+        3200,
+        108
+      ],
+      "readback": {
+        "5": 100,
+        "8": 108,
+        "78": 3200
+      }
+    }
+  ],
+  "case_count": 24,
+  "unicorn": "2.1.4",
+  "timing_writer_cases": [
+    {
+      "warmup_enabled": false,
+      "curve_slot_zero": 90,
+      "curve_scaling_taken": false,
+      "timing_word_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x400"
+        }
+      ],
+      "final_word": 1024
+    },
+    {
+      "warmup_enabled": true,
+      "curve_slot_zero": 90,
+      "curve_scaling_taken": true,
+      "timing_word_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "final_word": 1200
+    },
+    {
+      "warmup_enabled": true,
+      "curve_slot_zero": 100,
+      "curve_scaling_taken": false,
+      "timing_word_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x4b0"
+        }
+      ],
+      "final_word": 1200
+    }
+  ],
+  "limits": [
+    "Completed receive buffers and ready status supplied in emulated memory",
+    "Original parser, direct full control call and table-2 value reader, no function stubs",
+    "Runs compose those paths with copied capture state and explicit working settings",
+    "No CAN or app transport delivery, interrupt scheduling or physical-output measurement"
+  ]
+}
