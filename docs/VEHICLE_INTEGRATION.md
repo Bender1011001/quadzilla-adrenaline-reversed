@@ -112,6 +112,13 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   suggests PA9 is wired to the CAN controller's transmit-request pin.
   The physical connection and timing remain open.
   [SPI status ownership](SPI_STATUS_OWNERSHIP_REVIEW.md)
+- **A pin cycle can retain changed settings in RAM.** In the replay,
+  PA28 high clears the change flag. When PA28 goes low again, the module
+  reinitializes its peripherals and resumes control with the updated
+  values still in RAM. The observed path issues no foreground flash
+  command. The installed PA28 route and settings after removal of
+  module power remain unverified.
+  [Configuration-change replay](CONFIG_CHANGE_PERSISTENCE_REVIEW.md)
 - **One cooldown branch skips the usual pedal and RPM exit checks.**
   The normal branch exits when the pedal word is nonzero or RPM drops to
   zero. A separate input-and-CAN latch selects a path that keeps checking
