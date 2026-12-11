@@ -195,6 +195,10 @@ This is the money — a user-adjustable fueling curve indexed by boost pressure:
 | 187 | Regen Last Time | SEC | 0 | 1677721 | Dodge 07-09 |
 | 188 | Build Date | — | 0 | 100000 | V2 Dodge |
 
+AID 188 reads the startup value `20180802` from four response bytes at
+`0x200AF4`. This value comes from the image literal at `0x73D8`.
+[Startup bytes and reader](GENERIC_WRITER_FOOTPRINT_REVIEW.md#readers-of-the-in-table-staging-footprint)
+
 ---
 
 ## Variable-Length (AIDs 220+)

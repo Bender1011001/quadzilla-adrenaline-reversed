@@ -62,7 +62,7 @@ def dispatcher_reader_context(raw, load, thumb, dispatches, register_queries):
     return account["registers_before"], len(instructions)
 
 
-def audit(raw, root=ROOT, *, hidden_settings=False):
+def reader_contexts(raw, root, *, with_dispatcher=False):
     if len(raw) != 32000 or hashlib.sha256(raw).hexdigest() != SHA:
         raise ValueError("use the exact 32,000-byte V2.8.4HF application image")
 
@@ -90,20 +90,29 @@ def audit(raw, root=ROOT, *, hidden_settings=False):
     reads = {at: form for at in thumb if (form := thumb_read(scalar(at, 2))) is not None}
     register_queries = {at: [base] if reg is None else [base, reg] for at, (base, _, reg, _, _) in reads.items()}
     analyzed = analyze(raw, thumb, first, POINTERS, others, allow_external_edges=True, computed_targets=dispatches,
-                      frame_transfer_targets=FRAME_TARGETS,
+                       frame_transfer_targets=FRAME_TARGETS,
                        finite_joins=True, inspect_registers=register_queries)
+    if analyzed["unsupported_starts"] or analyzed["reachable_starts"] != len(thumb):
+        raise ValueError("reconcile new Thumb flow obligations before interpreting the read counts")
+    scoped, dispatcher_starts = ({}, 0)
+    if with_dispatcher:
+        scoped, dispatcher_starts = dispatcher_reader_context(raw, load, thumb, dispatches, register_queries)
+    return (all_instructions, len(thumb), len(roots), reads, analyzed["registers_before"], scoped, dispatcher_starts)
+
+
+def audit(raw, root=ROOT, *, hidden_settings=False):
+    all_instructions, thumb_starts, root_count, reads, broad, scoped, dispatcher_starts = reader_contexts(
+        raw, root, with_dispatcher=hidden_settings)
     fields = HIDDEN_FIELDS if hidden_settings else FIELDS
     by_field = {a: {"address": hex(a), "role": role, "known_read_sites": [],
                     "scoped_store_sites": [], "exact_aid_pointers": []} for a, role in fields.items()}
-    scoped = {}
     if hidden_settings:
-        scoped, dispatcher_starts = dispatcher_reader_context(raw, load, thumb, dispatches, register_queries)
         for output in by_field.values():
             output["additional_ordinary_dispatcher_reads"] = []
     counts = Counter()
     still_unknown = []
     for at, (base, immediate, reg, width, kind) in reads.items():
-        state = analyzed["registers_before"][at]
+        state = broad[at]
         address = add(state[base], immediate if reg is None else state[reg])
         if isinstance(address, int):
             counts["fixed"] += 1
@@ -131,7 +140,10 @@ def audit(raw, root=ROOT, *, hidden_settings=False):
             if overlap:
                 output["known_read_sites"].append({"site": hex(at), "possible_addresses": overlap, "width": width})
 
-    aid_rows = load("audit/data/aid_validation_dispatch.json")["rows"]
+    aid_data = json.loads((root / "audit/data/aid_validation_dispatch.json").read_bytes())
+    if aid_data["raw_sha256"] != SHA:
+        raise ValueError("AID table source hash mismatch")
+    aid_rows = aid_data["rows"]
     for target, output in by_field.items():
         store_evidence = store_coverage(root, target, 1)
         output["scoped_store_sites"] = [r["site"] for r in store_evidence["overlap_candidates_under_recorded_contexts"]]
@@ -142,16 +154,15 @@ def audit(raw, root=ROOT, *, hidden_settings=False):
     literal_count, matching_literals = 0, []
     pointers = fields if hidden_settings else CAPTURE_POINTERS
     for at, (isa, _, _) in all_instructions.items():
-        target = literal_target(at, isa, scalar(at, 2 if isa == "thumb" else 4))
+        width = 2 if isa == "thumb" else 4
+        target = literal_target(at, isa, int.from_bytes(raw[at - BASE:at - BASE + width], "little"))
         if target is not None and BASE <= target <= 0xBCFC:
             literal_count += 1
-            value = scalar(target, 4)
+            value = int.from_bytes(raw[target - BASE:target - BASE + 4], "little")
             if value in pointers:
                 matching_literals.append({"site": hex(at), "source": hex(target), "value": hex(value)})
-    if analyzed["unsupported_starts"] or analyzed["reachable_starts"] != len(thumb):
-        raise ValueError("reconcile new Thumb flow obligations before interpreting the read counts")
     report = {"format": "quadzilla-capture-field-readers-v1", "raw_sha256": SHA,
-            "accepted_source_starts": len(all_instructions), "thumb_starts": len(thumb), "thumb_roots": len(roots),
+            "accepted_source_starts": len(all_instructions), "thumb_starts": thumb_starts, "thumb_roots": root_count,
             "modeled_thumb_data_reads": sum(counts.values()), "thumb_read_counts": dict(counts),
             "decoded_pc_relative_word_loads": literal_count,
             "loaded_field_literals" if hidden_settings else "loaded_capture_literals": matching_literals,
