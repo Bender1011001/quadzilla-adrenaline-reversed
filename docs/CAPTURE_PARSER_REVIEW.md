@@ -16,6 +16,10 @@ with zero differences against the stated reference formulas. The combined
 cases visit all 329 starts in the complete entry, including reset and epilogue.
 Instruction visits are not exhaustive path, concurrency or hardware validation.
 
+The [truck signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) joins the matched
+headers to the request table, the V2 Dodge gauge definitions and selected
+downstream control paths.
+
 ## Contract, callers and storage
 
 R0 nonzero takes the reset-only path: clear byte `0x2005DE`, set GPIO selector

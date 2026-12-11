@@ -64,7 +64,7 @@ In our June 27, 2026 audit, all remaining stale and unverified claims were resol
 * **DTC Website**: Rebuilt `dtc_website/index.html` from `dtc_database.json`, successfully updating the site to contain all 1,258 entries.
 * **AID Mappings & Profiles**: Mapped Table 1 (`0xa91c`) and Table 2 (`0xae80`) bases, extracting the 24-point boost-to-fueling curve (AIDs 113 to 136 mapping to `0x200b3b`–`0x200b69`).
 * **Firmware Functions & Free Space**: Verified the true free space is 2,888 bytes (`0xB1B8`–`0xBCFF` absolute). Re-identified the true fueling calculator as `sub_4D38` and the analog sensor processor as `sub_59E8`. Deleted all incorrect references to date/device ID strings in the original `QUADZILLA_RE_COMPLETE.md` (since replaced by `REVERSE_ENGINEERING_REPORT.md`).
-* **TPS & IAT RAM Locations**: Located the exact RAM variables for TPS (`0x2005D7` / `0x200BC3`) and IAT (`0x200BE7`) in the memory map.
+* **Gauge RAM locations, corrected after this review.** `0x2005D7` and `0x200BC3` are the captured and published AID 8 speed bytes. Throttle uses `0x2005F0` and `0x200BC0`. Intake air temperature uses `0x2005D9` and `0x200BBF`, and `0x200BE7` is part of the AID 151 configuration response. [Truck signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) · [AID 151 startup response](INITIAL_STATE_CONFIG_REVIEW.md)
 
 ## Verification Commands Run
 

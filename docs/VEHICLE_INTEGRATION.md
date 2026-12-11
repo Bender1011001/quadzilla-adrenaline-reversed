@@ -11,7 +11,7 @@ board routing and installed behavior need their own evidence.
 
 | Truck system | What the evidence shows | What is still open |
 | --- | --- | --- |
-| Data link | The harness connects to the truck's data-link connector. The firmware uses SPI to configure an MCP2515-compatible CAN controller, request records, service two receive buffers and update a transmit buffer. The reported U2 marking supports the controller identification. The provisional 16 MHz crystal yields a configured 250 kbit/s. [CAN controller review](SPI_CAN_CONTROLLER_REVIEW.md) | Physical net routing, actual rate, which controller supplies each record, field units, and how the receiving controller uses the outgoing data. |
+| Data link | The harness connects to the truck's data-link connector. The firmware uses SPI to configure an MCP2515-compatible CAN controller, request records, service two receive buffers and update a transmit buffer. The reported U2 marking supports the controller identification. The provisional 16 MHz crystal yields a configured 250 kbit/s. Seven requested PGNs have corresponding receive comparisons, with separate speed and pedal paths. [CAN controller review](SPI_CAN_CONTROLLER_REVIEW.md) · [Signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) | Physical net routing, actual rate, which controller supplies each record, and how the receiving controller uses the outgoing data. |
 | VP44 pump | The installation guide shows a separate pump-wire tap. The image traces the maximum-stretch setting through working memory, backdown, and a conditional write to TC0's compare register. [Timer path](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice) | The connection from TC0 to the harness wire, what the pump sees electrically, and the actual relationship between the compare value and a pump pulse. |
 | MAP and analog signals | The MAP adapter connects between the factory harness and the MAP sensor. The image has an ADC path with lookup tables, offsets and moving averages. The owner reports a thermocouple amplifier and several analog ICs on the board. [ADC pipeline](ADC_PIPELINE_REVIEW.md) · [Board inventory](BOARD_V2_2_COMPONENTS.md) | Which MCU pins and ADC channels correspond to each signal, what the MAP adapter changes at the ECM input, and how the analog circuits are calibrated. |
 | Ignition and main power | The installation guide shows separate main battery and switched ignition feeds. The owner reports unwanted key-on power that stops when only the module is unplugged. The symptom persisted after a MOSFET replacement. [Quadzilla installation guide, pages 2 and 8–9](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf) | The conductive path, failed component and connection to any charging or jump-start event. These are electrical questions independent of the image audit. |
@@ -20,8 +20,38 @@ The installation guide includes instructions to disconnect the Adrenaline
 before jump-starting or connecting a battery tender. The mechanism behind the
 reported key-on symptom remains undetermined. [Quadzilla installation guide, page 2](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf#page=2)
 
+The 2000 BR/BE factory diagrams show three separate pieces of the system.
+The factory Cummins data connector reaches the ECM over K244/K246 at ECM
+pins 2 and 12. The factory ECM-to-injection-pump data link runs on K242/K240
+at ECM pins 13 and 23. The Adrenaline installation also adds a separate
+pump-wire tap. This identifies external wiring on that model year. How the
+ECM handles messages internally and how the Adrenaline timer reaches the
+pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopartruckparts.com/pdf/2000%20Wiring%20Diagram.pdf#page=100) · [Dodge pump sheet 8W-30-30](https://mopartruckparts.com/pdf/2000%20Wiring%20Diagram.pdf#page=102) · [Adrenaline installation guide](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf)
+
 ## Unexpected behavior worth tracking
 
+- **Speed and pedal position take separate paths.** The firmware drops the
+  fractional portion of CAN wheel speed and truncates the mph estimate before
+  the tire-size correction. The corrected byte feeds the speed gauge and the
+  ratio scorer. Two gated paths use the previous gauge byte before the same
+  call publishes the new one. Pedal position comes from a different message.
+  [Speed and pedal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-the-control-loop-uses)
+- **Gear, slip and converter lock are calculated gauges.** The ratio scorer
+  fits captured RPM and speed against the configured drivetrain ratios. Its
+  selected gear and fit score feed two gauges. A stateful test on the score
+  feeds the lock gauge. The fit score narrows to a byte before selecting a
+  candidate.
+  [Ratio scorer](DRIVETRAIN_SCORE_REVIEW.md)
+- **The voltage gauge follows a switched-voltage field.** The path for
+  iQuad's **ECM Voltage** aligns with J1939's key-switch potential field.
+  This identifies the source of the gauge. The key-on backfeed reported
+  on the board remains an electrical question.
+  [Electrical power message](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-comes-in)
+- **The CAN timing word can revert to the received value.** The control
+  routine first writes a calculated word. A later latch-gated path can
+  replace it with the received word before the CAN output routine reads it.
+  The separate timer write follows its own gates.
+  [CAN output and store order](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-goes-back-toward-the-truck)
 - **Settings, computed values and pump output are different measurements.**
   AID 85 clamps the requested value in the handler. The control routine later
   applies a stretch calculation and backdown. Its optional clamp requires

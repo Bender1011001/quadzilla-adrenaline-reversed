@@ -32,12 +32,13 @@ are in the artifact. Startup's initialized-RAM template sets the two selector
 bytes to 0 and 4, followed by binary32 `95.6` at `0x2006E8`. The AID 226
 write case at `0x66AC` accepts a new first selector only below 3, a second
 only below 5, and a word-derived binary32 circumference only when its
-comparison against 1 passes. This establishes bounds on that write path;
-other possible RAM writers are not excluded.
+binary64 comparison exceeds the constant with bit pattern 1, the smallest
+positive binary64 subnormal. For the unsigned word divided by ten, that
+means any positive input word passes. This establishes bounds on the
+identified handler. [AID 226 handler](REMAINING_AID_UPDATE_REVIEW.md)
 The [profile reference](AID_REFERENCE.md) lists 95.7–120.9 inches for AID
-226, whereas the image's initialized value is 95.6. The inspected firmware
-case checks the derived value against 1 and shows no corresponding 120.9
-upper bound. This is a profile/firmware discrepancy, not a device measurement.
+226. The image initializes 95.6 and this handler has no corresponding
+120.9 upper bound.
 
 The executed instruction sequence multiplies a row ratio, selected coefficient,
 R1's low byte and binary32 `1056.0`. It divides the product of R0 and the
@@ -50,13 +51,14 @@ candidate = int(abs(100 * ((R0 * circumference)
               / (R1_low_byte * row_ratio * selected_coefficient * 1056) - 1)))
 ```
 
-The coefficients resemble transmission and axle ratios, while 1056 is the
-inches-per-minute conversion for one mile per hour. That suggests a gear ratio
-fit calculation, but the present evidence does **not** establish the physical
-unit or source of `0x2005D7`. Earlier repository notes call it a TPS input.
-Tracing its upstream producer is required before calling this a vehicle-speed
-or throttle-dependent output. The case label “Drive Train Info” for AID 226
-also does not itself establish the byte semantics.
+The coefficients are consistent with transmission and axle ratios, and 1056
+converts miles per hour to inches per minute. The source trace identifies
+R0 as the same captured RPM that feeds AID 78 and R1 as the same corrected
+vehicle speed that feeds AID 8. The return byte feeds AID 40 **Transmission
+Slip**, the selected code feeds AID 32 **Current Gear**, and a stateful
+threshold helper feeds AID 39 **Torque Converter Lock**. The calculations establish what
+the gauges report. Installed drivetrain accuracy remains unmeasured.
+[Truck signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-the-control-loop-uses)
 
 ## Confirmed byte truncation in the offline path
 
@@ -71,9 +73,9 @@ R1=5, the original-byte emulator records full candidate integers
 The routine therefore returns **0** and selects code 3, even though none of
 the full scores is zero. A second sample, R0=500 and R1=1, records full
 scores 420, 779, 1175 and 1747; the 779 score becomes byte 11 and wins.
-These demonstrate an actual truncation in the callable firmware routine.
-Whether these inputs arise on a vehicle, or whether the returned score affects
-an output, remains unverified.
+These demonstrate truncation in the callable routine and the source trace
+connects the score to the iQuad responses. Installed combinations of
+RPM and vehicle speed remain unmeasured.
 
 The arithmetic inherits the [software floating point review's](SOFT_FLOAT_REVIEW.md)
 exceptional-value limitations. This review probes a small set of finite inputs

@@ -61,6 +61,17 @@ control calls demonstrate retained `0x200BC2/BC3` dependencies. NaN source
 paths, numeric status effects, physical units and global writer bounds remain
 open, along with the other unexercised main-control branches.
 
+The [truck signal review](CAPTURE_SIGNAL_FLOW_REVIEW.md) links seven request
+PGNs to receive comparisons, inventories the other two RXB1 matches and
+three RXB0 stores, and joins 12 response AIDs to capture evidence. In 24
+composed original-byte cases, CAN speed, pedal and RPM reach readback and
+the current speed reaches the ratio scorer. Two earlier consumers can read
+the retained speed response. Three other cases verify the corrected
+timing-word writer order and the latch-gated replacement. Installed
+sender, receiver, pin routing and physical behavior
+remain open. See the [truck integration notes](VEHICLE_INTEGRATION.md) for
+the 2000 factory wiring evidence.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,
@@ -356,13 +367,11 @@ closing this local queue is not completion of the full parameter goal.
 The [SPI/CAN command audit](SPI_CAN_CONTROLLER_REVIEW.md) establishes an
 MCP2515-compatible interpretation of the initialized SPI buffers and register
 sequence. It clarifies the two receive layouts and TXB2 data-only output.
-It does not itself increase instruction coverage. The subsequent
-[capture parser review](CAPTURE_PARSER_REVIEW.md) adds 692 instruction bytes
-for the complete normal-service body, while retaining 108 labeled baseline
-roles and 37 pending entries. It documents nine header matches, scalar
-formulas, retained outputs, an absent local DLC guard and a byte-narrowing
-discontinuity. Coefficient writers, downstream consumers, DMA/IRQ ordering,
-hardware topology and live acceptance remain follow-up work. The owner's
+The [capture parser review](CAPTURE_PARSER_REVIEW.md) accounts for the complete
+normal-service body. The [signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) joins
+selected inputs, consumers and outputs. Full downstream and alternate-writer
+coverage, DMA/IRQ ordering, board routing and live acceptance remain
+follow-up work. The owner's
 [V2.2 board report](BOARD_V2_2_COMPONENTS.md) is separate hardware context,
 including the provisional 16 MHz crystal and conditional 250 kbit/s calculation.
 
@@ -374,10 +383,11 @@ semantics, all writer constraints and hardware consequences remain open.
 
 The [SPI output state review](SPI_STATE_MACHINE_REVIEW.md) establishes
 state progress that discards transfer-helper results and signed remainder/quotient
-byte packing for controlled negative inputs. Outstanding questions include whether
-the scripted readiness change is possible on hardware, who owns the ENDRX
-status used by state 5, and whether negative `0x200604` values reach packing.
-These remain specific caller/scheduling follow-ups rather than asserted live defects.
+byte packing for controlled negative inputs. The reviewed calculated and
+latch-gated copy paths write nonnegative `0x200604` values. Outstanding
+questions include whether another path can supply a negative value, whether
+the scripted readiness change is possible on hardware, and which transfer
+owns the ENDRX status used by state 5.
 
 1. Correct mode/item boundaries, map relocated executable aliases, and adjudicate
    every additional entry candidate (including interrupt/vector alternate entries).

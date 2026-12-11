@@ -52,7 +52,7 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 - [Truck interfaces and unexpected behavior](VEHICLE_INTEGRATION.md) connects the firmware paths to the documented harness and records open physical questions.
 - [ADC conversion and moving averages](ADC_PIPELINE_REVIEW.md) and [capture request selection](CAPTURE_HELPER_REVIEW.md).
 - [SPI setup](SPI_SETUP_REVIEW.md), [transfer primitives](SPI_TRANSFER_REVIEW.md), [24-step initialization](SPI_INITIALIZATION_REVIEW.md), [template provenance](SPI_TEMPLATE_PROVENANCE_REVIEW.md), and [MCP2515 command mapping and conditional bit rate](SPI_CAN_CONTROLLER_REVIEW.md).
-- [Capture parser](CAPTURE_PARSER_REVIEW.md), [capture-derived percent](CAPTURE_PERCENT_CONTROL_REVIEW.md), and [SPI output states](SPI_STATE_MACHINE_REVIEW.md).
+- [Truck signal trace from CAN to control and iQuad](CAPTURE_SIGNAL_FLOW_REVIEW.md), [capture parser](CAPTURE_PARSER_REVIEW.md), [capture-derived percent](CAPTURE_PERCENT_CONTROL_REVIEW.md), and [SPI output states](SPI_STATE_MACHINE_REVIEW.md).
 
 ### Control, timing and telemetry
 

@@ -68,11 +68,14 @@ are explicit in the instruction evidence; none of these percentages should
 be read as floating-point interpolation.
 
 The helper then calls `0x47B0` with zero mode. If the latch reports ready, it
-clears byte `0x20042E`. Otherwise a guarded branch can scale R2 using curve
-slot 0 when that slot is below 100 and byte `0x20042A` is nonzero. That branch
-sets `0x20042E` and copies capture word `0x2005E8` to telemetry word
-`0x200604`. The subsequent main-loop scalar helper can overwrite the same
-telemetry word; this copy is not proof of the value ultimately transmitted.
+clears byte `0x20042E` and bypasses the copy at `0x4CC2`. If the latch
+returns zero, a guarded branch can scale R2 using curve slot 0 when that
+slot is below 100 and byte `0x20042A` is nonzero. The latch-zero paths
+converge at `0x4CC2` and copy capture word `0x2005E8` to `0x200604`,
+including when curve scaling is bypassed. The main routine has already
+stored the bounded `0x4D38` result to that word at `0x5278`. The later
+copy can therefore replace the calculated value before the CAN output
+routine reads it. [Timing-word flow](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-goes-back-toward-the-truck)
 
 Finally, if word `0x2005EC` is in the unsigned interval 701..1499 and the
 current scalar is below R2, the helper accesses a signed byte at
