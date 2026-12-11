@@ -1,0 +1,302 @@
+{
+  "format": "quadzilla-mcp2515-receive-filters-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "controller_assumptions": {
+    "scope": "MCP2515-compatible controller receives successful normal initialization writes",
+    "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf",
+    "sections": [
+      "4.2",
+      "4.4",
+      "4.5",
+      "12.4"
+    ]
+  },
+  "buffer_controls": [
+    {
+      "address": "0x60",
+      "value": 0,
+      "call_site": "0x57f8",
+      "image_source": "0x9cfc"
+    },
+    {
+      "address": "0x70",
+      "value": 0,
+      "call_site": "0x580e",
+      "image_source": "0x9cff"
+    }
+  ],
+  "masks": [
+    {
+      "buffer": 0,
+      "bytes": "ffe00000",
+      "standard_id_mask": 2047,
+      "extended_tail_mask": 0,
+      "standard_data_mask": [
+        0,
+        0
+      ],
+      "source": {
+        "address": "0x20",
+        "value": 255,
+        "call_site": "0x5824",
+        "image_source": "0x9d58"
+      }
+    },
+    {
+      "buffer": 1,
+      "bytes": "00000000",
+      "standard_id_mask": 0,
+      "extended_tail_mask": 0,
+      "standard_data_mask": [
+        0,
+        0
+      ],
+      "source": {
+        "address": "0x24",
+        "value": 0,
+        "call_site": "0x583a",
+        "image_source": "0x9d60"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "filter": 0,
+      "buffer": 0,
+      "bytes_written": "ffe0",
+      "unwritten_tail_bytes": 2,
+      "source": {
+        "address": "0x0",
+        "value": 255,
+        "call_site": "0x5850",
+        "image_source": "0x9d34"
+      },
+      "extended": false,
+      "identifier": "0x7ff"
+    },
+    {
+      "filter": 1,
+      "buffer": 0,
+      "bytes_written": "2000",
+      "unwritten_tail_bytes": 2,
+      "source": {
+        "address": "0x4",
+        "value": 32,
+        "call_site": "0x5866",
+        "image_source": "0x9d38"
+      },
+      "extended": false,
+      "identifier": "0x100"
+    },
+    {
+      "filter": 2,
+      "buffer": 1,
+      "bytes_written": "67880300",
+      "unwritten_tail_bytes": 0,
+      "source": {
+        "address": "0x8",
+        "value": 103,
+        "call_site": "0x587c",
+        "image_source": "0x9d40"
+      },
+      "extended": true,
+      "identifier": "0xcf00300"
+    },
+    {
+      "filter": 3,
+      "buffer": 1,
+      "bytes_written": "c7eaf100",
+      "unwritten_tail_bytes": 0,
+      "source": {
+        "address": "0x10",
+        "value": 199,
+        "call_site": "0x5892",
+        "image_source": "0x9d48"
+      },
+      "extended": true,
+      "identifier": "0x18fef100"
+    },
+    {
+      "filter": 4,
+      "buffer": 1,
+      "bytes_written": "c7eaee00",
+      "unwritten_tail_bytes": 0,
+      "source": {
+        "address": "0x14",
+        "value": 199,
+        "call_site": "0x58a8",
+        "image_source": "0x9d50"
+      },
+      "extended": true,
+      "identifier": "0x18feee00"
+    },
+    {
+      "filter": 5,
+      "buffer": 1,
+      "bytes_written": "ffe0",
+      "unwritten_tail_bytes": 2,
+      "source": {
+        "address": "0x18",
+        "value": 255,
+        "call_site": "0x58be",
+        "image_source": "0x9d3c"
+      },
+      "extended": false,
+      "identifier": "0x7ff"
+    }
+  ],
+  "rxb0_standard_data_identifiers": [
+    "0x7ff",
+    "0x100"
+  ],
+  "rxb0_to_rxb1_rollover_enabled": false,
+  "rxb1_software_comparisons": [
+    {
+      "identifier": "0xcf00300",
+      "compare": "0x5b02",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x18fef100",
+      "compare": "0x5b2a",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x18feee00",
+      "compare": "0x5b68",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x18fef700",
+      "compare": "0x5b8a",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x18feef00",
+      "compare": "0x5bb0",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x112",
+      "compare": "0x5bd0",
+      "format_matching_filter_numbers": [
+        5
+      ]
+    },
+    {
+      "identifier": "0x18fef500",
+      "compare": "0x5bfa",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x18fef600",
+      "compare": "0x5c12",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "identifier": "0x1a5aa5a5",
+      "compare": "0x5c52",
+      "format_matching_filter_numbers": [
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "read_rx_buffer_clears_corresponding_flag_on_cs_high": true,
+  "receive_and_explicit_clear_commands": [
+    {
+      "buffer": 0,
+      "read": {
+        "pointer": "0x200694",
+        "image_source": "0x9d7c",
+        "command_hex": "920000000000000000",
+        "decoded": {
+          "opcode": "0x92",
+          "length": 9,
+          "operation": "READ_RX_BUFFER",
+          "buffer": 0,
+          "start": "data",
+          "register_start": "0x66",
+          "response_bytes_after_opcode": 8
+        }
+      },
+      "explicit_flag_clear": {
+        "pointer": "0x20068c",
+        "image_source": "0x9d74",
+        "command_hex": "052c0100",
+        "decoded": {
+          "opcode": "0x5",
+          "length": 4,
+          "operation": "BIT_MODIFY",
+          "register": "0x2c",
+          "mask": "0x1",
+          "data": "0x0"
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "read": {
+        "pointer": "0x2006a0",
+        "image_source": "0x9d88",
+        "command_hex": "9400000000000000000000000000",
+        "decoded": {
+          "opcode": "0x94",
+          "length": 14,
+          "operation": "READ_RX_BUFFER",
+          "buffer": 1,
+          "start": "identifier",
+          "register_start": "0x71",
+          "response_bytes_after_opcode": 13
+        }
+      },
+      "explicit_flag_clear": {
+        "pointer": "0x200690",
+        "image_source": "0x9d78",
+        "command_hex": "052c0200",
+        "decoded": {
+          "opcode": "0x5",
+          "length": 4,
+          "operation": "BIT_MODIFY",
+          "register": "0x2c",
+          "mask": "0x2",
+          "data": "0x0"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "This decodes configured register values and compares normal acceptance rules.",
+    "Filter hit priority, actual buffer occupancy and incoming frame validity still affect delivery.",
+    "No hardware events, injected traffic, receiver behavior or uninitialized filter bytes are inferred."
+  ]
+}
