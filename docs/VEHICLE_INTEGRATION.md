@@ -78,6 +78,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   the real device can see that sequence depends on status ownership and
   scheduling.
   [SPI output state](SPI_STATE_MACHINE_REVIEW.md#conditional-progress-despite-a-failed-transfer-helper)
+- **A receive flag controls the transmit-side pin step.** After loading
+  the transmit descriptor, the firmware can use completion of an earlier
+  receive to clear PA9. A new receive can delay that action. The software
+  suggests PA9 is wired to the CAN controller's transmit-request pin.
+  The physical connection and timing remain open.
+  [SPI status ownership](SPI_STATUS_OWNERSHIP_REVIEW.md)
 
 The software results above come from static traces and controlled original-byte
 emulation.

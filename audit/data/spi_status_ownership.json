@@ -1,0 +1,448 @@
+{
+  "format": "quadzilla-spi-status-ownership-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "scenario": "transmit_pending",
+      "cycles": [
+        {
+          "receive_state": 2,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x20",
+              "rx_buffer": null,
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6bbe",
+              "buffer": "0x200694",
+              "count": 9
+            },
+            {
+              "event": "arm_receive",
+              "site": "0x6bc2",
+              "buffer": "0x2005c4",
+              "count": 9
+            }
+          ],
+          "clock_after": {
+            "shifts": 9,
+            "rx_completed": "0x2005c4"
+          }
+        },
+        {
+          "receive_state": 1,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x20068c",
+              "count": 4
+            }
+          ],
+          "clock_after": {
+            "shifts": 4,
+            "rx_completed": null
+          }
+        },
+        {
+          "receive_state": 0,
+          "output_state": 2,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            }
+          ]
+        },
+        {
+          "receive_state": 0,
+          "output_state": 5,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x2006c0",
+              "count": 9
+            }
+          ]
+        },
+        {
+          "receive_state": 0,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x10",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 9
+            },
+            {
+              "event": "pa9_clear",
+              "site": "0x5730",
+              "rx_buffer": "0x2005c4",
+              "endrx": true,
+              "tx_remaining": 9
+            }
+          ]
+        }
+      ],
+      "pa9_clear": {
+        "event": "pa9_clear",
+        "site": "0x5730",
+        "rx_buffer": "0x2005c4",
+        "endrx": true,
+        "tx_remaining": 9
+      }
+    },
+    {
+      "scenario": "transmit_drained",
+      "cycles": [
+        {
+          "receive_state": 2,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x20",
+              "rx_buffer": null,
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6bbe",
+              "buffer": "0x200694",
+              "count": 9
+            },
+            {
+              "event": "arm_receive",
+              "site": "0x6bc2",
+              "buffer": "0x2005c4",
+              "count": 9
+            }
+          ],
+          "clock_after": {
+            "shifts": 9,
+            "rx_completed": "0x2005c4"
+          }
+        },
+        {
+          "receive_state": 1,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x20068c",
+              "count": 4
+            }
+          ],
+          "clock_after": {
+            "shifts": 4,
+            "rx_completed": null
+          }
+        },
+        {
+          "receive_state": 0,
+          "output_state": 2,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            }
+          ]
+        },
+        {
+          "receive_state": 0,
+          "output_state": 5,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x2006c0",
+              "count": 9
+            }
+          ],
+          "clock_after": {
+            "shifts": 9,
+            "rx_completed": null
+          }
+        },
+        {
+          "receive_state": 0,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "pa9_clear",
+              "site": "0x5730",
+              "rx_buffer": "0x2005c4",
+              "endrx": true,
+              "tx_remaining": 0
+            }
+          ]
+        }
+      ],
+      "pa9_clear": {
+        "event": "pa9_clear",
+        "site": "0x5730",
+        "rx_buffer": "0x2005c4",
+        "endrx": true,
+        "tx_remaining": 0
+      }
+    },
+    {
+      "scenario": "new_rxb1",
+      "cycles": [
+        {
+          "receive_state": 2,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x20",
+              "rx_buffer": null,
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6bbe",
+              "buffer": "0x200694",
+              "count": 9
+            },
+            {
+              "event": "arm_receive",
+              "site": "0x6bc2",
+              "buffer": "0x2005c4",
+              "count": 9
+            }
+          ],
+          "clock_after": {
+            "shifts": 9,
+            "rx_completed": "0x2005c4"
+          }
+        },
+        {
+          "receive_state": 1,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x20068c",
+              "count": 4
+            }
+          ],
+          "clock_after": {
+            "shifts": 4,
+            "rx_completed": null
+          }
+        },
+        {
+          "receive_state": 0,
+          "output_state": 2,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            }
+          ]
+        },
+        {
+          "receive_state": 0,
+          "output_state": 5,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x2006c0",
+              "count": 9
+            }
+          ],
+          "clock_after": {
+            "shifts": 9,
+            "rx_completed": null
+          }
+        },
+        {
+          "receive_state": 2,
+          "output_state": 5,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x2005c4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6bbe",
+              "buffer": "0x2006a0",
+              "count": 14
+            },
+            {
+              "event": "arm_receive",
+              "site": "0x6bc2",
+              "buffer": "0x200ab4",
+              "count": 14
+            },
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x0",
+              "rx_buffer": "0x200ab4",
+              "tx_remaining": 14
+            }
+          ],
+          "clock_after": {
+            "shifts": 14,
+            "rx_completed": "0x200ab4"
+          }
+        },
+        {
+          "receive_state": 1,
+          "output_state": 1,
+          "events": [
+            {
+              "event": "status",
+              "site": "0x6b48",
+              "status": "0x30",
+              "rx_buffer": "0x200ab4",
+              "tx_remaining": 0
+            },
+            {
+              "event": "arm_transmit",
+              "site": "0x6b82",
+              "buffer": "0x200690",
+              "count": 4
+            },
+            {
+              "event": "status",
+              "site": "0x6b8c",
+              "status": "0x10",
+              "rx_buffer": "0x200ab4",
+              "tx_remaining": 4
+            },
+            {
+              "event": "pa9_clear",
+              "site": "0x5730",
+              "rx_buffer": "0x200ab4",
+              "endrx": true,
+              "tx_remaining": 4
+            }
+          ]
+        }
+      ],
+      "pa9_clear": {
+        "event": "pa9_clear",
+        "site": "0x5730",
+        "rx_buffer": "0x200ab4",
+        "endrx": true,
+        "tx_remaining": 4
+      }
+    }
+  ],
+  "receive_counter_context": {
+    "source": "audit/data/peripheral_store_context.json",
+    "store": "0x6bc2",
+    "ordinary_address": "0xfffe0104",
+    "known_direct_calls": [
+      "0x57cc",
+      "0x5a7c"
+    ],
+    "condition": "SPI base+0x10 bit 5 and PIO_PDSR bit 11 both set; initialized word[0x2005E0] preserved."
+  },
+  "limits": [
+    "Original CPU instructions with a two-counter SPI status model",
+    "Explicit count progress and completed receive buffers between cycles",
+    "No serializer, SPI/CAN hardware, interrupts, or elapsed-time model",
+    "Output ordering is conditional on the model schedule and supplied pin levels"
+  ]
+}
