@@ -56,7 +56,7 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### Control, timing and telemetry
 
-- [Main control routine](MAIN_CONTROL_STRUCTURE_REVIEW.md), [power-level selector](CONTROL_SELECTOR_REVIEW.md), [control helpers](CONTROL_HELPER_REVIEW.md), [input gate](INPUT_GATE_STATE_REVIEW.md), [backdown and stretch](BACKDOWN_STRETCH_REVIEW.md), and [ratio scorer](DRIVETRAIN_SCORE_REVIEW.md).
+- [Main control routine](MAIN_CONTROL_STRUCTURE_REVIEW.md), [power-level selector](CONTROL_SELECTOR_REVIEW.md), [control helpers](CONTROL_HELPER_REVIEW.md), [warmup settings and retained state](WARMUP_CONTROL_REVIEW.md), [input gate](INPUT_GATE_STATE_REVIEW.md), [backdown and stretch](BACKDOWN_STRETCH_REVIEW.md), and [ratio scorer](DRIVETRAIN_SCORE_REVIEW.md).
 - [Integer runtime](INTEGER_ARITHMETIC_REVIEW.md), [software floating point](SOFT_FLOAT_REVIEW.md), [capture scalar](CAPTURE_SCALAR_REVIEW.md), [table index bounds](CAPTURE_TABLE_BOUNDS_REVIEW.md), and [scalar telemetry](SCALAR_TELEMETRY_REVIEW.md).
 - [Integrated scalar and control tests](CONTROL_SCALAR_INTEGRATION_REVIEW.md), [response arithmetic](CONTROL_RESPONSE_ARITHMETIC_REVIEW.md), [full response runs](FULL_CONTROL_RESPONSE_REVIEW.md), and [timing-knot settings through readback](KNOT_UPDATE_CONSUMER_REVIEW.md).
 - [Idle control](IDLE_CONTROL_INTEGRATION_REVIEW.md), [retained state](CONTROL_RETENTION_BRANCH_REVIEW.md), [control reinitialization](CONTROL_REINITIALIZATION_REVIEW.md), and [axis and timer clamps](CONTROL_AXIS_CLAMP_REVIEW.md).
