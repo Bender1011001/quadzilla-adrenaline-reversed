@@ -87,8 +87,12 @@ the 2000 factory wiring evidence.
 The [timer pin review](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) resolves the MCU
 side of the stretch waveform. It identifies the PA0 and PA15 hardware
 outputs, the PA30 software trigger path, and the timing implied by the
-timer registers under two provisional oscillator values. The board and
-harness routes, actual IRQ timing and measured pulse widths remain open.
+timer registers under two provisional oscillator values. The
+[rearm replay](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#how-the-trigger-is-rearmed)
+runs the original PIO, TC0 and TC2 wrappers with supplied timer events.
+Under those conditions TC0 completion starts the rearm counter, and
+TC2 re-enables source 2 on the seventh callback. The board and harness
+routes, real IRQ timing and pulse widths remain open.
 
 The [vehicle sensor review](VEHICLE_SENSOR_SOURCES_REVIEW.md) links four
 analog channels to gauge responses, connects AD4 to EGT backdown, and
