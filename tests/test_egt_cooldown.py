@@ -16,6 +16,7 @@ class EgtCooldown(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = json.loads((ROOT / "audit/data/egt_cooldown.json").read_bytes())
+        cls.offset_report = json.loads((ROOT / "audit/data/egt_offset_cooldown.json").read_bytes())
 
     def test_expiry_order_and_pa24_commands(self):
         late, early = [case["steps"] for case in self.report["cases"]]
@@ -34,10 +35,23 @@ class EgtCooldown(unittest.TestCase):
         self.assertEqual(early[-1]["after"]["short_expired"], 0)
         self.assertEqual([w["command"] for w in early[-1]["pa24_commands"]], ["set"])
 
+    def test_hidden_offset_changes_the_output_at_the_same_adc_code(self):
+        base, changed = self.offset_report["cases"]
+        self.assertEqual((base["aid_10_offset"], changed["aid_10_offset"]), (0, 20))
+        self.assertEqual((base["cold_sample"], changed["cold_sample"]), (32, 52))
+        for case, average, active, commands in ((base, 351, 1, ["set", "clear"]), (changed, 352, 0, ["set"])):
+            cold, decision, timer, end = case["steps"][-4:]
+            self.assertEqual((cold["before"]["egt_average"], cold["ready_ad4_code"]), (362, 0))
+            self.assertEqual((decision["before"]["egt_average"], decision["after"]["short_active"]), (average, active))
+            self.assertEqual((timer["callbacks"], timer["after"]["short_expired"]), (4002, active))
+            self.assertEqual([w["command"] for w in end["pa24_commands"]], commands)
+
     def test_exact_image_replay(self):
         path = Path(os.environ.get("QUADZILLA_AUDIT_IMAGE", ROOT / "firmware_v2.8.4HF.bin"))
         if not path.is_file():
             self.skipTest("Supply the original image through QUADZILLA_AUDIT_IMAGE.")
         if importlib.util.find_spec("unicorn") is None:
             self.skipTest("Install Unicorn 2.1.4 for the original-byte replay.")
-        self.assertEqual(audit(path.read_bytes()), self.report)
+        raw = path.read_bytes()
+        self.assertEqual(audit(raw), self.report)
+        self.assertEqual(audit(raw, offset_setting=True), self.offset_report)

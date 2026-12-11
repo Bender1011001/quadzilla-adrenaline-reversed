@@ -52,6 +52,27 @@ effects and readback behavior under those conditions. Sensor calibration,
 installed flash contents and other response writers need separate evidence.
 [Original receive and readback evidence](../audit/data/hidden_setting_readbacks.json) · [Startup mirror](INITIAL_STATE_CONFIG_REVIEW.md)
 
+## Where the firmware uses these values
+
+The ADC reads AID 10's working byte on each AD4 conversion. In a separate
+replay, changing only that setting moved the filtered average from equal
+to the EGT cooldown target to one count above it. The firmware cleared
+PA24 in the first run and kept it commanded on in the second. AID 64's
+working byte has an update comparison and a startup mirror reader. Its
+demonstrated downstream effect comes from the handler clearing the two
+accumulators, which the AID 181 calculation reads. [Cooldown replay](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown)
+
+For AIDs 80, 82 and 151, the identified working-field reads compare the old
+and new values during the update or copy the value into startup readback.
+The same analysis finds the boost and EGT backdown reads from neighboring
+AIDs 81 and 150. It checks 1,038 Thumb data-read sites and resolves seven
+additional matching reads using the ordinary AID dispatcher frame. The
+broad pass still leaves 150 address contexts unresolved, includes only
+literal loads in ARM, and records two direct calls to the byte-copy helper.
+Their recorded sources are the startup image data and the off-image saved
+block. Further consumers of AIDs 80, 82 and 151 remain unconfirmed.
+[Reader evidence](../audit/data/hidden_setting_readers.json) · [Backdown](BACKDOWN_STRETCH_REVIEW.md#two-backdown-candidates-at-0x499c)
+
 ## Check the evidence offline
 
 The Android package reports `com.quadzillapower.iQuad`, version name `2.1.0`, version code `80`. The inspected APK has SHA-256 `aaa74676736ed016e3f698893b7cfa926b247ae2070a6eab4d57e9d03b6da54a`. Firmware evidence uses the separate V2.8.4HF image identified on the [start page](../README.md).
@@ -64,6 +85,7 @@ apktool d -r iquad-2.1.0.apk -o iquad-2.1.0-decoded
 python tools/aid_lookup.py 10
 python tools/aid_lookup.py 85 --json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_hidden_setting_readbacks.py firmware_v2.8.4HF.bin --output audit/data/hidden_setting_readbacks.json --json
+python audit/tools/audit_capture_field_readers.py firmware_v2.8.4HF.bin --hidden-settings --output audit/data/hidden_setting_readers.json --json
 ```
 
 The APK was inspected statically. The firmware handler evidence comes from instruction traces and controlled original-byte execution. No tune was imported, sent or applied during this review. Other iQuad versions and physical delivery remain unverified.

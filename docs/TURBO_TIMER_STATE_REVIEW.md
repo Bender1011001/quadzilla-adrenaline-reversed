@@ -65,6 +65,26 @@ fresh Binary Ninja decode and the byte-verified IDA export. The experiment
 does not measure EGT response, ignition voltage or elapsed hold time.
 [Original-byte replay](../audit/data/egt_cooldown.json) · [ADC gate timing](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
 
+## When the unlisted AD4 offset changes cooldown
+
+AID 10 changes the byte added to the AD4 lookup result. Two original-byte
+runs use the same AID 152 EGT target of 351, captured RPM of 800, 32-sample
+starting history of 362, and next AD4 code of zero. Only the AID 10 update
+differs. The original ADC calculation gives a cold sample of 32 with offset
+zero and 52 with offset 20. Integer averaging then gives 351 and 352.
+
+| AID 10 offset | Stored EGT average | Short timer and PA24 after 4,002 supplied TC2 callbacks |
+| ---: | ---: | --- |
+| 0 | 351 | Equality enables the short timer. The callback records expiry. The next foreground iteration commands PA24 set then clear and enters state 3. |
+| 20 | 352 | Above-target EGT leaves the short timer inactive. The next foreground iteration commands PA24 set and remains in state 2. |
+
+The reviewed iQuad app excludes AID 10 from normal tune activation. The
+experiment supplies its completed update in emulated memory and uses the
+same ADC inputs and callback schedule in both cases. The table describes
+MCU register commands. Physical output voltage, elapsed time and any
+connection to the V2.2 board's reported fault remain open.
+[Offset replay](../audit/data/egt_offset_cooldown.json) · [Tune import](TUNE_FILE_IMPORT_REVIEW.md)
+
 ## Relation to the key-on symptom
 
 An intended cooldown command exists in the image. Its MCU output sequence
@@ -82,6 +102,7 @@ whether its PA24 output is involved.
 ```sh
 uv run --with unicorn==2.1.4 python audit/tools/emulate_turbo_timer_state.py firmware_v2.8.4HF.bin --output audit/data/turbo_timer_state.json --json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_egt_cooldown.py firmware_v2.8.4HF.bin --output audit/data/egt_cooldown.json --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_egt_cooldown.py firmware_v2.8.4HF.bin --offset-setting --output audit/data/egt_offset_cooldown.json --json
 ```
 
 The [replay](../audit/data/turbo_timer_state.json) records four entry cases,

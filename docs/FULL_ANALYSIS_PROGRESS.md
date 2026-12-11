@@ -483,6 +483,13 @@ join complete original receive and response-reader paths. AIDs 10, 64, 80,
 82 and 151 change their working fields while their own response bytes retain
 startup values in the supplied schedule. AD4 averaging and the ratio response
 confirm a downstream effect for AIDs 10 and 64.
+The [working-field reader audit](TUNE_FILE_IMPORT_REVIEW.md#where-the-firmware-uses-these-values)
+adds seven matching reads from the ordinary dispatcher context and finds
+the known control reads for the neighboring boost and EGT defuel settings.
+Additional control consumers of AIDs 80, 82 and 151 remain open. A pair of
+[offset-to-cooldown replays](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown)
+connects AID 10 through AD4 and the short timer to different PA24 commands
+with identical supplied sensor and timer inputs.
 
 ## Outstanding requirements
 

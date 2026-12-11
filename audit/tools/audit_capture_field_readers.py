@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bind nearby vehicle capture bytes to supported firmware reader contexts."""
+"""Trace readers of selected vehicle capture or working setting fields."""
 import argparse
 from collections import Counter
 import hashlib
@@ -7,7 +7,8 @@ import json
 from pathlib import Path
 
 from audit_callback_store_contracts import POINTERS, add, analyze
-from audit_execution_discovery import accepted_instructions
+from audit_execution_discovery import accepted_instructions, direct_transfer
+from audit_dispatcher_store_context import FRAME_TARGETS
 from audit_remaining_literals import literal_target
 from audit_store_context_coverage import audit as store_coverage
 from emulate_integer_runtime import SHA
@@ -17,6 +18,14 @@ BASE = 0x4000
 CAPTURE_POINTERS = range(0x2005C4, 0x2005DD)
 FIELDS = {0x2005D9: "intake temperature comparison control", 0x2005DA: "incoming engine-load byte",
           0x2005DB: "boost comparison control", 0x2005DC: "constant from ambient-message header"}
+HIDDEN_FIELDS = {0x200AFF: "AID 10 ADC offset", 0x2006F6: "AID 64 working byte",
+                 0x2006D1: "AID 80 first byte", 0x2006D2: "AID 80 second byte",
+                 0x2006D5: "AID 82 first byte", 0x2006D6: "AID 82 second byte",
+                 0x2006DA: "AID 151 first byte", 0x2006DC: "AID 151 halfword low byte",
+                 0x2006DD: "AID 151 halfword high byte",
+                 0x2006D3: "AID 81 boost defuel first byte", 0x2006D4: "AID 81 boost defuel second byte",
+                 0x2006D7: "AID 150 EGT defuel enable", 0x2006D8: "AID 150 target low byte",
+                 0x2006D9: "AID 150 target high byte"}
 
 
 def thumb_read(op):
@@ -39,7 +48,21 @@ def thumb_read(op):
     return None
 
 
-def audit(raw, root=ROOT):
+def dispatcher_reader_context(raw, load, thumb, dispatches, register_queries):
+    evidence = load("audit/data/dispatcher_store_context.json")
+    instructions = {at: row for at, row in thumb.items() if 0x601C <= at < 0x6A48}
+    registers = {at: query for at, query in register_queries.items() if at in instructions}
+    account = analyze(raw, instructions, 0x601C, {}, computed_targets={0x608A: dispatches[0x608A]},
+                      frame_transfer_targets=tuple(int(at, 0) for at in evidence["frame_transfer_targets"]),
+                      callee_contracts={int(at, 0): contract for at, contract in evidence["callee_contract_assumptions"].items()},
+                      finite_joins=True, inspect_registers=registers)
+    if (account["unsupported_starts"] or account["reachable_starts"] != len(instructions)
+            or len(instructions) != evidence["selected_starts"]):
+        raise ValueError("reconcile the ordinary AID dispatcher frame context")
+    return account["registers_before"], len(instructions)
+
+
+def audit(raw, root=ROOT, *, hidden_settings=False):
     if len(raw) != 32000 or hashlib.sha256(raw).hexdigest() != SHA:
         raise ValueError("use the exact 32,000-byte V2.8.4HF application image")
 
@@ -67,10 +90,16 @@ def audit(raw, root=ROOT):
     reads = {at: form for at in thumb if (form := thumb_read(scalar(at, 2))) is not None}
     register_queries = {at: [base] if reg is None else [base, reg] for at, (base, _, reg, _, _) in reads.items()}
     analyzed = analyze(raw, thumb, first, POINTERS, others, allow_external_edges=True, computed_targets=dispatches,
-                       frame_transfer_targets=(0x6042, 0x6048, 0x604C, 0x604E),
+                      frame_transfer_targets=FRAME_TARGETS,
                        finite_joins=True, inspect_registers=register_queries)
+    fields = HIDDEN_FIELDS if hidden_settings else FIELDS
     by_field = {a: {"address": hex(a), "role": role, "known_read_sites": [],
-                    "scoped_store_sites": [], "exact_aid_pointers": []} for a, role in FIELDS.items()}
+                    "scoped_store_sites": [], "exact_aid_pointers": []} for a, role in fields.items()}
+    scoped = {}
+    if hidden_settings:
+        scoped, dispatcher_starts = dispatcher_reader_context(raw, load, thumb, dispatches, register_queries)
+        for output in by_field.values():
+            output["additional_ordinary_dispatcher_reads"] = []
     counts = Counter()
     still_unknown = []
     for at, (base, immediate, reg, width, kind) in reads.items():
@@ -88,6 +117,14 @@ def audit(raw, root=ROOT):
         else:
             counts["unresolved"] += 1
             still_unknown.append({"site": hex(at), "form": kind})
+            if at in scoped:
+                state = scoped[at]
+                local_address = add(state[base], immediate if reg is None else state[reg])
+                if isinstance(local_address, int):
+                    for target, output in by_field.items():
+                        if local_address <= target < local_address + width:
+                            output["additional_ordinary_dispatcher_reads"].append(
+                                {"site": hex(at), "address": hex(local_address), "width": width})
             continue
         for target, output in by_field.items():
             overlap = [hex(a) for a in starts if a <= target < a + width]
@@ -102,40 +139,55 @@ def audit(raw, root=ROOT):
                                         for r in aid_rows if r["pointer_slot_in_bounds"]
                                         for table in ("staging_pointer", "response_pointer") if int(r[table], 0) == target]
 
-    literal_count, capture_literals = 0, []
+    literal_count, matching_literals = 0, []
+    pointers = fields if hidden_settings else CAPTURE_POINTERS
     for at, (isa, _, _) in all_instructions.items():
         target = literal_target(at, isa, scalar(at, 2 if isa == "thumb" else 4))
         if target is not None and BASE <= target <= 0xBCFC:
             literal_count += 1
             value = scalar(target, 4)
-            if value in CAPTURE_POINTERS:
-                capture_literals.append({"site": hex(at), "source": hex(target), "value": hex(value)})
+            if value in pointers:
+                matching_literals.append({"site": hex(at), "source": hex(target), "value": hex(value)})
     if analyzed["unsupported_starts"] or analyzed["reachable_starts"] != len(thumb):
         raise ValueError("reconcile new Thumb flow obligations before interpreting the read counts")
-    return {"format": "quadzilla-capture-field-readers-v1", "raw_sha256": SHA,
+    report = {"format": "quadzilla-capture-field-readers-v1", "raw_sha256": SHA,
             "accepted_source_starts": len(all_instructions), "thumb_starts": len(thumb), "thumb_roots": len(roots),
             "modeled_thumb_data_reads": sum(counts.values()), "thumb_read_counts": dict(counts),
-            "decoded_pc_relative_word_loads": literal_count, "loaded_capture_literals": capture_literals,
+            "decoded_pc_relative_word_loads": literal_count,
+            "loaded_field_literals" if hidden_settings else "loaded_capture_literals": matching_literals,
             "fields": list(by_field.values()), "unresolved_thumb_reads": still_unknown,
             "limits": ["The Thumb address pass merges entry-local paths and uses known register and frame contracts.",
                        "Unresolved pointer-derived reads stay open. The ARM pass here only inventories PC-relative word loads.",
                        "Exact AID pointer matches do not exclude neighboring targets, DMA, context changes or memory remap."]}
+    if hidden_settings:
+        report.update(format="quadzilla-hidden-setting-readers-v1", ordinary_dispatcher_starts=dispatcher_starts)
+        calls = []
+        for at, (isa, width, _) in sorted(all_instructions.items()):
+            edge = direct_transfer(at, isa, raw[at - BASE:at - BASE + width])
+            if edge and edge[1] == 0x8530:
+                calls.append({"site": hex(at), "transfer": edge[0]})
+        report["byte_copy_direct_calls"] = calls
+        report["limits"].append("Additional dispatcher reads use the recorded 0x601C parent frame and callee contracts only.")
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--hidden-settings", action="store_true", help="trace unlisted settings and neighboring defuel fields")
     parser.add_argument("--json", action="store_true", help="print a compact result as JSON")
     args = parser.parse_args()
     try:
-        report = audit(args.image.read_bytes())
+        report = audit(args.image.read_bytes(), hidden_settings=args.hidden_settings)
         args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError, KeyError) as error:
-        parser.exit(1, f"Capture field readers: {error}. Check the exact image and committed evidence.\n")
+        parser.exit(1, f"Field readers: {error}. Check the exact image and committed evidence.\n")
     summary = {"modeled_thumb_data_reads": report["modeled_thumb_data_reads"], "counts": report["thumb_read_counts"],
                "known_reads_by_field": {f["address"]: len(f["known_read_sites"]) for f in report["fields"]},
                "output": str(args.output)}
+    if args.hidden_settings:
+        summary["additional_dispatcher_reads"] = sum(len(f["additional_ordinary_dispatcher_reads"]) for f in report["fields"])
     print(json.dumps(summary) if args.json else f"Checked {summary['modeled_thumb_data_reads']} Thumb data reads. Evidence: {args.output}")
 
 
