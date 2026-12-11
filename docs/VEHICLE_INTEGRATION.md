@@ -56,6 +56,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   The reviewed iQuad app uses the on icon for any nonzero lock value it
   receives. Whether that transient reaches the display is unmeasured.
   [Circumference update](DRIVETRAIN_SCORE_REVIEW.md#what-changes-first-after-a-tire-circumference-update)
+- **The high-idle setting can change a word staged for truck CAN.**
+  With the setting enabled and a supplied delay expiry, the replay added
+  410 to the captured base word and staged the result in D0–D1 of the
+  configured `0x100` frame. A later nonzero pedal capture cleared the high-idle
+  state. Whether the truck receives or acts on that value remains unverified.
+  [High-idle timer and CAN staging](INPUT_GATE_STATE_REVIEW.md#from-the-delay-setting-to-staged-can-data)
 - **The voltage gauge follows a switched-voltage field.** The path for
   iQuad's **ECM Voltage** aligns with J1939's key-switch potential field.
   This identifies the source of the gauge. The key-on backfeed reported

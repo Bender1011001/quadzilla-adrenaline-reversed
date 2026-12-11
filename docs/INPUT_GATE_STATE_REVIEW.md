@@ -66,6 +66,38 @@ connects the AID working values, delayed completion, state transition, and
 fresh accumulator input. It does not establish all competing flag writers,
 interrupt interleavings, physical delay units, or live output behavior.
 
+## From the delay setting to staged CAN data
+
+The original-byte comparison runs startup and supplies the same complete
+AID 153 duration of one second in two serial records, one enabled and one
+disabled. Ordinary completed RXB0 data yields captured RPM 800 and base
+word 1,800. Pedal and corrected speed are zero. The enabled path stores
+counter limit 10,000 and moves to state 1 with the active byte still clear.
+The disabled comparison stays in state 0.
+
+The host supplies TC2 interrupts through the original ARM wrapper.
+Callback 10,001 leaves the event clear. Callback 10,002 stores it at
+`0x6E8A` because the prior count now exceeds 10,000. The next foreground
+cycle enters state 3, sets the fresh flag and still returns inactive.
+The following cycle consumes the fresh flag, calculates a delta of 400
+from the captured RPM, and adds the signed quotient 10. The resulting
+accumulator is 410, and the caller adds it to the captured base word.
+
+| Enabled path after the second RPM record | Observed value |
+| --- | --- |
+| Computed word at `0x200600` | 2,210 |
+| Data staged for MCP2515 TXB2, configured CAN ID `0x100` | D0–D1 are `A2 08`, the little-endian encoding of 2,210 |
+| After a new capture supplies nonzero pedal | State and active byte clear, and the foreground word returns to 1,800 |
+
+The disabled replay keeps the foreground word at 1,800 and does not
+stage TXB2 under this schedule. The host supplies pin and buffer status.
+Actual CAN transmission, ECU interpretation, engine speed and elapsed
+delay require separate evidence. A fresh Binary Ninja decode accounts for
+119 starts in the gate, timer boundary and accumulator caller slices.
+The IDA export matches the byte spans, including two constant-load pairs
+represented as single IDA items.
+[Original replay](../audit/data/high_idle_timer.json) · [SPI packing](SPI_STATE_MACHINE_REVIEW.md#exact-payload-bytes-and-signed-arithmetic) · [Timing derivation](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#what-the-compare-value-means)
+
 ## Verification and reproduction
 
 The main sweep covers all 256 initial state bytes with both enable/mode
@@ -81,6 +113,7 @@ ARM7TDMI timing or interrupt simulation.
 ```sh
 PYTHONPATH=<Binary Ninja Python path> python audit/tools/decode_image_ranges.py firmware_v2.8.4HF.bin --ranges 0x4818:0x48c4:thumb2 --output audit/data/input_gate_binaryninja.json
 python audit/tools/emulate_input_gate.py firmware_v2.8.4HF.bin --output audit/data/input_gate_emulation.json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_high_idle_timer.py firmware_v2.8.4HF.bin --output audit/data/high_idle_timer.json --json
 python audit/tools/build_image_ledger.py firmware_v2.8.4HF.bin
 ```
 

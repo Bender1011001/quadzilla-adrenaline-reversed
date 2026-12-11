@@ -294,6 +294,12 @@ state-transition delay before fresh consumption, accumulator model agreement
 and actual caller saturation. The three-suite union reaches 520/574 main
 starts. Supplied events do not establish interrupt timing or live admission;
 setup, other branches and global writer bounds remain open.
+The [high-idle end-to-end replay](INPUT_GATE_STATE_REVIEW.md#from-the-delay-setting-to-staged-can-data)
+compares enabled and disabled ordinary AID 153 updates with completed
+RPM and pedal records. The original TC2 IRQ expires at callback 10,002
+from reset for the supplied one-second setting. Foreground activation
+lags the transition by one cycle, and the enabled path stages the resulting
+word in TXB2. CAN delivery and engine behavior remain open.
 
 The [retained-sample and timer-branch review](CONTROL_RETENTION_BRANCH_REVIEW.md)
 adds 120 complete original control calls, checking both sample-equality gates,
