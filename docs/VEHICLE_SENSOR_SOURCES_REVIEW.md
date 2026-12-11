@@ -34,7 +34,7 @@ connection to AD4 still need board evidence.
 
 When channel 3 is ready, the ADC routine sets `0x200AFE` to 0 below ADC
 code 676 and to 1 at or above 676. On this MCU, AD3 shares the PA20
-pad, pin 15. That byte selects the AD5 lookup page and controls the
+pad, pin 16. That byte selects the AD5 lookup page and controls the
 oil-pressure response path at `0x5564..0x557E`. Page 0 directly publishes
 the captured oil-pressure byte. Page 1 feeds the same byte through a second
 32-sample filter. The reviewed CAN boost parser also checks this byte
