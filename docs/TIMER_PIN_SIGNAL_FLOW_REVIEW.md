@@ -55,6 +55,40 @@ RC `0x963` (2,403 ticks), which implies a hardware compare period of
 interrupt delivery, masking and priorities.
 [Timer setup](TIMER_SETUP_REVIEW.md) · [TC2 callback](TC2_CALLBACK_REVIEW.md)
 
+## How the trigger is rearmed
+
+When the original PA30 callback starts TC0 at `0x7470`, it masks AIC
+source 2 and clears its pending flag. The later TC0 completion callback
+at `0x6C48` disables TC0 and sets the active and reset bytes for the
+separate counter at `0x200770`. TC2 consumes the reset on its next call.
+With a prior count of 6, it increments to 7 and reads back the source-2
+mask bit. It issues an enable command if the bit remains clear. The
+command is an observed CPU store; the replay models the corresponding
+AIC mask update so TC2 can finish.
+
+In the replay, the PIO and TC0 callbacks enter through the original IRQ
+wrapper. TC2 re-enables source 2 on its seventh supplied callback after
+the completion. The comparison with the same PIO trigger and eight TC2
+callbacks but no TC0 completion remains masked. With the provisional
+TC2 period, seven regularly delivered callbacks correspond to about
+0.70 ms from the completion, with unknown phase to the first callback
+and unmeasured interrupt delay.
+[Original callback chain](../audit/data/pump_trigger_rearm.json) · [Compare period](#what-the-compare-value-means)
+
+The rearm also clears byte `0x200ADD` and resets its age counter
+`0x200780`. The same TC2 call then increments that counter to 1.
+In the uninterrupted test sequence the age flag first rises on TC2 call
+1,008 after the supplied TC0 completion, 1,001 further callbacks after
+the rearm. The foreground can use this aged flag at `0x5396` to set the
+rearm-active byte after a successful TC0 compare write. That is a separate
+source of the active byte from TC0 completion. Its influence under live
+foreground and interrupt interleavings remains open.
+[TC2 counter review](TC2_CALLBACK_REVIEW.md#counter-and-flag-transitions) · [Foreground timer condition](CONTROL_RETENTION_BRANCH_REVIEW.md#optional-timer-paths)
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_pump_trigger_rearm.py firmware_v2.8.4HF.bin --output audit/data/pump_trigger_rearm.json --json
+```
+
 ## Reproduce the evidence
 
 ```sh

@@ -87,6 +87,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   branch taken on a real board and the receiving controller's behavior
   remain unverified.
   [Startup-to-CAN replay](STARTUP_SCALAR_OUTPUT_REVIEW.md)
+- **The pump-trigger input is temporarily masked during a pulse.**
+  The PA30 callback masks the input's interrupt source after starting
+  TC0. In the offline replay, the TC0 completion arms a counter and the
+  seventh subsequent TC2 callback re-enables the source. The installed
+  trigger route and time between these events remain unmeasured.
+  [Trigger rearm](TIMER_PIN_SIGNAL_FLOW_REVIEW.md#how-the-trigger-is-rearmed)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100
