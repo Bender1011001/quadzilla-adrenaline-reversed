@@ -13,7 +13,7 @@ board routing and installed behavior need their own evidence.
 | --- | --- | --- |
 | Data link | The harness connects to the truck's data-link connector. The firmware uses SPI to configure an MCP2515-compatible CAN controller, request records, service two receive buffers and update a transmit buffer. The reported U2 marking supports the controller identification. The provisional 16 MHz crystal yields a configured 250 kbit/s. Seven requested PGNs have corresponding receive comparisons, with separate speed and pedal paths. [CAN controller review](SPI_CAN_CONTROLLER_REVIEW.md) · [Signal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) | Physical net routing, actual rate, which controller supplies each record, and how the receiving controller uses the outgoing data. |
 | VP44 pump | The installation guide shows a separate pump-wire tap. The image traces the maximum-stretch setting through backdown and a conditional TC0 compare write. The firmware routes TC0 to PA0 and a second timer output to PA15. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) | Which MCU signals reach the harness, the role of the second output and what the pump sees electrically. |
-| MAP and analog signals | The MAP adapter connects between the factory harness and the MAP sensor. The image has an ADC path with lookup tables, offsets and moving averages. The owner reports a thermocouple amplifier and several analog ICs on the board. [ADC pipeline](ADC_PIPELINE_REVIEW.md) · [Board inventory](BOARD_V2_2_COMPONENTS.md) | Which MCU pins and ADC channels correspond to each signal, what the MAP adapter changes at the ECM input, and how the analog circuits are calibrated. |
+| MAP and analog signals | The MAP adapter connects between the factory harness and the MAP sensor. The image traces ADC inputs to the EGT, fuel-pressure and transmission-temperature responses and combines an ADC value with CAN boost. [Analog sources](VEHICLE_SENSOR_SOURCES_REVIEW.md) · [Board inventory](BOARD_V2_2_COMPONENTS.md) | Which board circuits connect to the ADC pins, what the MAP adapter changes at the ECM input, and how the analog circuits are calibrated. |
 | Ignition and main power | The installation guide shows separate main battery and switched ignition feeds. The owner reports unwanted key-on power that stops when only the module is unplugged. The symptom persisted after a MOSFET replacement. [Quadzilla installation guide, pages 2 and 8–9](https://www.thoroughbreddiesel.com/assets/1/pdf/quadzilla-98-02-adrenaline-install.pdf) | The conductive path, failed component and connection to any charging or jump-start event. These are electrical questions independent of the image audit. |
 
 The installation guide includes instructions to disconnect the Adrenaline
@@ -47,6 +47,10 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   This identifies the source of the gauge. The key-on backfeed reported
   on the board remains an electrical question.
   [Electrical power message](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-comes-in)
+- **One ADC input changes both boost arithmetic and oil-pressure filtering.**
+  Its threshold selects the analog boost lookup page and toggles the filter
+  for the CAN-derived oil-pressure response. The physical source of that
+  ADC input remains open. [Shared ADC flag](VEHICLE_SENSOR_SOURCES_REVIEW.md#one-adc-threshold-has-two-effects)
 - **The CAN timing word can revert to the received value.** The control
   routine first writes a calculated word. A later latch-gated path can
   replace it with the received word before the CAN output routine reads it.

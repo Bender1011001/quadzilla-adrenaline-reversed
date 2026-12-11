@@ -78,6 +78,12 @@ outputs, the PA30 software trigger path, and the timing implied by the
 timer registers under two provisional oscillator values. The board and
 harness routes, actual IRQ timing and measured pulse widths remain open.
 
+The [vehicle sensor review](VEHICLE_SENSOR_SOURCES_REVIEW.md) links four
+analog channels to gauge responses, connects AD4 to EGT backdown, and
+demonstrates why the AD3 selection byte affects both the boost lookup and
+oil-pressure filtering. Eight original cycles check those source paths with
+supplied ADC values. Sensor wiring and calibration remain open.
+
 The [knot writer/consumer review](KNOT_UPDATE_CONSUMER_REVIEW.md) composes
 306 update/control/readback sequences, including 1,224 whole control calls.
 It establishes the normal knot-handler bound, in-place scaled-word reductions,
