@@ -31,3 +31,23 @@ class CaptureFieldReaders(unittest.TestCase):
         if not path.is_file():
             self.skipTest("Supply the original image through QUADZILLA_AUDIT_IMAGE.")
         self.assertEqual(audit(path.read_bytes()), self.report)
+
+    def test_hidden_readers_include_the_ordinary_frame_compares(self):
+        report = json.loads((ROOT / "audit/data/hidden_setting_readers.json").read_bytes())
+        fields = {r["address"]: r for r in report["fields"]}
+        for address, mirror, compare in (("0x2006d1", "0x5f54", "0x6314"), ("0x2006d2", "0x5f58", "0x6326"),
+                                         ("0x2006d5", "0x5f68", "0x6360"), ("0x2006d6", "0x5f6c", "0x6372")):
+            self.assertEqual([r["site"] for r in fields[address]["known_read_sites"]], [mirror])
+            self.assertEqual(fields[address]["additional_ordinary_dispatcher_reads"],
+                             [{"site": compare, "address": address, "width": 1}])
+        self.assertIn("0x73a8", [r["site"] for r in fields["0x200aff"]["known_read_sites"]])
+        self.assertIn("0x4a04", [r["site"] for r in fields["0x2006d3"]["known_read_sites"]])
+        self.assertIn("0x49b0", [r["site"] for r in fields["0x2006d8"]["known_read_sites"]])
+        self.assertEqual(report["thumb_read_counts"], self.report["thumb_read_counts"])
+
+    def test_exact_image_hidden_setting_readers(self):
+        path = Path(os.environ.get("QUADZILLA_AUDIT_IMAGE", ROOT / "firmware_v2.8.4HF.bin"))
+        if not path.is_file():
+            self.skipTest("Supply the original image through QUADZILLA_AUDIT_IMAGE.")
+        report = json.loads((ROOT / "audit/data/hidden_setting_readers.json").read_bytes())
+        self.assertEqual(audit(path.read_bytes(), hidden_settings=True), report)

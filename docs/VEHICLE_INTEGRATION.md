@@ -76,12 +76,14 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   Its threshold selects the analog boost lookup page and toggles the filter
   for the CAN-derived oil-pressure response. The physical source of that
   ADC input remains open. [Shared ADC flag](VEHICLE_SENSOR_SOURCES_REVIEW.md#one-adc-threshold-has-two-effects)
-- **An unlisted setting can affect EGT without changing its own response.**
+- **An unlisted EGT offset can change the cooldown decision.**
   AID 10 changes the working offset applied to the AD4 sample. The new
-  offset takes effect on the next ADC pass and then moves through the
-  32-sample filter. In the replay, the EGT response changes and the AID 10
-  response still carries its startup byte.
-  [Hidden-setting readbacks](TUNE_FILE_IMPORT_REVIEW.md#working-values-and-readback-for-the-five-unlisted-ids)
+  offset takes effect on the next ADC pass and moves through the 32-sample
+  filter. At a target of 351, the same ADC code and sample history give an
+  average of 351 or 352. The firmware clears PA24 after the short timer in
+  the first case and keeps it commanded on in the second. AID 10's own
+  response can still carry its startup byte.
+  [Cooldown replay](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown) · [Hidden-setting readbacks](TUNE_FILE_IMPORT_REVIEW.md#working-values-and-readback-for-the-five-unlisted-ids)
 - **The CAN timing word can revert to the received value.** The control
   routine first writes a calculated word. A later latch-gated path can
   replace it with the received word before the CAN output routine reads it.
