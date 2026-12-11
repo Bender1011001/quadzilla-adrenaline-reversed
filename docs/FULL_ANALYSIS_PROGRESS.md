@@ -510,6 +510,11 @@ The [in-table staging reader audit](GENERIC_WRITER_FOOTPRINT_REVIEW.md#readers-o
 finds 81 overlapping Thumb byte loads, all in the AID handler body. The
 numeric status and startup Build Date share addresses in that footprint.
 The audit retains 150 unresolved Thumb address contexts globally.
+The [defuel-to-timer replay](BACKDOWN_STRETCH_REVIEW.md#from-the-defuel-settings-to-the-pump-timer)
+joins normal AIDs 81 and 150, CAN boost and AD4 averaging with the two
+backdown candidates, AID 13 and original TC0 stores. Disabling both
+working fields retains the prior backdown until the next evaluated
+control-count boundary.
 
 ## Outstanding requirements
 

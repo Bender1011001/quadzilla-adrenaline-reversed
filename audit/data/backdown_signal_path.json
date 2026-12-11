@@ -1,0 +1,355 @@
+{
+  "format": "quadzilla-backdown-signal-path-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "initial_egt_defuel_enabled": false,
+      "initial_boost_defuel_enabled": false,
+      "inputs": {
+        "egt_average": 1305,
+        "boost_word": 32,
+        "rpm": 3200,
+        "pedal": 100
+      },
+      "steps": [
+        {
+          "cycle_counter": 249,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 250,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 0
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 251,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 500,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 0
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "initial_egt_defuel_enabled": false,
+      "initial_boost_defuel_enabled": true,
+      "inputs": {
+        "egt_average": 1305,
+        "boost_word": 32,
+        "rpm": 3200,
+        "pedal": 100
+      },
+      "steps": [
+        {
+          "cycle_counter": 249,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 250,
+          "egt_candidate": 0,
+          "boost_candidate": 4,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 4
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 251,
+          "egt_candidate": 0,
+          "boost_candidate": 4,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 500,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 0
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "initial_egt_defuel_enabled": true,
+      "initial_boost_defuel_enabled": false,
+      "inputs": {
+        "egt_average": 1305,
+        "boost_word": 32,
+        "rpm": 3200,
+        "pedal": 100
+      },
+      "steps": [
+        {
+          "cycle_counter": 249,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 250,
+          "egt_candidate": 4,
+          "boost_candidate": 0,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 4
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 251,
+          "egt_candidate": 4,
+          "boost_candidate": 0,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 500,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 0
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "initial_egt_defuel_enabled": true,
+      "initial_boost_defuel_enabled": true,
+      "inputs": {
+        "egt_average": 1305,
+        "boost_word": 32,
+        "rpm": 3200,
+        "pedal": 100
+      },
+      "steps": [
+        {
+          "cycle_counter": 249,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        },
+        {
+          "cycle_counter": 250,
+          "egt_candidate": 4,
+          "boost_candidate": 4,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 4
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 251,
+          "egt_candidate": 4,
+          "boost_candidate": 4,
+          "aid_13_response": 4,
+          "applied_stretch": 400,
+          "after_backdown": 384,
+          "tc0_rc_argument": 9219,
+          "observed_stores": [
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9219
+            }
+          ]
+        },
+        {
+          "cycle_counter": 500,
+          "egt_candidate": 0,
+          "boost_candidate": 0,
+          "aid_13_response": 0,
+          "applied_stretch": 400,
+          "after_backdown": 400,
+          "tc0_rc_argument": 9603,
+          "observed_stores": [
+            {
+              "site": "0x5234",
+              "address": "0x200bcd",
+              "value": 0
+            },
+            {
+              "site": "0x6fa6",
+              "address": "0xfffa001c",
+              "value": 9603
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Original reset, complete settings, ADC/CAN captures, backdown, reader and timer-store code execute.",
+    "The host supplies completed receive data, ADC-ready state, an idle TC0 clock status and explicit counter values before two decision boundaries.",
+    "RC stores are MCU register values. Pump wiring, pulse width and effects on a truck are unmeasured."
+  ]
+}

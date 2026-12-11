@@ -145,9 +145,11 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100
-  range. The writer runs on a control-count remainder test with divisor 250.
-  The time between those updates depends on the cycle rate.
-  [Backdown evidence](BACKDOWN_STRETCH_REVIEW.md#two-backdown-candidates-at-0x499c)
+  range. With both candidates at 4%, the replay reduces the pump timer
+  request by 4%. Turning both settings off leaves the previous reduction
+  in use until the next control-count multiple of 250. Actual time and
+  pump response remain unmeasured.
+  [Defuel settings and timer replay](BACKDOWN_STRETCH_REVIEW.md#from-the-defuel-settings-to-the-pump-timer)
 - **A missed capture can retain the prior value.** Startup clears the
   capture-percent word. A successful reviewed CAN capture replaces it.
   Selected no-update cases preserved the old word through the control
