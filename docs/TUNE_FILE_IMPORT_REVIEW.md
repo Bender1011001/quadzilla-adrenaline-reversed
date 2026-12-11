@@ -47,6 +47,33 @@ or the app's fallbacks. The scope is the Android build and profile identified
 below. Individual delivery and installed values remain unverified.
 [Standard profile](../vehicles/vehicle_v2_dodge9802.json) · [Settings formatter example](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
 
+## What happens to numbers in a saved tune
+
+The editor passes the profile limits to `EditAttributeActivity`. Its save
+button checks the entered value against both bounds. Tune activation reads
+each saved string and formats it directly. In the standard V2 Dodge profile
+all 43 Custom Tuning entries select formatter 0. `QuadAttribute.loadAttributes`
+passes its numeric factor to `AVNumberFormatter`, which divides the input
+by that factor after subtracting the offset, then truncates to an integer.
+The input string parses as binary64 and the factor is stored as binary32.
+
+For AIDs 17, 59, 61 and 137–141, the profile factor is 0.1. Its binary32
+representation is slightly greater than 0.1. All **1,520 positive one-decimal
+values** across those eight declared ranges encode one raw unit below the
+displayed value. Zero encodes zero. A standalone Java check confirms the
+same result for every input. Original firmware replays confirm `0.1` for
+AID 17 encodes zero and reads back zero, while a `10.0` AID 137 timing entry
+encodes 99 and initializes a scaled working value of 1,267. The exact raw
+100 comparison produces 1,280. Those are local firmware units.
+
+The firmware also applies its own limits. Original completed-buffer cases
+accept 1,000 for **Maximum Fuel Stretch** (AID 85), whose editor minimum is
+1,200. AID 15 takes the editor's upper endpoint of 15 and stores 14. AID 111
+takes the editor's lower endpoint of zero and stores one. These observations
+describe the values held and echoed by V2.8.4HF. Actual engine timing and
+pump behavior remain unmeasured.
+[Formatter and firmware evidence](../audit/data/iquad_tune_numbers.json) · [Handler limits](REMAINING_AID_UPDATE_REVIEW.md#scalar-clamp-and-echo-contracts)
+
 ## Firmware handlers outside the normal Custom Tuning list
 
 Of the IDs absent from the standard V2 Dodge profile, AID 24 appears in older profiles as Reset Factory Defaults. The other five IDs are absent from all 14 profiles in this repository. [AID dispatch audit](../audit/data/aid_validation_dispatch.json) · [Profile reference](AID_REFERENCE.md)
@@ -117,6 +144,7 @@ python tools/aid_lookup.py 10
 python tools/aid_lookup.py 85 --json
 python tools/aid_lookup.py --app-sources --json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_hidden_setting_readbacks.py firmware_v2.8.4HF.bin --output audit/data/hidden_setting_readbacks.json --json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_iquad_tune_numbers.py firmware_v2.8.4HF.bin --output audit/data/iquad_tune_numbers.json --json
 python audit/tools/audit_capture_field_readers.py firmware_v2.8.4HF.bin --hidden-settings --output audit/data/hidden_setting_readers.json --json
 ```
 

@@ -506,6 +506,11 @@ The [app source summary](TUNE_FILE_IMPORT_REVIEW.md#where-the-other-values-come-
 accounts for the seven connection-time Settings writes, the dashboard power
 selector and the built-in default path alongside the Custom Tuning list.
 Imported tune values stay scoped to the activation list.
+The [numeric formatter review](TUNE_FILE_IMPORT_REVIEW.md#what-happens-to-numbers-in-a-saved-tune)
+checks every positive one-decimal timing value in the standard V2 Dodge
+profile against the app's numeric encoding. Eleven original firmware cases
+join the resulting values to working memory and readback, including three
+editor-versus-handler limit differences.
 The [in-table staging reader audit](GENERIC_WRITER_FOOTPRINT_REVIEW.md#readers-of-the-in-table-staging-footprint)
 finds 81 overlapping Thumb byte loads, all in the AID handler body. The
 numeric status and startup Build Date share addresses in that footprint.
