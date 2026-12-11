@@ -45,6 +45,48 @@ read into the next region. See the [boundary review](AID_TABLE_BOUNDARY_REVIEW.m
 for the complete pointer map and original-helper emulator evidence; this is not
 evidence that every in-range slot is supported or that a hardware fault occurred.
 
+## Runtime memory and peripherals
+
+The addresses used in the disassembly start at `0x4000`. The startup vector
+comparison also reads an application word at `0x104004`, consistent with the
+SAM7S flash base at `0x100000`. The low-address mapping depends on the memory
+controller's remap state. The supplied file omits page zero and the flash
+configuration source at `0x10FF00`. On the reported SAM7S64, internal SRAM
+starts at `0x200000` and holds 16 KiB. [Startup comparison](STARTUP_PERSISTENCE_REVIEW.md#page-write-helper-and-callers) · [SAM7S datasheet, §§8.6–8.7](https://jlinkzone.com/wp-content/uploads/2024/03/AT91SAM7S.pdf#page=20)
+
+The ends of the intervals below are exclusive. Individual addresses mark
+reviewed fields or bases. See the linked traces for the field widths and
+adjacent state.
+
+| SRAM address or interval | What the image does there |
+| --- | --- |
+| `0x200000..0x2008A0` | Copies 2,208 initialized bytes from image `0x96E8`. The first three regions are the scalar table (`0x200000..0x200190`), stretch data (`0x200190..0x200294`) and capture table (`0x200294..0x200424`). The vector-maintenance branch can reuse the first 128 bytes as scratch. [Startup descriptors](STARTUP_VECTOR_CLOCK_REVIEW.md#three-memory-descriptors) · [Table lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md) |
+| `0x200424`, `0x2005C4`, `0x200604` | Main-control state, vehicle capture state and CAN timing-source word respectively. The timing word has calculated and latch-gated captured writers. [Control state](CONTROL_RESPONSE_ARITHMETIC_REVIEW.md) · [Vehicle capture trace](CAPTURE_SIGNAL_FLOW_REVIEW.md) |
+| `0x2006CC..0x2006F8` | Working configuration. Startup copies 44 bytes from `0x10FF00` when its first byte is `A5`. Selected fields are also mirrored into iQuad response storage. [Configuration restore](CONFIG_CHANGE_PERSISTENCE_REVIEW.md#startup-loads-versus-recorded-flash-calls) · [Initial response mirror](INITIAL_STATE_CONFIG_REVIEW.md) |
+| `0x200718`, `0x200721..0x200725`, `0x200790` | Startup-ready flag, four ADC averaging gates and the foreground dispatcher state. [TC2 callbacks](TC2_CALLBACK_REVIEW.md) · [ADC polling](ADC_PIPELINE_REVIEW.md) · [Dispatcher](MAIN_LOOP_STATE_REVIEW.md) |
+| `0x2007C8`, `0x2007E8`, `0x2007F0..0x200810`, `0x200890` | Transport state base, completed-buffer pointer, two adjacent 16-byte receive buffers and transmit-frame buffer base. [Completed-buffer reader](RECEIVE_STATE_REVIEW.md#buffer-and-admission-path) · [Outgoing scheduler](OUTGOING_STATE_REVIEW.md) |
+| `0x2008A0..0x200C82` | Startup zero-fills 994 bytes. The ADC pending bits start at `0x2008A0`, with four rolling buffers at `0x2008B4..0x200AB4`. AID staging and response fields are interleaved with other state farther into this region. Use the per-AID pointer map for their locations. [ADC buffers](ADC_PIPELINE_REVIEW.md) · [AID pointer map](AID_TABLE_BOUNDARY_REVIEW.md) |
+| `0x200C82..0x200C84`, `0x200C84..0x200D28` | Two bytes between the zero-fill and helper-copy descriptors, then the 164-byte executable template copied from image `0xB114`. [Descriptor records](../audit/data/startup_init_emulation.json) · [Relocated helpers](STARTUP_PERSISTENCE_REVIEW.md) |
+| `0x203FA0`, `0x204000` | Initial Supervisor and IRQ stack pointers after reset setup. These are pointer values. Stack bounds and high-water marks need separate evidence. [Original reset and stack frames](ARM_EXCEPTION_FRAME_REVIEW.md) |
+
+| MCU register base | Reviewed use |
+| --- | --- |
+| `0xFFFA0000`, `0xFFFA0040`, `0xFFFA0080` | TC0, TC1 and TC2. The first two configure hardware outputs. TC2 provides the periodic callback that advances numerous software counters. [Timer setup](TIMER_SETUP_REVIEW.md) · [Pin and trigger trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md) |
+| `0xFFFC0000` | USART0 and its DMA registers. The reviewed firmware path handles iQuad frame receive, response transmission and completion flags here. [USART0 buffers](USART0_BUFFER_REVIEW.md) |
+| `0xFFFD8000` | ADC. Firmware enables, polls and converts channels 3–7. [ADC setup](ADC_INIT_VECTOR_REVIEW.md) · [Vehicle sensor paths](VEHICLE_SENSOR_SOURCES_REVIEW.md) |
+| `0xFFFE0000` | SPI and its DMA registers. They carry MCP2515 commands and staged CAN data. [SPI state](SPI_STATE_MACHINE_REVIEW.md) · [CAN-controller setup](SPI_CAN_CONTROLLER_REVIEW.md) |
+| `0xFFFFF000`, `0xFFFFF400` | AIC interrupt vectors and PIOA. The image routes timer, serial and GPIO events through the IRQ wrapper. [Vector installation](AIC_VECTOR_INSTALLATION_REVIEW.md) · [PIO setup](PIO_INTERRUPT_REVIEW.md) |
+| `0xFFFFFC00`, `0xFFFFFD00`, `0xFFFFFD40` | PMC clock control, reset controller and watchdog respectively. [Clock, watchdog and startup](STARTUP_VECTOR_CLOCK_REVIEW.md) · [Reset fallback](ARM_EXCEPTION_FRAME_REVIEW.md) |
+| `0xFFFFFF60` | Start of the three reviewed embedded-flash controller registers for mode, commands and status. [Controller interpretation](STARTUP_PERSISTENCE_REVIEW.md#flash-controller-interpretation) |
+
+The [machine-readable address ranges](../audit/data/sam7s_peripheral_map.json)
+describe the SAM7S register layout. The
+[reference inventory](../audit/data/peripheral_reference_audit.json) records the
+136 mapped references in the baseline catalog. The
+[store-context audit](PERIPHERAL_STORE_CONTEXT_REVIEW.md) tracks selected accesses
+through SRAM-held peripheral pointers. Register addresses alone do not identify
+the PCB nets or establish what the attached truck received.
+
 ## Functions
 
 The two-tool audit established a 145-entry baseline. All 145 now have reviewed
