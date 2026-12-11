@@ -58,10 +58,10 @@ external wiring and electrical levels have not been measured.
 | 5 | SPI_SR.ENDRX clear | Remain 5. |
 | 5 | SPI_SR.ENDRX set | Call selector `0x571C(2)`, writing `0x200` to PIO_CODR, then set state=1. |
 
-The state-5 path tests ENDRX even though the state-2 action programs the
-transmit helper. This is the observed predicate, without an assumption about
-how receive status is maintained elsewhere. Higher-level caller and
-peripheral interaction review must explain that relationship.
+The state-5 path tests ENDRX after state 2 programs a transmit-only
+descriptor. The [shared-status review](SPI_STATUS_OWNERSHIP_REVIEW.md)
+traces how an earlier RXB0 completion can supply this flag and how a
+new RXB1 receive can defer the PA9 action under controlled progress.
 
 ## Exact payload bytes and signed arithmetic
 
@@ -109,7 +109,7 @@ transmit registers. This reproduces the instruction-level progress rule.
 The scripted status change is explicit in the artifact. It is not a measured
 race, and the analysis does not establish that the hardware can change in
 that way during these instructions. Determining whether the transition can
-lose a transfer requires interrupt/PDC status ownership and caller scheduling
+lose a transfer requires the actual peripheral timing and caller scheduling
 evidence. The state-1 false-ready matrix cases also advance to 2 and clear
 pending without transfer writes, as specified by the code.
 

@@ -387,7 +387,11 @@ byte packing for controlled negative inputs. The reviewed calculated and
 latch-gated copy paths write nonnegative `0x200604` values. Outstanding
 questions include whether another path can supply a negative value, whether
 the scripted readiness change is possible on hardware, and which transfer
-owns the ENDRX status used by state 5.
+is active when state 5 runs on hardware. The [SPI status review](SPI_STATUS_OWNERSHIP_REVIEW.md)
+identifies the ordinary receive-counter writer and demonstrates in three
+controlled schedules that an earlier RXB0 or newer RXB1 completion can
+satisfy the state-5 check. The physical ordering of chip select, PA9 and
+CAN transmission remains open.
 
 1. Correct mode/item boundaries, map relocated executable aliases, and adjudicate
    every additional entry candidate (including interrupt/vector alternate entries).

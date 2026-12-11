@@ -95,11 +95,12 @@ the store order and final timing word under controlled warmup and curve
 states. [Capture scalar](CAPTURE_SCALAR_REVIEW.md) · [Timing writer cases](../audit/data/capture_signal_readback.json) · [TC0 path](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice)
 
 The MCP2515 configuration enables TX2RTS request mode and the transmit-buffer
-interrupt. The transmit routine lowers PA9 after receive completion for
-the SPI transaction. That agrees with a possible PA9-to-TX2RTS path, since
+interrupt. The transmit routine lowers PA9 when it sees the shared SPI
+receive-end flag, which can still reflect an earlier capture. That agrees
+with a possible PA9-to-TX2RTS path, since
 the MCP2515 requests transmission on a falling edge in that mode. Board
 continuity, actual transmission and any interrupt-pin routing are open.
-[MCP2515 datasheet, section 3.3](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf#page=19) · [SPI output states](SPI_STATE_MACHINE_REVIEW.md)
+[MCP2515 datasheet, section 3.3](https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf#page=19) · [Shared SPI status](SPI_STATUS_OWNERSHIP_REVIEW.md)
 
 ## Reproduce the evidence
 

@@ -30,7 +30,7 @@ the instruction range. The exact original-byte bus writes are:
 |---|---|---:|---|
 | `0x6BDC` | PMC_PCER `0xFFFFFC10` | `0x20` | Enable peripheral clock ID 5. |
 | `0x6BE2` | SPI_MR `0xFFFE0004` | `1` | Master mode. |
-| `0x6BE8` | SPI_CSR0 `0xFFFE0030` | `0x3002` | Chip-select register 0 configuration; no clock frequency inferred. |
+| `0x6BE8` | SPI_CSR0 `0xFFFE0030` | `0x3002` | Eight-bit transfers, SPCK = MCK/48. [Conditional clock calculation](SPI_STATUS_OWNERSHIP_REVIEW.md#original-code-under-controlled-transfer-progress) |
 | `0x6BEC` | SPI_CR `0xFFFE0000` | `1` | SPIEN command. |
 | `0x6BF4` | AIC_IDCR `0xFFFFF124` | `0x20` | Disable source 5 while configuring it. |
 | `0x6BF8` | AIC_SVR5 `0xFFFFF094` | `0x6B45` | Install Thumb callback at `0x6B44`. |
@@ -53,8 +53,10 @@ SPI_IDR according to the datasheet.
 The harness has plain memory at PMC, SPI and AIC addresses. It does not model
 clock gating, SPI command semantics, peripheral status, IRQ entry/exit, or an
 external transfer. Thus the writes establish firmware intent and arithmetic,
-not a functioning live SPI bus or actual interrupt rate. The receive interrupt
-path through the IRQ wrapper and any related transport use remain open.
+not a functioning live SPI bus or actual interrupt rate. The
+[shared-status review](SPI_STATUS_OWNERSHIP_REVIEW.md) traces the foreground
+receive and output interaction. The installed callback itself makes no
+peripheral writes. Full IRQ timing remains open.
 The larger timer callback at `0x6C94` is documented separately in the
 [TC2 callback review](TC2_CALLBACK_REVIEW.md).
 
