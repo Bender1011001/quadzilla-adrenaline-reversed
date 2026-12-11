@@ -67,6 +67,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   from 5 to 4 mph and changes the gear and slip replies. The module's
   acknowledgement identifies the setting and carries no accepted value.
   [App setting and firmware replay](DRIVETRAIN_SCORE_REVIEW.md#what-the-iquad-circumference-setting-actually-sends)
+- **Eight tune timing fields can encode one tenth of a degree low.**
+  iQuad 2.1.0 divides by its binary32 approximation of 0.1 and truncates
+  the result. In the replay a displayed 10.0° timing entry sends 99 tenths
+  and initializes the module's scaled value to 1,267. The exact 100-tenths
+  comparison produces 1,280. The timing on an installed engine remains unmeasured.
+  [Tune formatter and firmware values](TUNE_FILE_IMPORT_REVIEW.md#what-happens-to-numbers-in-a-saved-tune)
 - **The high-idle setting can change a word staged for truck CAN.**
   With the setting enabled and a supplied delay expiry, the replay added
   410 to the captured base word and staged the result in D0–D1 of the

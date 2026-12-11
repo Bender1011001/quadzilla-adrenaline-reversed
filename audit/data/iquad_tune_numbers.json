@@ -1,0 +1,264 @@
+{
+  "format": "quadzilla-iquad-tune-numbers-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "profile": "vehicles/vehicle_v2_dodge9802.json",
+  "custom_tuning_numeric_items": 43,
+  "tenth_scaled_fields": [
+    {
+      "aid": 17,
+      "name": "Max Load Timing Offset",
+      "positive_values_checked": 30,
+      "one_raw_unit_lower": 30
+    },
+    {
+      "aid": 59,
+      "name": "Low PSI Timing Reduct",
+      "positive_values_checked": 50,
+      "one_raw_unit_lower": 50
+    },
+    {
+      "aid": 61,
+      "name": "Light Throttle Timing Adv",
+      "positive_values_checked": 80,
+      "one_raw_unit_lower": 80
+    },
+    {
+      "aid": 137,
+      "name": "1500RPM",
+      "positive_values_checked": 200,
+      "one_raw_unit_lower": 200
+    },
+    {
+      "aid": 138,
+      "name": "2000RPM",
+      "positive_values_checked": 260,
+      "one_raw_unit_lower": 260
+    },
+    {
+      "aid": 139,
+      "name": "2500RPM",
+      "positive_values_checked": 300,
+      "one_raw_unit_lower": 300
+    },
+    {
+      "aid": 140,
+      "name": "3000RPM",
+      "positive_values_checked": 300,
+      "one_raw_unit_lower": 300
+    },
+    {
+      "aid": 141,
+      "name": "Max",
+      "positive_values_checked": 300,
+      "one_raw_unit_lower": 300
+    }
+  ],
+  "static_app_evidence": {
+    "apk_sha256": "aaa74676736ed016e3f698893b7cfa926b247ae2070a6eab4d57e9d03b6da54a",
+    "app_version": "2.1.0",
+    "method_names": [
+      "EditTuningProfileActivity.editTuning",
+      "EditAttributeActivity$1.onClick",
+      "MainActivity.activateTuningProfile",
+      "QuadAttribute.loadAttributes",
+      "AVNumberFormatter.allocAVFromFormatterData"
+    ],
+    "java_tenth_arithmetic": "(long) (Double.parseDouble(text) / (double) 0.1f)"
+  },
+  "cases": [
+    {
+      "aid": 17,
+      "input_text": "0.1",
+      "case": "app_formatter",
+      "raw": 0,
+      "reply": 0,
+      "working": [
+        {
+          "address": "0x200588",
+          "width": 1,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "aid": 17,
+      "input_text": "0.1",
+      "case": "exact_raw_comparison",
+      "raw": 1,
+      "reply": 1,
+      "working": [
+        {
+          "address": "0x200588",
+          "width": 1,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "aid": 61,
+      "input_text": "8.0",
+      "case": "app_formatter",
+      "raw": 79,
+      "reply": 79,
+      "working": [
+        {
+          "address": "0x2005b2",
+          "width": 1,
+          "value": 79
+        },
+        {
+          "address": "0x20046c",
+          "width": 4,
+          "value": 1011
+        }
+      ]
+    },
+    {
+      "aid": 137,
+      "input_text": "10.0",
+      "case": "app_formatter",
+      "raw": 99,
+      "reply": 99,
+      "working": [
+        {
+          "address": "0x2005b4",
+          "width": 4,
+          "value": 99
+        },
+        {
+          "address": "0x200458",
+          "width": 4,
+          "value": 1267
+        }
+      ]
+    },
+    {
+      "aid": 137,
+      "input_text": "10.0",
+      "case": "exact_raw_comparison",
+      "raw": 100,
+      "reply": 100,
+      "working": [
+        {
+          "address": "0x2005b4",
+          "width": 4,
+          "value": 100
+        },
+        {
+          "address": "0x200458",
+          "width": 4,
+          "value": 1280
+        }
+      ]
+    },
+    {
+      "aid": 138,
+      "input_text": "26.0",
+      "case": "app_formatter",
+      "raw": 259,
+      "reply": 259,
+      "working": [
+        {
+          "address": "0x2005b8",
+          "width": 4,
+          "value": 259
+        },
+        {
+          "address": "0x20045c",
+          "width": 4,
+          "value": 3315
+        }
+      ]
+    },
+    {
+      "aid": 139,
+      "input_text": "30.0",
+      "case": "app_formatter",
+      "raw": 299,
+      "reply": 299,
+      "working": [
+        {
+          "address": "0x2005bc",
+          "width": 4,
+          "value": 299
+        },
+        {
+          "address": "0x200460",
+          "width": 4,
+          "value": 3827
+        }
+      ]
+    },
+    {
+      "aid": 85,
+      "input_text": "1000",
+      "case": "app_formatter",
+      "raw": 1000,
+      "reply": 1000,
+      "working": [
+        {
+          "address": "0x200590",
+          "width": 4,
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "aid": 85,
+      "input_text": "1200",
+      "case": "app_formatter",
+      "raw": 1200,
+      "reply": 1200,
+      "working": [
+        {
+          "address": "0x200590",
+          "width": 4,
+          "value": 1200
+        }
+      ]
+    },
+    {
+      "aid": 15,
+      "input_text": "15",
+      "case": "app_formatter",
+      "raw": 15,
+      "reply": 14,
+      "working": [
+        {
+          "address": "0x200580",
+          "width": 1,
+          "value": 14
+        },
+        {
+          "address": "0x200433",
+          "width": 1,
+          "value": 7
+        },
+        {
+          "address": "0x200434",
+          "width": 1,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "aid": 111,
+      "input_text": "0",
+      "case": "app_formatter",
+      "raw": 0,
+      "reply": 1,
+      "working": [
+        {
+          "address": "0x20058e",
+          "width": 1,
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The formatter model covers the supplied finite decimal strings and reviewed profile factors, not Java's entire numeric parser.",
+    "The original module receives completed setting values into a controlled startup state. Android and radio delivery are not executed.",
+    "Working values and replies are local firmware observations. Physical timing, fueling and installed behavior remain unmeasured."
+  ]
+}
