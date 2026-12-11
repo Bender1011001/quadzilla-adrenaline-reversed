@@ -161,6 +161,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   the real device can see that sequence depends on status ownership and
   scheduling.
   [SPI output state](SPI_STATE_MACHINE_REVIEW.md#conditional-progress-despite-a-failed-transfer-helper)
+- **A key-state transition can restart controller setup before app serial is ready.**
+  The firmware re-enables TC2 before configuring the CAN controller. With
+  SPI held unready in the replay, the original TC2 callback expires and
+  setup requests an MCU reset before reaching USART initialization.
+  The board's PA28 route, physical reset behavior and elapsed time remain open.
+  [Original timeout path](SPI_INITIALIZATION_REVIEW.md#what-happens-when-spi-stays-unready-after-a-key-state-change)
 - **The two CAN receive buffers check different things.** RXB0 filters
   two standard IDs in the CAN controller and passes only the data bytes
   to the firmware. RXB1 uses a zero ID mask. The firmware then checks the

@@ -52,10 +52,12 @@ before treating that as a whole-firmware invariant.
 
 Use these commands with the committed evidence. The four linked reviews have
 commands for rebuilding their individual contracts from the original image.
-The optional output file retains the evidence path for every store site.
+The address query accepts SAM7S64 SRAM and the AIC register window. The
+optional output file retains the evidence path for every store site.
 
 ```sh
 python audit/tools/audit_store_context_coverage.py --json
 python audit/tools/audit_store_context_coverage.py --address 0x2007db --width 1 --json
+python audit/tools/audit_store_context_coverage.py --address 0xfffff0b8 --json
 python audit/tools/audit_store_context_coverage.py --output store_context_coverage.checked.json
 ```

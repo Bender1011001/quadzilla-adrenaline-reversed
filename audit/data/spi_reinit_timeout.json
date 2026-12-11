@@ -1,0 +1,717 @@
+{
+  "format": "quadzilla-spi-reinit-timeout-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "spi_ready": true,
+      "supplied_tc2_events": 0,
+      "calls": [
+        "0x78c0",
+        "0x74e8",
+        "0x6fb4",
+        "0x6bd8",
+        "0x575c",
+        "0x4330",
+        "0x725c",
+        "0x800c",
+        "0x78c4"
+      ],
+      "callback_pointer": "0x6c95",
+      "state_at_first_stop": {
+        "active": 1,
+        "reset": 1,
+        "expired": 0,
+        "count": 0
+      },
+      "event_samples": [],
+      "expiry_stores": [],
+      "aic_foreground_writes": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x7560",
+          "address": "0xfffff124",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7564",
+          "address": "0xfffff088",
+          "value": "0x7449"
+        },
+        {
+          "site": "0x756a",
+          "address": "0xfffff008",
+          "value": "0x47"
+        },
+        {
+          "site": "0x756e",
+          "address": "0xfffff128",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7578",
+          "address": "0xfffff120",
+          "value": "0x4"
+        },
+        {
+          "site": "0x6fde",
+          "address": "0xfffff124",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6fe2",
+          "address": "0xfffff0b0",
+          "value": "0x6c49"
+        },
+        {
+          "site": "0x6fe8",
+          "address": "0xfffff030",
+          "value": "0x26"
+        },
+        {
+          "site": "0x6fec",
+          "address": "0xfffff128",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6ff0",
+          "address": "0xfffff120",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x7036",
+          "address": "0xfffff124",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x703a",
+          "address": "0xfffff0b4",
+          "value": "0x6c69"
+        },
+        {
+          "site": "0x7040",
+          "address": "0xfffff034",
+          "value": "0x26"
+        },
+        {
+          "site": "0x7044",
+          "address": "0xfffff128",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x7046",
+          "address": "0xfffff120",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x708e",
+          "address": "0xfffff0b8",
+          "value": "0x6c95"
+        },
+        {
+          "site": "0x7094",
+          "address": "0xfffff038",
+          "value": "0x25"
+        },
+        {
+          "site": "0x7096",
+          "address": "0xfffff128",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x6bf4",
+          "address": "0xfffff124",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6bf8",
+          "address": "0xfffff094",
+          "value": "0x6b45"
+        },
+        {
+          "site": "0x6bfe",
+          "address": "0xfffff014",
+          "value": "0x21"
+        },
+        {
+          "site": "0x6c02",
+          "address": "0xfffff128",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6c0c",
+          "address": "0xfffff120",
+          "value": "0x20"
+        },
+        {
+          "site": "0x72d2",
+          "address": "0xfffff124",
+          "value": "0x40"
+        },
+        {
+          "site": "0x72d6",
+          "address": "0xfffff098",
+          "value": "0x7179"
+        },
+        {
+          "site": "0x72dc",
+          "address": "0xfffff018",
+          "value": "0x21"
+        },
+        {
+          "site": "0x72e0",
+          "address": "0xfffff128",
+          "value": "0x40"
+        },
+        {
+          "site": "0x72e4",
+          "address": "0xfffff120",
+          "value": "0x40"
+        }
+      ],
+      "mask_after_setup_or_at_wait": "0x7064",
+      "reset_requests": [],
+      "final_pc": "0x78e4",
+      "final_main_state": 1
+    },
+    {
+      "spi_ready": false,
+      "supplied_tc2_events": 0,
+      "calls": [
+        "0x78c0",
+        "0x74e8",
+        "0x6fb4",
+        "0x6bd8",
+        "0x575c"
+      ],
+      "callback_pointer": "0x6c95",
+      "state_at_first_stop": {
+        "active": 1,
+        "reset": 1,
+        "expired": 0,
+        "count": 0
+      },
+      "event_samples": [],
+      "expiry_stores": [],
+      "aic_foreground_writes": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x7560",
+          "address": "0xfffff124",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7564",
+          "address": "0xfffff088",
+          "value": "0x7449"
+        },
+        {
+          "site": "0x756a",
+          "address": "0xfffff008",
+          "value": "0x47"
+        },
+        {
+          "site": "0x756e",
+          "address": "0xfffff128",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7578",
+          "address": "0xfffff120",
+          "value": "0x4"
+        },
+        {
+          "site": "0x6fde",
+          "address": "0xfffff124",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6fe2",
+          "address": "0xfffff0b0",
+          "value": "0x6c49"
+        },
+        {
+          "site": "0x6fe8",
+          "address": "0xfffff030",
+          "value": "0x26"
+        },
+        {
+          "site": "0x6fec",
+          "address": "0xfffff128",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6ff0",
+          "address": "0xfffff120",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x7036",
+          "address": "0xfffff124",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x703a",
+          "address": "0xfffff0b4",
+          "value": "0x6c69"
+        },
+        {
+          "site": "0x7040",
+          "address": "0xfffff034",
+          "value": "0x26"
+        },
+        {
+          "site": "0x7044",
+          "address": "0xfffff128",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x7046",
+          "address": "0xfffff120",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x708e",
+          "address": "0xfffff0b8",
+          "value": "0x6c95"
+        },
+        {
+          "site": "0x7094",
+          "address": "0xfffff038",
+          "value": "0x25"
+        },
+        {
+          "site": "0x7096",
+          "address": "0xfffff128",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x6bf4",
+          "address": "0xfffff124",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6bf8",
+          "address": "0xfffff094",
+          "value": "0x6b45"
+        },
+        {
+          "site": "0x6bfe",
+          "address": "0xfffff014",
+          "value": "0x21"
+        },
+        {
+          "site": "0x6c02",
+          "address": "0xfffff128",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6c0c",
+          "address": "0xfffff120",
+          "value": "0x20"
+        }
+      ],
+      "mask_after_setup_or_at_wait": "0x7024",
+      "reset_requests": [],
+      "final_pc": "0x578e",
+      "final_main_state": 0
+    },
+    {
+      "spi_ready": false,
+      "supplied_tc2_events": 3001,
+      "calls": [
+        "0x78c0",
+        "0x74e8",
+        "0x6fb4",
+        "0x6bd8",
+        "0x575c"
+      ],
+      "callback_pointer": "0x6c95",
+      "state_at_first_stop": {
+        "active": 1,
+        "reset": 1,
+        "expired": 0,
+        "count": 0
+      },
+      "event_samples": [
+        {
+          "irq": 1,
+          "active": 1,
+          "reset": 0,
+          "expired": 0,
+          "count": 1
+        },
+        {
+          "irq": 3001,
+          "active": 1,
+          "reset": 0,
+          "expired": 0,
+          "count": 3001
+        }
+      ],
+      "expiry_stores": [],
+      "aic_foreground_writes": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x7560",
+          "address": "0xfffff124",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7564",
+          "address": "0xfffff088",
+          "value": "0x7449"
+        },
+        {
+          "site": "0x756a",
+          "address": "0xfffff008",
+          "value": "0x47"
+        },
+        {
+          "site": "0x756e",
+          "address": "0xfffff128",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7578",
+          "address": "0xfffff120",
+          "value": "0x4"
+        },
+        {
+          "site": "0x6fde",
+          "address": "0xfffff124",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6fe2",
+          "address": "0xfffff0b0",
+          "value": "0x6c49"
+        },
+        {
+          "site": "0x6fe8",
+          "address": "0xfffff030",
+          "value": "0x26"
+        },
+        {
+          "site": "0x6fec",
+          "address": "0xfffff128",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6ff0",
+          "address": "0xfffff120",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x7036",
+          "address": "0xfffff124",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x703a",
+          "address": "0xfffff0b4",
+          "value": "0x6c69"
+        },
+        {
+          "site": "0x7040",
+          "address": "0xfffff034",
+          "value": "0x26"
+        },
+        {
+          "site": "0x7044",
+          "address": "0xfffff128",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x7046",
+          "address": "0xfffff120",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x708e",
+          "address": "0xfffff0b8",
+          "value": "0x6c95"
+        },
+        {
+          "site": "0x7094",
+          "address": "0xfffff038",
+          "value": "0x25"
+        },
+        {
+          "site": "0x7096",
+          "address": "0xfffff128",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x6bf4",
+          "address": "0xfffff124",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6bf8",
+          "address": "0xfffff094",
+          "value": "0x6b45"
+        },
+        {
+          "site": "0x6bfe",
+          "address": "0xfffff014",
+          "value": "0x21"
+        },
+        {
+          "site": "0x6c02",
+          "address": "0xfffff128",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6c0c",
+          "address": "0xfffff120",
+          "value": "0x20"
+        }
+      ],
+      "mask_after_setup_or_at_wait": "0x7024",
+      "reset_requests": [],
+      "final_pc": "0x578e",
+      "final_main_state": 0
+    },
+    {
+      "spi_ready": false,
+      "supplied_tc2_events": 3002,
+      "calls": [
+        "0x78c0",
+        "0x74e8",
+        "0x6fb4",
+        "0x6bd8",
+        "0x575c"
+      ],
+      "callback_pointer": "0x6c95",
+      "state_at_first_stop": {
+        "active": 1,
+        "reset": 1,
+        "expired": 0,
+        "count": 0
+      },
+      "event_samples": [
+        {
+          "irq": 1,
+          "active": 1,
+          "reset": 0,
+          "expired": 0,
+          "count": 1
+        },
+        {
+          "irq": 3001,
+          "active": 1,
+          "reset": 0,
+          "expired": 0,
+          "count": 3001
+        },
+        {
+          "irq": 3002,
+          "active": 0,
+          "reset": 0,
+          "expired": 1,
+          "count": 3002
+        }
+      ],
+      "expiry_stores": [
+        {
+          "irq": 3002,
+          "site": "0x6df4",
+          "address": "0x200ad5",
+          "size": 1,
+          "value": "0x1",
+          "mode_control": "0x33"
+        }
+      ],
+      "aic_foreground_writes": [
+        {
+          "site": "0x74f6",
+          "address": "0xfffff124",
+          "value": "0xffffffff"
+        },
+        {
+          "site": "0x7560",
+          "address": "0xfffff124",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7564",
+          "address": "0xfffff088",
+          "value": "0x7449"
+        },
+        {
+          "site": "0x756a",
+          "address": "0xfffff008",
+          "value": "0x47"
+        },
+        {
+          "site": "0x756e",
+          "address": "0xfffff128",
+          "value": "0x4"
+        },
+        {
+          "site": "0x7578",
+          "address": "0xfffff120",
+          "value": "0x4"
+        },
+        {
+          "site": "0x6fde",
+          "address": "0xfffff124",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6fe2",
+          "address": "0xfffff0b0",
+          "value": "0x6c49"
+        },
+        {
+          "site": "0x6fe8",
+          "address": "0xfffff030",
+          "value": "0x26"
+        },
+        {
+          "site": "0x6fec",
+          "address": "0xfffff128",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x6ff0",
+          "address": "0xfffff120",
+          "value": "0x1000"
+        },
+        {
+          "site": "0x7036",
+          "address": "0xfffff124",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x703a",
+          "address": "0xfffff0b4",
+          "value": "0x6c69"
+        },
+        {
+          "site": "0x7040",
+          "address": "0xfffff034",
+          "value": "0x26"
+        },
+        {
+          "site": "0x7044",
+          "address": "0xfffff128",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x7046",
+          "address": "0xfffff120",
+          "value": "0x2000"
+        },
+        {
+          "site": "0x708a",
+          "address": "0xfffff124",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x708e",
+          "address": "0xfffff0b8",
+          "value": "0x6c95"
+        },
+        {
+          "site": "0x7094",
+          "address": "0xfffff038",
+          "value": "0x25"
+        },
+        {
+          "site": "0x7096",
+          "address": "0xfffff128",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x7098",
+          "address": "0xfffff120",
+          "value": "0x4000"
+        },
+        {
+          "site": "0x6bf4",
+          "address": "0xfffff124",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6bf8",
+          "address": "0xfffff094",
+          "value": "0x6b45"
+        },
+        {
+          "site": "0x6bfe",
+          "address": "0xfffff014",
+          "value": "0x21"
+        },
+        {
+          "site": "0x6c02",
+          "address": "0xfffff128",
+          "value": "0x20"
+        },
+        {
+          "site": "0x6c0c",
+          "address": "0xfffff120",
+          "value": "0x20"
+        }
+      ],
+      "mask_after_setup_or_at_wait": "0x7024",
+      "reset_requests": [
+        {
+          "site": "0x59b0",
+          "address": "0xfffffd00",
+          "value": "0xa500000d"
+        }
+      ],
+      "final_pc": "0x59b0",
+      "final_main_state": 0
+    }
+  ],
+  "limits": [
+    "Original reset and PA28 dispatcher paths execute with supplied pin and readiness values.",
+    "TC2 entries are supplied at a paused polling instruction with the mask maintained from the original AIC commands.",
+    "The original IRQ wrapper, callback and foreground timeout checks run without a host write to the timeout flag.",
+    "The emulator stops at the reset request. Reset acceptance, electrical behavior and elapsed time are unmeasured."
+  ]
+}
