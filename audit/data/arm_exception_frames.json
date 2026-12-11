@@ -1,0 +1,557 @@
+{
+  "format": "quadzilla-arm-exception-frames-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "original_reset_stack_order": [
+    {
+      "site": "0x406c",
+      "mode_control": "0xd2",
+      "sp": "0x204000"
+    },
+    {
+      "site": "0x4070",
+      "mode_control": "0x13",
+      "sp": "0x204000"
+    },
+    {
+      "site": "0x4074",
+      "mode_control": "0x13",
+      "sp": "0x203fa0"
+    }
+  ],
+  "cases": [
+    {
+      "kind": "irq",
+      "source": 2,
+      "handler": "0x7449",
+      "source_mode_word": "0x47",
+      "supplied_saved_cpsr": "0xa0000033",
+      "callback": {
+        "site": "0x7448",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x7449"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 28
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": [
+        {
+          "site": "0x746c",
+          "address": "0xfffa0040",
+          "size": 4,
+          "value": "0x5",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x7470",
+          "address": "0xfffa0000",
+          "size": 4,
+          "value": "0x5",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x7476",
+          "address": "0xfffff124",
+          "size": 4,
+          "value": "0x4",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x747a",
+          "address": "0xfffff128",
+          "size": 4,
+          "value": "0x4",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "kind": "irq",
+      "source": 5,
+      "handler": "0x6b45",
+      "source_mode_word": "0x21",
+      "supplied_saved_cpsr": "0x60000013",
+      "callback": {
+        "site": "0x6b44",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x6b45"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": []
+    },
+    {
+      "kind": "irq",
+      "source": 6,
+      "handler": "0x7179",
+      "source_mode_word": "0x21",
+      "supplied_saved_cpsr": "0xa0000033",
+      "callback": {
+        "site": "0x7178",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x7179"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 32
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": [
+        {
+          "site": "0x7190",
+          "address": "0xfffc000c",
+          "size": 4,
+          "value": "0x100",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x7196",
+          "address": "0xfffc0104",
+          "size": 4,
+          "value": "0x0",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x719a",
+          "address": "0xfffc0120",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "kind": "irq",
+      "source": 12,
+      "handler": "0x6c49",
+      "source_mode_word": "0x26",
+      "supplied_saved_cpsr": "0x60000013",
+      "callback": {
+        "site": "0x6c48",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x6c49"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": [
+        {
+          "site": "0x6c4e",
+          "address": "0xfffa0000",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "kind": "irq",
+      "source": 13,
+      "handler": "0x6c69",
+      "source_mode_word": "0x26",
+      "supplied_saved_cpsr": "0xa0000033",
+      "callback": {
+        "site": "0x6c68",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x6c69"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": [
+        {
+          "site": "0x6c6e",
+          "address": "0xfffa0040",
+          "size": 4,
+          "value": "0x2",
+          "mode_control": "0x33"
+        },
+        {
+          "site": "0x6c7c",
+          "address": "0xfffa005c",
+          "size": 4,
+          "value": "0x2583",
+          "mode_control": "0x33"
+        }
+      ]
+    },
+    {
+      "kind": "irq",
+      "source": 14,
+      "handler": "0x6c95",
+      "source_mode_word": "0x25",
+      "supplied_saved_cpsr": "0x60000013",
+      "callback": {
+        "site": "0x6c94",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x6c95"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 40
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": []
+    },
+    {
+      "kind": "irq",
+      "source": "spurious",
+      "handler": "0x7445",
+      "source_mode_word": null,
+      "supplied_saved_cpsr": "0xa0000033",
+      "callback": {
+        "site": "0x7444",
+        "cpsr_control": "0x33",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x7445"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        },
+        {
+          "site": "0x40cc",
+          "address": "0xfffff130",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": []
+    },
+    {
+      "kind": "fiq",
+      "source": "spurious",
+      "handler": "0x7445",
+      "source_mode_word": null,
+      "supplied_saved_cpsr": "0x60000013",
+      "callback": {
+        "site": "0x7444",
+        "cpsr_control": "0xf3",
+        "sp": "0x203f78",
+        "lr": "0x4034"
+      },
+      "vector_reads": [
+        {
+          "site": "0x4020",
+          "address": "0xfffff104",
+          "value": "0x7445"
+        }
+      ],
+      "return_to_supervisor_verified": true,
+      "stop_pc": "0x3f00",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 0
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [],
+      "callback_mmio_writes": []
+    },
+    {
+      "kind": "irq",
+      "source": 1,
+      "handler": "0x40e4",
+      "source_mode_word": "0x0",
+      "supplied_saved_cpsr": "0xa0000033",
+      "callback": {
+        "site": "0x40e4",
+        "cpsr_control": "0x13",
+        "sp": "0x203f78",
+        "lr": "0x40c0"
+      },
+      "vector_reads": [
+        {
+          "site": "0x40a8",
+          "address": "0xfffff100",
+          "value": "0x40e4"
+        }
+      ],
+      "return_to_supervisor_verified": false,
+      "stop_pc": "0x40e4",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 12
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [
+        {
+          "site": "0x40ac",
+          "address": "0xfffff100",
+          "size": 4,
+          "value": "0xfffff000",
+          "mode_control": "0x92"
+        }
+      ],
+      "callback_mmio_writes": []
+    },
+    {
+      "kind": "fiq",
+      "source": 0,
+      "handler": "0x40e0",
+      "source_mode_word": "0x0",
+      "supplied_saved_cpsr": "0x60000013",
+      "callback": {
+        "site": "0x40e0",
+        "cpsr_control": "0xd3",
+        "sp": "0x203f78",
+        "lr": "0x4034"
+      },
+      "vector_reads": [
+        {
+          "site": "0x4020",
+          "address": "0xfffff104",
+          "value": "0x40e0"
+        }
+      ],
+      "return_to_supervisor_verified": false,
+      "stop_pc": "0x40e0",
+      "stack": {
+        "irq": {
+          "entry_sp": "0x204000",
+          "maximum_stack_depth": 0
+        },
+        "supervisor": {
+          "entry_sp": "0x203f8c",
+          "maximum_stack_depth": 20
+        }
+      },
+      "aic_writes": [],
+      "callback_mmio_writes": []
+    }
+  ],
+  "limits": [
+    "Original application reset and exception bytes execute in an ARM926 instruction surrogate.",
+    "The saved status and exception link are supplied as CPU entry state.",
+    "A selected IRQ or FIQ vector value comes from the vector registers written by original reset code.",
+    "Peripheral registers, AIC selection, ready events and flags are synthetic. No IRQ arbitration, nesting or measured time.",
+    "Stack depths measure the lowest SP reached in each mode in these bounded callbacks. They do not prove a worst-case watermark."
+  ]
+}

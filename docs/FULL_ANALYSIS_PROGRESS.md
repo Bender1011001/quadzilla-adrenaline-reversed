@@ -31,7 +31,13 @@ the retained data windows remain part of the entry-discovery work.
 The [AIC installation review](AIC_VECTOR_INSTALLATION_REVIEW.md) composes seven
 selected setup pieces across 16 synthetic cases. It establishes their vector
 write set and the untouched slot-31 boundary, with a complete-startup and
-exhaustive-writer claim explicitly excluded.
+exhaustive-writer claim explicitly excluded. The
+[ARM exception replay](ARM_EXCEPTION_FRAME_REVIEW.md) then follows the
+original reset through the first dispatcher and executes ten isolated
+exception-frame cases against the installed vector slots. It verifies six
+ordinary IRQ returns and two spurious returns. The startup unmask takes
+effect before the final supervisor SP is installed. Actual interrupt
+admission and priority nesting stay open.
 
 The [SPI-template provenance review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) gives
 two retained code-address byte windows an established overlapping SPI-data
