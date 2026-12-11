@@ -34,17 +34,10 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
 
 ## Unexpected behavior worth tracking
 
-- **Speed and pedal position take separate paths.** The firmware drops the
-  fractional portion of CAN wheel speed and truncates the mph estimate before
-  the tire-size correction. The corrected byte feeds the speed gauge and the
-  ratio scorer. Two gated paths use the previous gauge byte before the same
-  call publishes the new one. Pedal position comes from a different message.
-  [Speed and pedal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-the-control-loop-uses)
-- **The Engine Load gauge uses a separate calculation.** The firmware
-  copies the truck's F003 load byte into working memory. The read audit
-  found no confirmed consumer of that byte. The Engine Load gauge uses
-  the normalized RXB0 capture or its computed replacement.
-  [Capture field readers](CAPTURE_SIGNAL_FLOW_REVIEW.md#two-captured-values-with-no-identified-consumer)
+[iQuad settings and gauges](#iquad-settings-and-gauges) · [Truck CAN and sensor inputs](#truck-can-and-sensor-inputs) · [Fuel, timing and pump output](#fuel-timing-and-pump-output) · [Ignition, cooldown and controller setup](#ignition-cooldown-and-controller-setup)
+
+### iQuad settings and gauges
+
 - **Gear, slip and converter lock are calculated gauges.** The ratio scorer
   fits captured RPM and speed against the configured drivetrain ratios. Its
   selected gear and fit score feed two gauges. A stateful test on the score
@@ -73,29 +66,69 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   and initializes the module's scaled value to 1,267. The exact 100-tenths
   comparison produces 1,280. The timing on an installed engine remains unmeasured.
   [Tune formatter and firmware values](TUNE_FILE_IMPORT_REVIEW.md#what-happens-to-numbers-in-a-saved-tune)
+- **The voltage gauge follows a switched-voltage field.** The path for
+  iQuad's **ECM Voltage** aligns with J1939's key-switch potential field.
+  This identifies the source of the gauge. The key-on backfeed reported
+  on the board remains an electrical question.
+  [Electrical power message](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-comes-in)
+- **The ECO readback can rise when its denominator is zero.** The
+  firmware inserts 9,999 into a 32-sample filter on that branch. Starting
+  with a zero-filled filter, the replay produced an ECO buffer value of 312.
+  The value's physical units and how iQuad displays it remain unverified.
+  [ECO fallback replay](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
+- **A pin cycle can retain changed settings in RAM.** In the replay,
+  PA28 high clears the change flag. When PA28 goes low again, the module
+  reinitializes its peripherals and resumes control with the updated
+  values still in RAM. The observed path issues no foreground flash
+  command. The installed PA28 route and settings after removal of
+  module power remain unverified.
+  [Configuration-change replay](CONFIG_CHANGE_PERSISTENCE_REVIEW.md)
+
+### Truck CAN and sensor inputs
+
+- **Speed and pedal position take separate paths.** The firmware drops the
+  fractional portion of CAN wheel speed and truncates the mph estimate before
+  the tire-size correction. The corrected byte feeds the speed gauge and the
+  ratio scorer. Two gated paths use the previous gauge byte before the same
+  call publishes the new one. Pedal position comes from a different message.
+  [Speed and pedal trace](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-the-control-loop-uses)
+- **The Engine Load gauge uses a separate calculation.** The firmware
+  copies the truck's F003 load byte into working memory. The read audit
+  found no confirmed consumer of that byte. The Engine Load gauge uses
+  the normalized RXB0 capture or its computed replacement.
+  [Capture field readers](CAPTURE_SIGNAL_FLOW_REVIEW.md#two-captured-values-with-no-identified-consumer)
+- **One ADC input changes both boost arithmetic and oil-pressure filtering.**
+  Its threshold selects the analog boost lookup page and toggles the filter
+  for the CAN-derived oil-pressure response. The physical source of that
+  ADC input remains open. [Shared ADC flag](VEHICLE_SENSOR_SOURCES_REVIEW.md#one-adc-threshold-has-two-effects)
+- **ADC completion can precede a gauge refresh.** The ADC poll can
+  start another conversion while the four averaging gates are clear.
+  The first gate set follows 33 supplied TC2 callbacks after the ADC
+  setup. The next callback can rearm each gate that control consumed.
+  The hardware sampling rate remains unmeasured.
+  [ADC readiness and averaging](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
+- **A missed capture can retain the prior value.** Startup clears the
+  capture-percent word. A successful reviewed CAN capture replaces it.
+  Selected no-update cases preserved the old word through the control
+  cycle. The physical duration of a retained value and behavior under
+  other bus conditions remain open.
+  [Capture-to-control review](CAPTURE_PERCENT_CONTROL_REVIEW.md#retained-values-and-writer-limits) · [Writer coverage](STORE_CONTEXT_COVERAGE.md#capture-percent-and-queue-state)
+- **The two CAN receive buffers check different things.** RXB0 filters
+  two standard IDs in the CAN controller and passes only the data bytes
+  to the firmware. RXB1 uses a zero ID mask. The firmware then checks the
+  headers in software to tell coolant, boost, pedal and other records
+  apart. This follows from the initialized register writes. Which messages
+  are delivered on a particular installation remains unmeasured.
+  [Configured receive filters](SPI_CAN_CONTROLLER_REVIEW.md#which-frames-reach-each-parser)
+
+### Fuel, timing and pump output
+
 - **The high-idle setting can change a word staged for truck CAN.**
   With the setting enabled and a supplied delay expiry, the replay added
   410 to the captured base word and staged the result in D0–D1 of the
   configured `0x100` frame. A later nonzero pedal capture cleared the high-idle
   state. Whether the truck receives or acts on that value remains unverified.
   [High-idle timer and CAN staging](INPUT_GATE_STATE_REVIEW.md#from-the-delay-setting-to-staged-can-data)
-- **The voltage gauge follows a switched-voltage field.** The path for
-  iQuad's **ECM Voltage** aligns with J1939's key-switch potential field.
-  This identifies the source of the gauge. The key-on backfeed reported
-  on the board remains an electrical question.
-  [Electrical power message](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-comes-in)
-- **One ADC input changes both boost arithmetic and oil-pressure filtering.**
-  Its threshold selects the analog boost lookup page and toggles the filter
-  for the CAN-derived oil-pressure response. The physical source of that
-  ADC input remains open. [Shared ADC flag](VEHICLE_SENSOR_SOURCES_REVIEW.md#one-adc-threshold-has-two-effects)
-- **An unlisted EGT offset can change the cooldown decision.**
-  AID 10 changes the working offset applied to the AD4 sample. The new
-  offset takes effect on the next ADC pass and moves through the 32-sample
-  filter. At a target of 351, the same ADC code and sample history give an
-  average of 351 or 352. The firmware clears PA24 after the short timer in
-  the first case and keeps it commanded on in the second. AID 10's own
-  response can still carry its startup byte.
-  [Cooldown replay](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown) · [Hidden-setting readbacks](TUNE_FILE_IMPORT_REVIEW.md#working-values-and-readback-for-the-five-unlisted-ids)
 - **The CAN timing word can revert to the received value.** The control
   routine first writes a calculated word. A later latch-gated path can
   replace it with the received word before the CAN output routine reads it.
@@ -114,17 +147,6 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   microsecond per unit of the final stretch value at PA0, when the timer is
   triggered and the compare value fits. Board routing and pump pulse width
   remain open. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
-- **The ECO readback can rise when its denominator is zero.** The
-  firmware inserts 9,999 into a 32-sample filter on that branch. Starting
-  with a zero-filled filter, the replay produced an ECO buffer value of 312.
-  The value's physical units and how iQuad displays it remain unverified.
-  [ECO fallback replay](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
-- **ADC completion can precede a gauge refresh.** The ADC poll can
-  start another conversion while the four averaging gates are clear.
-  The first gate set follows 33 supplied TC2 callbacks after the ADC
-  setup. The next callback can rearm each gate that control consumed.
-  The hardware sampling rate remains unmeasured.
-  [ADC readiness and averaging](ADC_PIPELINE_REVIEW.md#when-the-rolling-averages-take-a-sample)
 - **A startup comparison can change the CAN timing field.** One branch
   overwrites the first 128 bytes of a control table. With the same later
   settings and captured inputs, the replay selects the same table cell but
@@ -162,12 +184,17 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   in use until the next control-count multiple of 250. Actual time and
   pump response remain unmeasured.
   [Defuel settings and timer replay](BACKDOWN_STRETCH_REVIEW.md#from-the-defuel-settings-to-the-pump-timer)
-- **A missed capture can retain the prior value.** Startup clears the
-  capture-percent word. A successful reviewed CAN capture replaces it.
-  Selected no-update cases preserved the old word through the control
-  cycle. The physical duration of a retained value and behavior under
-  other bus conditions remain open.
-  [Capture-to-control review](CAPTURE_PERCENT_CONTROL_REVIEW.md#retained-values-and-writer-limits) · [Writer coverage](STORE_CONTEXT_COVERAGE.md#capture-percent-and-queue-state)
+
+### Ignition, cooldown and controller setup
+
+- **An unlisted EGT offset can change the cooldown decision.**
+  AID 10 changes the working offset applied to the AD4 sample. The new
+  offset takes effect on the next ADC pass and moves through the 32-sample
+  filter. At a target of 351, the same ADC code and sample history give an
+  average of 351 or 352. The firmware clears PA24 after the short timer in
+  the first case and keeps it commanded on in the second. AID 10's own
+  response can still carry its startup byte.
+  [Cooldown replay](TURBO_TIMER_STATE_REVIEW.md#when-the-unlisted-ad4-offset-changes-cooldown) · [Hidden-setting readbacks](TUNE_FILE_IMPORT_REVIEW.md#working-values-and-readback-for-the-five-unlisted-ids)
 - **An output state can advance before a transfer starts in the model.**
   The SPI output routine discards the transfer helper's immediate result
   on selected branches. A scripted change in readiness between two reads
@@ -181,26 +208,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   setup requests an MCU reset before reaching USART initialization.
   The board's PA28 route, physical reset behavior and elapsed time remain open.
   [Original timeout path](SPI_INITIALIZATION_REVIEW.md#what-happens-when-spi-stays-unready-after-a-key-state-change)
-- **The two CAN receive buffers check different things.** RXB0 filters
-  two standard IDs in the CAN controller and passes only the data bytes
-  to the firmware. RXB1 uses a zero ID mask. The firmware then checks the
-  headers in software to tell coolant, boost, pedal and other records
-  apart. This follows from the initialized register writes. Which messages
-  are delivered on a particular installation remains unmeasured.
-  [Configured receive filters](SPI_CAN_CONTROLLER_REVIEW.md#which-frames-reach-each-parser)
 - **A receive flag controls the transmit-side pin step.** After loading
   the transmit descriptor, the firmware can use completion of an earlier
   receive to clear PA9. A new receive can delay that action. The software
   suggests PA9 is wired to the CAN controller's transmit-request pin.
   The physical connection and timing remain open.
   [SPI status ownership](SPI_STATUS_OWNERSHIP_REVIEW.md)
-- **A pin cycle can retain changed settings in RAM.** In the replay,
-  PA28 high clears the change flag. When PA28 goes low again, the module
-  reinitializes its peripherals and resumes control with the updated
-  values still in RAM. The observed path issues no foreground flash
-  command. The installed PA28 route and settings after removal of
-  module power remain unverified.
-  [Configuration-change replay](CONFIG_CHANGE_PERSISTENCE_REVIEW.md)
 - **One cooldown branch skips the usual pedal and RPM exit checks.**
   The normal branch exits when the pedal word is nonzero or RPM drops to
   zero. A separate input-and-CAN latch selects a path that keeps checking
