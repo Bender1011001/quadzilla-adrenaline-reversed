@@ -43,14 +43,14 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### App communication, settings and readback
 
-- [Tune-file import and activation](TUNE_FILE_IMPORT_REVIEW.md) explains which IDs iQuad can save and which it selects when activating a tune.
+- [Tune-file import and activation](TUNE_FILE_IMPORT_REVIEW.md) explains which IDs iQuad saves, the separate Settings writes and [how tune numbers are encoded](TUNE_FILE_IMPORT_REVIEW.md#what-happens-to-numbers-in-a-saved-tune).
 - [Profile AID reference](AID_REFERENCE.md), [all byte AID selections](AID_DISPATCH_SELECTOR_UPDATES.md), [pointer tables](AID_TABLE_BOUNDARY_REVIEW.md), [multi-field settings](COMPOUND_AID_UPDATE_REVIEW.md), and [remaining local handlers](REMAINING_AID_UPDATE_REVIEW.md).
 - [USART/PDC buffers](USART0_BUFFER_REVIEW.md), [peripheral-pointer fixture correction](PERIPHERAL_POINTER_FIXTURE_REVIEW.md), [receive states](RECEIVE_STATE_REVIEW.md), [payload walker](PAYLOAD_WALKER_REVIEW.md), and [receive-to-control path](OFFLINE_WRITE_PATH_REVIEW.md).
 - [Response reader](FRAME_READER_REVIEW.md), [outgoing scheduler](OUTGOING_STATE_REVIEW.md), [queue filter](OUTGOING_QUEUE_FILTER_REVIEW.md), [shared queue state](QUEUE_STATE_OWNER_REVIEW.md), and [rotating cycle queues](CYCLE_QUEUE_SELECTION_REVIEW.md).
 
 ### Vehicle inputs and CAN
 
-- [Truck interfaces and unexpected behavior](VEHICLE_INTEGRATION.md) connects the firmware paths to the documented harness. [Cooldown and ignition behavior](TURBO_TIMER_STATE_REVIEW.md) traces the firmware commands related to that feature.
+- [Truck interfaces](VEHICLE_INTEGRATION.md#interfaces) connects firmware paths to the documented harness. The [truck notes](VEHICLE_INTEGRATION.md#unexpected-behavior-worth-tracking) cover CAN inputs, iQuad values, pump output and ignition behavior.
 - [ADC conversion and moving averages](ADC_PIPELINE_REVIEW.md), [vehicle analog inputs and gauge sources](VEHICLE_SENSOR_SOURCES_REVIEW.md), and [capture request selection](CAPTURE_HELPER_REVIEW.md).
 - [SPI setup](SPI_SETUP_REVIEW.md), [transfer primitives](SPI_TRANSFER_REVIEW.md), [24-step initialization](SPI_INITIALIZATION_REVIEW.md), [template provenance](SPI_TEMPLATE_PROVENANCE_REVIEW.md), and [MCP2515 command mapping and conditional bit rate](SPI_CAN_CONTROLLER_REVIEW.md).
 - [Truck signal trace from CAN to control and iQuad](CAPTURE_SIGNAL_FLOW_REVIEW.md), [capture parser](CAPTURE_PARSER_REVIEW.md), [capture-derived percent](CAPTURE_PERCENT_CONTROL_REVIEW.md), [SPI output states](SPI_STATE_MACHINE_REVIEW.md), and [shared SPI receive status](SPI_STATUS_OWNERSHIP_REVIEW.md).
@@ -64,7 +64,7 @@ For example, the profile calls AID 13 **Backdown Percentage** and declares 0–1
 
 ### Shared memory and interrupt effects
 
-- [Store destination coverage](STORE_CONTEXT_COVERAGE.md) links all 1,063 sites to their current evidence and provides an offline SRAM address query.
+- [Store destination coverage](STORE_CONTEXT_COVERAGE.md) links all 1,063 sites to their current evidence and provides an offline SRAM and AIC address query. The [in-table staging readers](GENERIC_WRITER_FOOTPRINT_REVIEW.md#readers-of-the-in-table-staging-footprint) trace where the stored bytes are used.
 - [Control and ADC stores](CONTROL_STORE_CONTEXT_REVIEW.md), [peripheral and main-state stores](PERIPHERAL_STORE_CONTEXT_REVIEW.md), [buffer helpers](BUFFER_STORE_CONTEXT_REVIEW.md), and [ARM and copied Thumb stores](ARM_TEMPLATE_STORE_REVIEW.md).
 - [Store inventory](GLOBAL_STORE_INVENTORY_REVIEW.md), [startup table lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md), and [copy, fill and staging footprints](GENERIC_WRITER_FOOTPRINT_REVIEW.md).
 - [TC2 callback](TC2_CALLBACK_REVIEW.md), [its flag helpers](TC2_FLAG_HELPER_REVIEW.md), and [selected callback interleavings](CONTROL_CALLBACK_INTERLEAVING_REVIEW.md).
