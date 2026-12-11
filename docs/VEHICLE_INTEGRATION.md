@@ -44,8 +44,18 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   fits captured RPM and speed against the configured drivetrain ratios. Its
   selected gear and fit score feed two gauges. A stateful test on the score
   feeds the lock gauge. The fit score narrows to a byte before selecting a
-  candidate.
-  [Ratio scorer](DRIVETRAIN_SCORE_REVIEW.md)
+  candidate. In one replay, a narrowed score of zero eventually reaches the
+  lock response through the timer and foreground update. The next speed
+  record clears that response and returns a slip score of 100 while the
+  previous gear code is retained in readback.
+  [Ratio scorer and timed readback](DRIVETRAIN_SCORE_REVIEW.md#why-the-lock-and-gear-readbacks-can-disagree)
+- **Tire circumference can change slip before the speed gauge changes.**
+  The scorer starts using the new circumference in the update cycle. The
+  speed response still holds its prior CAN-derived byte until a new matching
+  record is processed. One replay temporarily returned raw lock value 3.
+  The reviewed iQuad app uses the on icon for any nonzero lock value it
+  receives. Whether that transient reaches the display is unmeasured.
+  [Circumference update](DRIVETRAIN_SCORE_REVIEW.md#what-changes-first-after-a-tire-circumference-update)
 - **The voltage gauge follows a switched-voltage field.** The path for
   iQuad's **ECM Voltage** aligns with J1939's key-switch potential field.
   This identifies the source of the gauge. The key-on backfeed reported
