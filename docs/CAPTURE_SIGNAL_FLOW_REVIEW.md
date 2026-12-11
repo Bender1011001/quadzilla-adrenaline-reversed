@@ -91,10 +91,12 @@ The ordering of the timing-word stores matters. In main control, `0x525E`
 calls `0x4D38` and `0x5278` saves the bounded result to `0x200604`.
 Later, `0x52D2` calls `0x4B38`. Its latch-zero path can replace the same
 word at `0x4CC2` with RXB0 word `0x2005E8`, including when the separate
-curve-slot scaling branch is bypassed. A separate conditional TC0 compare
+curve-slot scaling branch is bypassed. The computed path is bounded to 1,024–3,840 in the reviewed contexts.
+The copy can replace it with any unsigned 16-bit RXB0 value, including
+values below the computed floor. A separate conditional TC0 compare
 write is part of the pulse-stretch path. Three original-byte cases verify
 the store order and final timing word under controlled warmup and curve
-states. [Capture scalar](CAPTURE_SCALAR_REVIEW.md) · [Timing writer cases](../audit/data/capture_signal_readback.json) · [TC0 path](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice)
+states. [Capture scalar](CAPTURE_SCALAR_REVIEW.md) · [Timing writer cases](../audit/data/capture_signal_readback.json) · [Range evidence](SPI_STATE_MACHINE_REVIEW.md#bounds-from-the-timing-writers) · [TC0 path](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice)
 
 The MCP2515 configuration enables TX2RTS request mode and the transmit-buffer
 interrupt. The transmit routine lowers PA9 when it sees the shared SPI

@@ -1,0 +1,274 @@
+{
+  "format": "quadzilla-can-timing-writer-bounds-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "scope": {
+    "words": [
+      {
+        "address": "0x2005e8",
+        "initial_word": 0,
+        "writer_sites": [
+          {
+            "site": "0x5ad4",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x2005e8",
+                "end_exclusive": "0x2005ec"
+              }
+            ]
+          },
+          {
+            "site": "0x853c",
+            "evidence": "audit/data/buffer_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200000",
+                "end_exclusive": "0x2008a0"
+              }
+            ]
+          }
+        ],
+        "unresolved_general_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x200604",
+        "initial_word": 0,
+        "writer_sites": [
+          {
+            "site": "0x4cc2",
+            "evidence": "audit/data/control_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200604",
+                "end_exclusive": "0x200608"
+              }
+            ]
+          },
+          {
+            "site": "0x5278",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200604",
+                "end_exclusive": "0x200608"
+              }
+            ]
+          },
+          {
+            "site": "0x853c",
+            "evidence": "audit/data/buffer_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200000",
+                "end_exclusive": "0x2008a0"
+              }
+            ]
+          }
+        ],
+        "unresolved_general_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x200450",
+        "initial_word": 0,
+        "writer_sites": [
+          {
+            "site": "0x4da0",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200450",
+                "end_exclusive": "0x200454"
+              }
+            ]
+          },
+          {
+            "site": "0x4ebe",
+            "evidence": "audit/data/control_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200450",
+                "end_exclusive": "0x200454"
+              }
+            ]
+          },
+          {
+            "site": "0x4fa4",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200450",
+                "end_exclusive": "0x200454"
+              }
+            ]
+          },
+          {
+            "site": "0x853c",
+            "evidence": "audit/data/buffer_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200000",
+                "end_exclusive": "0x2008a0"
+              }
+            ]
+          }
+        ],
+        "unresolved_general_contexts": [
+          "0x7d6c"
+        ]
+      },
+      {
+        "address": "0x200468",
+        "initial_word": 0,
+        "writer_sites": [
+          {
+            "site": "0x457e",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200468",
+                "end_exclusive": "0x20046c"
+              }
+            ]
+          },
+          {
+            "site": "0x4de6",
+            "evidence": "audit/data/thumb_store_provenance.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200468",
+                "end_exclusive": "0x20046c"
+              }
+            ]
+          },
+          {
+            "site": "0x65a6",
+            "evidence": "audit/data/dispatcher_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200468",
+                "end_exclusive": "0x20046c"
+              }
+            ]
+          },
+          {
+            "site": "0x853c",
+            "evidence": "audit/data/buffer_store_context.json",
+            "overlapping_destination_intervals": [
+              {
+                "start": "0x200000",
+                "end_exclusive": "0x2008a0"
+              }
+            ]
+          }
+        ],
+        "unresolved_general_contexts": [
+          "0x7d6c"
+        ]
+      }
+    ],
+    "resolved_staging_footprint": "audit/data/generic_writer_footprints.json",
+    "ordinary_staging_overlap": false,
+    "captured_range": [
+      0,
+      65535
+    ],
+    "ordinary_max_knot_default": 3200,
+    "ordinary_max_knot_update_max": 3840,
+    "calculated_timing_range": [
+      1024,
+      3840
+    ],
+    "copy_timing_range": [
+      0,
+      65535
+    ]
+  },
+  "cases": [
+    {
+      "captured_d4_d5": 0,
+      "timing_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x400"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x0"
+        }
+      ],
+      "staged_d4_d5_le": "0000",
+      "tx_state_out": 5
+    },
+    {
+      "captured_d4_d5": 256,
+      "timing_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x400"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x100"
+        }
+      ],
+      "staged_d4_d5_le": "0001",
+      "tx_state_out": 5
+    },
+    {
+      "captured_d4_d5": 32768,
+      "timing_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0xf00"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0x8000"
+        }
+      ],
+      "staged_d4_d5_le": "0080",
+      "tx_state_out": 5
+    },
+    {
+      "captured_d4_d5": 65535,
+      "timing_stores": [
+        {
+          "site": "0x5278",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0xf00"
+        },
+        {
+          "site": "0x4cc2",
+          "address": "0x200604",
+          "size": 4,
+          "value": "0xffff"
+        }
+      ],
+      "staged_d4_d5_le": "ffff",
+      "tx_state_out": 5
+    }
+  ],
+  "limits": [
+    "Writer comparisons use the normal callers, intact frames, documented pointers and SRAM mapping.",
+    "Bounds apply to the two reviewed operational paths. Initialized output and captured words are zero.",
+    "The endpoint replay uses supplied completed RXB0 data, warmth and a controlled transmit call.",
+    "Physical CAN traffic, receiver interpretation, interrupts and arbitrary indirect writes are unmeasured."
+  ]
+}
