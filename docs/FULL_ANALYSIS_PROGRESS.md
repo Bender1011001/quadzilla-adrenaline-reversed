@@ -253,6 +253,12 @@ clamp cases with both clock-status admissions. All remaining main starts
 execute: the six-suite union is 574/574. This is instruction coverage only;
 global writers, parameter admission, asynchronous paths, numerical status and
 the wider subsystem/documentation requirements remain incomplete.
+The [ordinary timer-admission replay](CONTROL_AXIS_CLAMP_REVIEW.md#admission-from-ordinary-settings-and-captured-rpm)
+joins admitted iQuad updates and captured RPM and pedal with the restored
+enable and original TC0 write. Under the documented writer and table limits,
+pre-clamp stretch is at most 2,200. The lower clamp remains reachable at
+captured RPM 3,200 with a supplied accepted enable byte. Installed saved
+state, alternate writers and electrical output remain open.
 
 The [full-control response review](FULL_CONTROL_RESPONSE_REVIEW.md) adds 288
 complete original calls with actual-boundary scalar/response inputs and exact
