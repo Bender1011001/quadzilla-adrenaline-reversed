@@ -430,11 +430,12 @@ semantics, all writer constraints and hardware consequences remain open.
 
 The [SPI output state review](SPI_STATE_MACHINE_REVIEW.md) establishes
 state progress that discards transfer-helper results and signed remainder/quotient
-byte packing for controlled negative inputs. The reviewed calculated and
-latch-gated copy paths write nonnegative `0x200604` values. Outstanding
-questions include whether another path can supply a negative value, whether
-the scripted readiness change is possible on hardware, and which transfer
-is active when state 5 runs on hardware. The [SPI status review](SPI_STATUS_OWNERSHIP_REVIEW.md)
+byte packing for controlled negative inputs. The [ordinary writer bounds](SPI_STATE_MACHINE_REVIEW.md#bounds-from-the-timing-writers)
+establish 1,024–3,840 for calculated timing and 0–65,535 for the latch-zero
+copy. The source and timing words initialize to zero. Four original
+capture/control cases followed by original packing checks cover the copy
+endpoints. Open paths include other runtime writers, physical readiness
+and which transfer is active when state 5 runs on hardware. The [SPI status review](SPI_STATUS_OWNERSHIP_REVIEW.md)
 identifies the ordinary receive-counter writer and demonstrates in three
 controlled schedules that an earlier RXB0 or newer RXB1 completion can
 satisfy the state-5 check. The physical ordering of chip select, PA9 and

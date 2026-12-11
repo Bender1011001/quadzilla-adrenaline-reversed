@@ -90,11 +90,40 @@ loads TXB2 data D0–D7. Thus offsets 5/6 above are CAN data bytes D4/D5;
 the identifier and DLC are configured separately. This interpretation
 assumes that the initialized opcode remains unchanged along the path.
 
-The word at `0x200604` is part of the previously identified capture/telemetry
-path. Its valid range and whether negative values reach this packing code
-remain unresolved. The observed encoding difference is established for
-controlled inputs; a protocol violation or live data-corruption finding
-requires that range and the receiving format to be established.
+### Bounds from the timing writers
+
+The branch that publishes calculated timing at `0x5278` has a scoped range
+of 1,024–3,840. The bound follows from the original caller's unsigned cap
+and signed floor. Two scalar paths set the cap to 3,840. The remaining path
+copies the maximum-RPM knot, initialized to 3,200 by the default handler.
+AID 141 caps its raw value at 300, yielding at most
+`floor(128 × 300 / 10) = 3840`. The other reviewed writer of that knot
+can only lower it using an unsigned comparison.
+[Startup defaults](CONTROL_HELPER_REVIEW.md#default-initializer-at-0x4384) · [Knot updates](KNOT_UPDATE_CONSUMER_REVIEW.md)
+
+The later latch-zero store at `0x4CC2` can replace the computed value.
+It copies a 32-bit word holding the two unsigned RXB0 bytes D4–D5,
+so the result can be 0–65,535. The descriptor starts both timing words
+at zero. The joined CPU store census and resolved payload footprint
+cover the ordinary producers under intact pointer, frame and
+address-mapping assumptions. Both timing paths therefore pack as ordinary
+little-endian low 16 bits. The encoding difference for a negative 32-bit
+input remains a property of the packer in isolation. No negative input to
+it has been established through these producers.
+[Source and writer evidence](../audit/data/can_timing_writer_bounds.json) · [Capture timing copy](CAPTURE_SCALAR_REVIEW.md#indexed-selection-and-arithmetic)
+
+Four original control cycles followed by controlled state-2 output calls
+verify the lower endpoint, a byte rollover, the high 16-bit sign bit and
+the upper endpoint. In the upper case the calculated 3,840 is replaced
+by 65,535 and the packer stages `FF FF` in D4–D5. Neither this fixture nor
+the preceding signed-word cases establish which values a real truck sends
+or how its controller interprets them. Alternate entry states, arbitrary
+store targets and runtime transport scheduling remain outside the scoped
+range.
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/audit_can_timing_writers.py firmware_v2.8.4HF.bin --output audit/data/can_timing_writer_bounds.json --json
+```
 
 ## Conditional progress despite a failed transfer helper
 
