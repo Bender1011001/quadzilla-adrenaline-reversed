@@ -77,6 +77,11 @@ that reach that call boundary, and traces the PA24 output commands and
 two kinds of exit. A gate byte at `0x200792` is set in states 1 and 2.
 [Cycle review](CYCLE_QUEUE_SELECTION_REVIEW.md)
 
+The [state-0 reinitialization replay](SPI_INITIALIZATION_REVIEW.md#what-happens-when-spi-stays-unready-after-a-key-state-change)
+runs the full `0x78C0` call on the ready path. Its unready comparison
+identifies the already-enabled TC2 interrupt as the source of the
+SPI timeout flag and traces the subsequent reset request.
+
 ## Five telemetry-list count bytes
 
 R5 has one explicit assignment in the bounded body (`0x77C6`) and no later

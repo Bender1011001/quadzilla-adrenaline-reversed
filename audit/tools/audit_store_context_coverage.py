@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Join V2.8.4HF store contracts by instruction address and inspect selected words."""
+"""Join V2.8.4HF store contracts and inspect SRAM or AIC addresses."""
 import argparse
 from collections import Counter
 import json
@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_TARGET = 0x2005F0
 SRAM_START = 0x200000
 SRAM_END = 0x204000
+AIC_START = 0xFFFFF000
+AIC_END = 0xFFFFF14C
 FORMATS = {
     "dispatcher_store_context": "previous_unresolved_now_classified",
     "control_store_context": "previously_unresolved_sites",
@@ -78,8 +80,10 @@ def compact_intersections(ranges, target, width):
 
 
 def audit(root=ROOT, target=DEFAULT_TARGET, width=4):
-    if width not in (1, 2, 4) or not SRAM_START <= target <= SRAM_END-width or target % width:
-        raise ValueError(f"{target:#x} is not an aligned {width}-byte SAM7S64 SRAM address")
+    sram = SRAM_START <= target <= SRAM_END - width
+    aic = AIC_START <= target <= AIC_END - width
+    if width not in (1, 2, 4) or not (sram or aic) or target % width:
+        raise ValueError(f"{target:#x} is not an aligned {width}-byte SAM7S64 SRAM or AIC address")
     docs = {}
 
     def load(name):
@@ -186,6 +190,8 @@ def audit(root=ROOT, target=DEFAULT_TARGET, width=4):
                          "scope": "Resolved staging stores with an intact image pointer table, in-table AIDs and intact payload/frame state",
                          "overlaps_within_that_scope": bool(compact_intersections(ranges, target, width)),
                          "intervals": staging})
+    address_limit = ("CPU-address comparisons use the reviewed SRAM mapping; physical remap, DMA, unrelated indirect entries and alternate caller state are outside this comparison"
+                     if sram else "AIC comparisons use CPU store addresses and recorded scopes; hardware-selected vectors, register semantics, DMA and alternate caller state remain separate")
     return {"format": "quadzilla-store-context-coverage-v1", "raw_sha256": SHA,
             "target_range": {"start": hex(target), "end_exclusive": hex(target+width)},
             "inventory_sites": len(inventory), "broad_fixed_or_stack_sites": by_source["thumb_store_provenance"]-len(unresolved),
@@ -199,7 +205,7 @@ def audit(root=ROOT, target=DEFAULT_TARGET, width=4):
                 "Normal entries, caller register and frame integrity, immutable code, documented dispatch sets and pointer-slot assumptions apply",
                 "Stack-relative rows are reported as stack addresses under a separate valid, disjoint stack premise",
                 "Some response/queue contracts additionally assume their admitted counts; wider count producers and aliases remain open",
-                "CPU-address comparisons use the reviewed SRAM mapping; physical remap, DMA, unrelated indirect entries and alternate caller state are outside this comparison",
+                address_limit,
                 "Overlap candidates are context-dependent. This does not prove global writer exclusion or interleaving stability",
             ]}
 

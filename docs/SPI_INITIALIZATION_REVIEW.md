@@ -112,9 +112,36 @@ the initialized commands to an MCP2515-compatible register layout. Physical
 device identity, application message meanings, complete capture parsing,
 live timeout duration and reset behavior remain unresolved.
 
+## What happens when SPI stays unready after a key-state change
+
+A separate replay starts at the original reset and supplies PA28 high to
+enter foreground state 0, then PA28 low to call setup at `0x78C0`. Its
+coordinator first disables all AIC sources. It enables TC2 before the
+first CAN-controller SPI poll. A ready run reinstalls and enables all six
+peripheral sources and returns to state 1. With SPI held unready, USART0
+has yet to be initialized or re-enabled when the first poll waits at
+`0x5798`. [AIC writer sequence](AIC_VECTOR_INSTALLATION_REVIEW.md#writers-after-startup) · [Main dispatcher](MAIN_LOOP_STATE_REVIEW.md)
+
+The replay supplies TC2 entries while that first poll is paused. The
+original IRQ wrapper uses the callback installed for source 14 and restores
+the foreground registers on each return. With zero entries and with 3,001
+entries, foreground stays in the polling loop through the next instruction
+budget. With 3,002 entries, the callback sets the timeout byte at `0x6DF4`.
+The foreground then advances through the remaining polls and issues the
+reset request at `0x59B0` before reaching USART setup. The timeout byte is
+written by the original firmware throughout this replay.
+
+The host provides the interrupt arrivals and SPI status. The modeled mask
+at the blocked poll is `0x7024`, with TC2 enabled and USART0 disabled. The
+ready run reaches `0x7064` after USART setup. The emulator stops at the reset
+request, leaving reset acceptance, actual timing, power behavior and the
+condition of the truck's CAN bus unmeasured.
+[Original reset, IRQ and timeout evidence](../audit/data/spi_reinit_timeout.json)
+
 ```text
 PYTHONPATH=<Binary Ninja Python path> python audit/tools/decode_image_ranges.py firmware_v2.8.4HF.bin --ranges 0x575c:0x59ca:thumb2,0x59e8:0x59fe:thumb2,0x5cb2:0x5cba:thumb2 --output audit/data/spi_initialization_binaryninja.json
 uv run --with unicorn==2.1.4 python audit/tools/emulate_spi_initialization.py firmware_v2.8.4HF.bin --output audit/data/spi_initialization_emulation.json
+uv run --with unicorn==2.1.4 python audit/tools/emulate_spi_reinit_timeout.py firmware_v2.8.4HF.bin --output audit/data/spi_reinit_timeout.json --json
 python -m unittest discover -s tests -t .
 ```
 

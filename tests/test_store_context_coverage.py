@@ -38,6 +38,14 @@ class StoreContextCoverage(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "aligned"):
             audit(target=0x2007D2, width=4)
 
+    def test_aic_tc2_slot_and_unwritten_slot_31(self):
+        source_14 = audit(target=0xFFFFF0B8)
+        self.assertEqual([row["site"] for row in source_14["overlap_candidates_under_recorded_contexts"]],
+                         ["0x41aa", "0x708e"])
+        source_31 = audit(target=0xFFFFF0FC)
+        self.assertEqual(source_31["overlap_candidates_under_recorded_contexts"], [])
+        self.assertEqual(source_31["no_contextual_global_bound"], ["0x7d6c"])
+
 
 if __name__ == "__main__":
     unittest.main()

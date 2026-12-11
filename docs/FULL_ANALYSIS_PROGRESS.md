@@ -50,6 +50,13 @@ admission and priority nesting stay open. The [TC2 startup-wait replay](TC2_CALL
 composes the same reset and wrapper with the original interrupt handler.
 The 502nd supplied TC2 callback writes the startup-ready byte; a 501-call
 comparison remains in the wait loop. Real callback cadence is unmeasured.
+The [AIC writer query](AIC_VECTOR_INSTALLATION_REVIEW.md#writers-after-startup)
+joins the source-vector registers to the recorded store contexts and the
+ordinary setup callers. The [SPI reinitialization replay](SPI_INITIALIZATION_REVIEW.md#what-happens-when-spi-stays-unready-after-a-key-state-change)
+follows the state-0 call through original IRQ delivery, timeout and a reset
+request before USART setup. It establishes the result at 3,002 supplied
+TC2 arrivals on that schedule. Other pending-source orders and physical reset
+behavior remain open.
 The [USART turnaround replay](OUTGOING_STATE_REVIEW.md#a-normal-request-through-transmit-readiness)
 uses the same wrapper to connect ordinary request intake, the scheduled
 response, ENDTX and the following send. The second response waits on

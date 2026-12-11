@@ -51,6 +51,25 @@ documented and match their reviewed ARM/Thumb state. The final programmed
 values cover nine source entries; the earlier spurious fallback `0x40E8`
 has been replaced. This pass establishes no new independent entry.
 
+## Writers after startup
+
+The original control reinitialization at `0x55E4` rewrites the six
+peripheral vectors with the same pointer values. All 16 returned setup
+cases have the same vector sequence. The state-0 caller at `0x78C0`
+also rewrites them on the ready path. Setup first disables all AIC sources,
+then reinstalls and enables each source in turn. With SPI held unready,
+the second caller reaches the first SPI poll after five vector writes.
+The USART setup and its independent enable remain pending while timer
+source 14 is already enabled. [Control reinitialization](CONTROL_REINITIALIZATION_REVIEW.md) · [State-0 replay](SPI_INITIALIZATION_REVIEW.md#what-happens-when-spi-stays-unready-after-a-key-state-change)
+
+The joined store ledger now queries the CPU-visible AIC register window.
+Across its recorded destinations, the 32 source-vector words and the
+spurious-vector word have ten potential store sites. There are no recorded
+overlaps for slot 31, software pending set, debug control or fast-forcing
+enable or disable. The separate staging-store witness has no overlap in
+its recorded scope. Global aliases and alternate caller state remain open.
+[AIC register map](https://ww1.microchip.com/downloads/en/DeviceDoc/doc6175.pdf#page=175) · [Store context ledger](STORE_CONTEXT_COVERAGE.md)
+
 ## Evidence and limits of the installed set
 
 The original-byte runs vary two initial vector seeds, both PIO pin-17 values,
@@ -82,6 +101,8 @@ their per-register and per-handler contracts and hardware limitations.
 
 ```sh
 python audit/tools/emulate_aic_vector_installation.py firmware_v2.8.4HF.bin --output audit/data/aic_vector_installation.json
+python audit/tools/audit_store_context_coverage.py --address 0xfffff0b8 --json
+python audit/tools/audit_store_context_coverage.py --address 0xfffff0fc --json
 ```
 
 No device traffic, flashing, settings or hardware measurements were used.
