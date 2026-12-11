@@ -62,6 +62,30 @@ assume the unmodified pointer table and budget. They preserve AID 226's
 previously established reach to numeric status byte `0x200AF8`; they do not
 establish a global exclusion of all lookup-table writers.
 
+## Readers of the in-table staging footprint
+
+The original pointer table and the recorded payload budget give 192 bytes
+that ordinary in-table IDs can reach under the scoped writer contract.
+Across 1,038 Thumb data-read sites, all 81 resolved reads that overlap those
+bytes are byte loads in the AID handler body. The separate ordinary
+dispatcher-frame pass finds the same 81. Two further indexed loads in that
+frame use its admitted AID list and the image's handler-offset table.
+At the wider Thumb scope 150 pointer-derived contexts remain unresolved.
+[Reader audit](../audit/data/ordinary_staging_readers.json) · [Dispatcher frame](DISPATCHER_STORE_CONTEXT_REVIEW.md)
+
+Two selected paths outside that body use addresses inside the footprint.
+The ARM numeric helper reads `0x200AF8` at `0x895C` to preserve existing bits
+while setting its status bit. Startup stores the four-byte value `20180802`
+at `0x200AF4` using `0x7858..0x7864`. The response table maps AID 188 **Build
+Date** to those four bytes. A normal response read after original reset
+returns `42 EF 33 01`. This labels another use of the same address range.
+Other unresolved reads, aliases and interrupt schedules remain open.
+[Numeric status path](CALLBACK_TRANSITIVE_STORE_REVIEW.md#arm-numeric-closure-and-status-byte) · [AID reader](FRAME_READER_REVIEW.md#local-contracts)
+
+```sh
+python audit/tools/audit_staging_readers.py firmware_v2.8.4HF.bin --output audit/data/ordinary_staging_readers.json --json
+```
+
 ## Original receive-to-control path
 
 AID 255's interval includes `0x200BC2` at offset 8 and `0x200BC3` at offset 9.

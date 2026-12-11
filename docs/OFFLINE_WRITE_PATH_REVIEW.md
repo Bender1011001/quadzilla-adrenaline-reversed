@@ -134,8 +134,11 @@ of the 124 unlabeled entries, ranked by undirected direct-call proximity to inge
 control and timer anchors. Proximity is a review heuristic, not execution
 reachability, a vulnerability score, or a semantic conclusion.
 
-Highest-value next investigations: raw-staging readers outside the dispatcher;
-the receive gate/buffer routines used by `0x8038`; source-count provenance
+The [staging reader review](GENERIC_WRITER_FOOTPRINT_REVIEW.md#readers-of-the-in-table-staging-footprint)
+accounts for all identified fixed and finite-set Thumb readers in the
+in-table staging footprint, with separate ARM numeric status and Build Date
+response paths. Unresolved pointer contexts remain open. Other work includes
+the receive gate/buffer routines used by `0x8038`, source-count provenance
 and transmit completion beyond the later [outgoing state review](OUTGOING_STATE_REVIEW.md);
 variable-width AIDs 220+; and interrupt/main-loop interactions. A complete proof
 that all writes are validated requires those additional paths.
