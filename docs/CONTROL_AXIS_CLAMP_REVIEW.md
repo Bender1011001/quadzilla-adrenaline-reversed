@@ -123,6 +123,38 @@ stretch, clamp and timer slices. It agrees with the byte-verified IDA
 export by span, including two constant-load pairs folded by IDA.
 [Replay and writer evidence](../audit/data/pump_stretch_admission.json) · [AID limits](REMAINING_AID_UPDATE_REVIEW.md#scalar-clamp-and-echo-contracts) · [Captured-percent producer](CAPTURE_PERCENT_CONTROL_REVIEW.md)
 
+## Two comparisons use the RPM Limit setting
+
+The standard V2 Dodge profile labels AID 104 **RPM Limit**. The original
+handler stores 3,200–3,700 in `0x200594`. The original control cycle reads
+it in two places. The CAN-fuel calculation requires captured RPM to be
+strictly below the limit to add its upper-range term. The pump timer path
+allows equality, then requires the timer clock status to be clear before
+it writes RC. [CAN-fuel calculation](CAPTURE_SCALAR_REVIEW.md#indexed-selection-and-arithmetic) · [Pump gate](MAIN_CONTROL_STRUCTURE_REVIEW.md#derate-clamp-and-timer-write-slice)
+
+Eight original-byte replays apply AID 104 through the completed receive
+path and source RPM from the original capture parser. At the configured
+3,200 RPM limit, the calculated CAN-fuel word and TC0 writes follow this
+sequence under matched supplied pedal and setting values.
+
+| Captured RPM | Calculated fuel word | New TC0 RC write with clock idle |
+| ---: | ---: | ---: |
+| 3,199 | 3,981 | 5,379 |
+| 3,200 | 1,818 | 5,379 |
+| 3,201 | 1,818 | none |
+
+At equality with TC0 clock status running, the routine reaches the timer
+helper, retains the previous RC and clears the trigger-admission byte.
+A repeat near the 3,700 endpoint gives the same branch split. At 3,201,
+changing the configured limit from 3,200 to 3,700 changes both outcomes.
+The recorded fuel word can feed the separate CAN output routine. Actual
+transmission, ECM interpretation, pump response and a physical RPM limit
+remain unmeasured. [RPM gate replay](../audit/data/rpm_limit_gates.json) · [CAN output path](CAPTURE_SIGNAL_FLOW_REVIEW.md#what-goes-back-toward-the-truck)
+
+```sh
+uv run --with unicorn==2.1.4 python audit/tools/emulate_rpm_limit_gates.py firmware_v2.8.4HF.bin --output audit/data/rpm_limit_gates.json --json
+```
+
 ## Coverage and remaining full-analysis requirements
 
 All 19 previously unvisited main starts execute. Union across the initial

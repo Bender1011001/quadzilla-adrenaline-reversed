@@ -148,6 +148,12 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   3,200. At 3,199 the original values were retained. The installed flag and
   waveform remain unverified.
   [Ordinary timer admission](CONTROL_AXIS_CLAMP_REVIEW.md#admission-from-ordinary-settings-and-captured-rpm)
+- **The RPM setting changes two decisions at different boundaries.**
+  At the configured limit the CAN-fuel calculation drops its upper-range
+  term. With TC0 idle, the firmware can still write the pump timer at
+  equality. One RPM above the limit the traced timer path skips the write.
+  Actual ECM and pump behavior remain unverified.
+  [RPM thresholds and original writes](CONTROL_AXIS_CLAMP_REVIEW.md#two-comparisons-use-the-rpm-limit-setting)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100
