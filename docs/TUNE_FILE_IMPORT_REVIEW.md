@@ -14,6 +14,8 @@ In the reviewed iQuad Android 2.1.0 build, the app can store an extra ID from an
 
 The selected vehicle profile supplies the tuning list and the formatters. The imported file supplies values. The same vehicle tuning groups drive the edit screen and the activation list. A value from another profile, or an AID used on a separate Settings screen, still needs a declaration in the selected vehicle’s tuning list to go out through this path. [Standard V2 Dodge profile](../vehicles/vehicle_v2_dodge9802.json)
 
+Selecting the built-in **Default Profile** takes its own branch in `activateTuningProfile`. It issues the fixed factory-default request using AID 24, independently of any imported settings. The firmware routes that request to its default initializer. [Firmware initializer review](REMAINING_AID_UPDATE_REVIEW.md#aid-24-default-initializer-trigger)
+
 ## Firmware handlers outside the normal Custom Tuning list
 
 The standard V2 Dodge Custom Tuning section lists 43 IDs. The V2.8.4HF application has 57 reviewed non-default update handlers. Of the other 14 handlers, eight IDs are declared elsewhere in the standard profile and six are absent from that profile entirely. One of those six, AID 24, appears in older profiles as Reset Factory Defaults. Five are absent from all 14 profiles in this repository. [AID dispatch audit](../audit/data/aid_validation_dispatch.json) · [Profile reference](AID_REFERENCE.md)
