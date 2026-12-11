@@ -44,6 +44,11 @@ admission and priority nesting stay open. The [TC2 startup-wait replay](TC2_CALL
 composes the same reset and wrapper with the original interrupt handler.
 The 502nd supplied TC2 callback writes the startup-ready byte; a 501-call
 comparison remains in the wait loop. Real callback cadence is unmeasured.
+The [USART turnaround replay](OUTGOING_STATE_REVIEW.md#a-normal-request-through-transmit-readiness)
+uses the same wrapper to connect ordinary request intake, the scheduled
+response, ENDTX and the following send. The second response waits on
+102 TC2 callbacks under the supplied transmit-enabled status. Without
+that status the resumed scheduler remains blocked in the tested case.
 
 The [SPI-template provenance review](SPI_TEMPLATE_PROVENANCE_REVIEW.md) gives
 two retained code-address byte windows an established overlapping SPI-data

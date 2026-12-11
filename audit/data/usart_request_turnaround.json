@@ -1,0 +1,358 @@
+{
+  "format": "quadzilla-usart-request-turnaround-v1",
+  "raw_sha256": "1ae519ba6194e8f7bdaaa94333a83a9e6fda3b0563f87f7d48383b37288c1780",
+  "cases": [
+    {
+      "endtx_pdc_enabled": true,
+      "events": [
+        {
+          "step": "usart_rx_timeout",
+          "supplied_buffer": "0x2007f0",
+          "tx_ready": 1,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 1,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_ingest",
+          "tx_ready": 1,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 9,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 4,
+          "completed_rx_buffer_pointer": "0x200800",
+          "tx_pointer": "0x200890",
+          "tx_frame": "53090013",
+          "descriptor_stores": [
+            {
+              "site": "0x71e6",
+              "address": "0xfffc0108",
+              "size": 4,
+              "value": "0x200890",
+              "mode_control": "0x33"
+            },
+            {
+              "site": "0x71e8",
+              "address": "0xfffc010c",
+              "size": 4,
+              "value": "0x4",
+              "mode_control": "0x33"
+            }
+          ]
+        },
+        {
+          "step": "usart_tx_end",
+          "supplied_pdc_tx_enabled": true,
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 1,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "usart_rx_timeout",
+          "supplied_buffer": "0x200800",
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 1,
+          "tx_delay_counter": 0,
+          "rx_pending": 1,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "foreground_ingest",
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 1,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 7,
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 1,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 1,
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 1,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 101,
+          "tx_ready": 0,
+          "tx_delay_active": 1,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 101,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 102,
+          "tx_ready": 1,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 102,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 9,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 102,
+          "rx_pending": 0,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 4,
+          "completed_rx_buffer_pointer": "0x2007f0",
+          "tx_pointer": "0x200890",
+          "tx_frame": "53090013",
+          "descriptor_stores": [
+            {
+              "site": "0x71e6",
+              "address": "0xfffc0108",
+              "size": 4,
+              "value": "0x200890",
+              "mode_control": "0x33"
+            },
+            {
+              "site": "0x71e8",
+              "address": "0xfffc010c",
+              "size": 4,
+              "value": "0x4",
+              "mode_control": "0x33"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "endtx_pdc_enabled": false,
+      "events": [
+        {
+          "step": "usart_rx_timeout",
+          "supplied_buffer": "0x2007f0",
+          "tx_ready": 1,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 1,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_ingest",
+          "tx_ready": 1,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 9,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 4,
+          "completed_rx_buffer_pointer": "0x200800",
+          "tx_pointer": "0x200890",
+          "tx_frame": "53090013",
+          "descriptor_stores": [
+            {
+              "site": "0x71e6",
+              "address": "0xfffc0108",
+              "size": 4,
+              "value": "0x200890",
+              "mode_control": "0x33"
+            },
+            {
+              "site": "0x71e8",
+              "address": "0xfffc010c",
+              "size": 4,
+              "value": "0x4",
+              "mode_control": "0x33"
+            }
+          ]
+        },
+        {
+          "step": "usart_tx_end",
+          "supplied_pdc_tx_enabled": false,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "usart_rx_timeout",
+          "supplied_buffer": "0x200800",
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 1,
+          "request_queued": 0,
+          "request_list_count": 0,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x200800"
+        },
+        {
+          "step": "foreground_ingest",
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 7,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 1,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 101,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "tc2",
+          "callback_number": 102,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        },
+        {
+          "step": "foreground_schedule",
+          "return": 7,
+          "tx_ready": 0,
+          "tx_delay_active": 0,
+          "tx_delay_reset": 0,
+          "tx_delay_counter": 0,
+          "rx_pending": 0,
+          "request_queued": 1,
+          "request_list_count": 1,
+          "current_tx_count": 0,
+          "completed_rx_buffer_pointer": "0x2007f0"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Original application reset, IRQ wrappers, USART and TC2 callbacks, ingest and outgoing scheduler execute.",
+    "The host supplies complete normal requests, USART timeout/ENDTX, PDC status, drain and IRQ timing.",
+    "Direct foreground calls isolate the actual receive and scheduler helpers without modeling a full dispatcher history.",
+    "TX bytes are observed in SRAM and the PDC descriptor. No external message, bus delivery or timeout duration is measured."
+  ]
+}
