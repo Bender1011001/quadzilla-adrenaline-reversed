@@ -94,6 +94,11 @@ timing-word writer order and the latch-gated replacement. Installed
 sender, receiver, pin routing and physical behavior
 remain open. See the [truck integration notes](VEHICLE_INTEGRATION.md) for
 the 2000 factory wiring evidence.
+The [capture-field reader audit](CAPTURE_SIGNAL_FLOW_REVIEW.md#two-captured-values-with-no-identified-consumer)
+checks 1,038 Thumb data reads, with 150 unresolved address contexts.
+It finds the expected boost and intake-temperature consumers in adjacent
+bytes and no fixed or finite-set read for the copied engine-load or
+ambient-header values. Neither has an exact AID table pointer.
 The [drivetrain readback replay](DRIVETRAIN_SCORE_REVIEW.md#why-the-lock-and-gear-readbacks-can-disagree)
 joins the original SPI receive descriptors, captured RPM and speed, score
 narrowing, TC2 expiry and the original AID reader. The lock byte changes
