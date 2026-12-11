@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Diff all Quadzilla vehicle profiles - find hidden AIDs and build master AID database."""
+"""Compare declared AIDs across the Quadzilla vehicle profiles."""
 import json, os, sys
+
+
+def tuning_items(profile):
+    """Yield each profile tuning group and its declared items."""
+    for group in profile.get('parameters', {}).get('tuning', []):
+        for item in group.get('items', []):
+            yield group, item
+
 
 def extract_aids(profile):
     """Extract all AIDs from a vehicle profile JSON."""
@@ -27,17 +35,16 @@ def extract_aids(profile):
         }
     
     # Tuning groups
-    for group in params.get('tuning', []):
+    for group, item in tuning_items(profile):
         gname = group.get('name', 'unknown')
         gtype = group.get('type', 'list')
-        for item in group.get('items', []):
-            aids[int(item['aid'])] = {
-                'name': item['name'], 'section': f"tuning:{gname}",
-                'type': gtype, 'unit': item.get('unit',''),
-                'minValue': item.get('minValue',''), 'maxValue': item.get('maxValue',''),
-                'multiplyFactor': item.get('multiplyFactor',''),
-                'formatter': item.get('formatter',''),
-            }
+        aids[int(item['aid'])] = {
+            'name': item['name'], 'section': f"tuning:{gname}",
+            'type': gtype, 'unit': item.get('unit',''),
+            'minValue': item.get('minValue',''), 'maxValue': item.get('maxValue',''),
+            'multiplyFactor': item.get('multiplyFactor',''),
+            'formatter': item.get('formatter',''),
+        }
     
     # Special entries (status indicators)
     for key in ['currentGear', 'torqueLock', 'powerLevel', 'sootReg', 'soxReg']:
@@ -95,13 +102,13 @@ def main():
                 all_aids[aid] = {'name': info['name'], 'info': info, 'sources': []}
             all_aids[aid]['sources'].append(label)
     
-    # QZTEST-only AIDs (hidden features!)
+    # Profile declarations present in QZTEST and absent from standard V2.
     v2_aids = profiles.get('V2 Dodge', {}).get('aids', {})
     qz_aids = profiles.get('QZTEST', {}).get('aids', {})
     
     if qz_aids:
         qz_only = {k:v for k,v in qz_aids.items() if k not in v2_aids}
-        print(f"\n=== QZTEST-ONLY AIDs ({len(qz_only)}) — HIDDEN FEATURES ===")
+        print(f"\n=== AIDs IN QZTEST ONLY RELATIVE TO V2 DODGE ({len(qz_only)}) ===")
         for aid in sorted(qz_only.keys()):
             info = qz_only[aid]
             unit = info.get('unit', '')
@@ -136,7 +143,7 @@ def main():
     used = sorted(all_aids.keys())
     max_aid = max(used)
     gaps = [i for i in range(max_aid+1) if i not in all_aids]
-    print(f"\n=== UNUSED AIDs (gaps in 0-{max_aid}) — {len(gaps)} undocumented ===")
+    print(f"\n=== IDs ABSENT FROM ALL LOADED PROFILES (0-{max_aid}): {len(gaps)} ===")
     # Group consecutive gaps
     ranges = []
     start = None

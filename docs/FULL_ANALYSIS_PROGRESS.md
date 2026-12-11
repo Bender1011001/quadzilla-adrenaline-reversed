@@ -1,9 +1,8 @@
 # Full firmware analysis: live coverage and unresolved work
 
-The full offline-analysis goal is **active and incomplete**. This ledger extends
-the bounded reviews; it must not be read as a completed firmware reconstruction.
-The existing 145-entry catalog is a supported starting inventory, not an
-exhaustive count of execution entries or runtime addresses.
+The full offline analysis is **incomplete**. This ledger records coverage and
+remaining obligations. The original 145-entry catalog is the starting inventory.
+See the [research guide](INDEX.md) for the cycle overview and reviews by topic.
 
 Update: the [startup/persistence review](STARTUP_PERSISTENCE_REVIEW.md) and
 [soft float review](SOFT_FLOAT_REVIEW.md) adjudicate twelve additional source

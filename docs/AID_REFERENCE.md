@@ -1,30 +1,13 @@
-# Quadzilla Adrenaline — Profile AIDs and firmware handler reference
+# Quadzilla Adrenaline AID reference
 
-*117 unique AIDs declared across the 14 vendor vehicle profiles in `vehicles/` (reproduce with `python tools/diff_profiles.py`).*
-*Names, units and min/max come from the profile JSON. They describe what the iQuad app exposes. Linked firmware reviews establish bounded local handler behavior; this profile table does not itself verify support or bounds.*
-*110 AID numbers in 0-226 have no profile declaration; implemented unprofiled handler paths are documented below.*
+An AID is the numeric identifier for a sensor, setting or status value. The
+tables below use names, units and ranges from 14 vendor profiles, which together
+declare 117 IDs. Firmware support and rules come from the linked code reviews.
+Use `python tools/aid_lookup.py 85` to inspect an individual ID.
 
-The [firmware table audit](AID_TABLE_BOUNDARY_REVIEW.md) separately maps all 256
-possible AID bytes. AID 255 indexes beyond both 255-slot pointer tables; pointer mappings and local handler accounts are linked below, while
-complete read/write semantics, other writers and downstream consumers still require review. Profile declarations
-below should not be treated as the complete firmware-supported parameter set.
-
-For AID 9 specifically, the [control selector review](CONTROL_SELECTOR_REVIEW.md) traces the response pointer to `0x200BC4` and executes the real reader after the producer. The response can contain a high-bit marker or `0xE4`; it is distinct from the mapped byte returned to control arithmetic. This does not establish every inbound write constraint or app-side decoding.
-
----
-
-The [AID 9/15 update account](AID_DISPATCH_SELECTOR_UPDATES.md) now establishes their local staging-to-working rules and ordered-loop behavior. Its machine-readable dispatch map includes all 256 destination selections and 57 non-default handlers, with unreviewed handler semantics explicitly marked. A default validation branch does not imply no staging or response support.
-
-The [compound handler review](COMPOUND_AID_UPDATE_REVIEW.md) adds eleven local update accounts, including unprofiled AIDs 10, 64, 80, 82 and 151. It records the AID 154-to-146 staging dependency and distinguishes variable storage widths from profile labels. Current bounded handler coverage is 13 of 57, with 44 pending; this does not claim complete read/write semantics for all parameters.
-
-The [complete local handler account](REMAINING_AID_UPDATE_REVIEW.md) now covers all 57 selected update handlers. AIDs 110–136 have two-byte transport/read width, while these handlers consume only the low staged byte and write one echo byte. The original reader returns the retained upper echo byte in controlled probes. AID 226 has a local configuration account; variable-width transport admission and full parameter semantics remain incomplete.
-
-For unprofiled AID 151, the [configuration mirror review](INITIAL_STATE_CONFIG_REVIEW.md)
-traces the working value to its table-2 response pointer. The startup mirror
-writes the low and high bytes of its 16-bit field to the same response byte,
-leaving the next byte untouched; the original reader reproduces the resulting
-three-byte value in controlled SRAM. Later writers and live observation remain
-to be checked.
+- **Firmware coverage.** All 256 AID selections are mapped and all 57 non-default update handlers have bounded accounts. The default branch can still have a separate staging or response path. Complete transport and downstream semantics remain open. [Pointer tables](AID_TABLE_BOUNDARY_REVIEW.md) · [Dispatch](AID_DISPATCH_SELECTOR_UPDATES.md) · [Local handlers](REMAINING_AID_UPDATE_REVIEW.md)
+- **Tune-file import.** iQuad Android 2.1.0 activates IDs from the selected vehicle’s Custom Tuning list. V2.8.4HF has five reviewed handlers absent from all 14 profiles. [Import review](TUNE_FILE_IMPORT_REVIEW.md)
+- **Readback differences.** AID 9 can return a marker byte while the control code uses a separate mapped value. AIDs 110–136 receive two-byte values, but their handlers use the low staged byte and write one readback byte. AID 151 also has a startup mirror mismatch. [AID 9](CONTROL_SELECTOR_REVIEW.md) · [AIDs 110–136](REMAINING_AID_UPDATE_REVIEW.md#twenty-four-curve-slots-and-transport-width-distinction) · [AID 151](INITIAL_STATE_CONFIG_REVIEW.md#confirmed-local-aid-151-response-mismatch)
 
 ## AID Data Size Rules (from firmware + libx2com-jni.so)
 
@@ -221,33 +204,11 @@ meaning of every field. The scorer narrows integer candidates to bytes.
 
 ---
 
-## Undocumented AID Gaps (110 unknown)
+## Undocumented AID gaps
 
-| Gap Range | Count | Segment | Notes |
-|-----------|-------|---------|-------|
-| AID 2 | 1 | Seg 1 (1B) | Between Boost and Fuel Temp — what is it? |
-| AID 10-11 | 2 | Seg 1 | Near ECM Voltage |
-| AID 14 | 1 | Seg 1 | Between Backdown% and PowerLevels |
-| AID 23 | 1 | Seg 1 | Between Boost Scaling and Reset |
-| AID 25-28 | 4 | Seg 1 | Between Reset and Barometer |
-| AID 35-37 | 3 | Seg 1 | Near Fuel Level |
-| AID 43-46 | 4 | Seg 1 | Between Friction Torque and Rail Pressure |
-| AID 55-58 | 4 | Seg 1 | Near Timing parameters |
-| AID 63-74 | 12 | Seg 1 | Entire block before segment 2 boundary |
-| AID 79-80 | 2 | Seg 2 | Between RPM and Boost Defuel |
-| AID 82 | 1 | Seg 2 | Between Boost Defuel and Rail Pressure |
-| AID 95 | 1 | Seg 2 | Near DTC data |
-| AID 99 | 1 | Seg 2 | Between Regen filters and O2 sensors |
-| AID 106-109 | 4 | Seg 2 | Between RPM Limit and Min Pump Tap |
-| AID 144 | 1 | Seg 2 | Between 4000RPM timing and AVG MPG reset |
-| AID 151 | 1 | Seg 3 | Between EGT Defuel and Turbo Timer |
-| AID 156-180 | 25 | Seg 3 | **HUGE gap** — likely reserved/diagnostic |
-| AID 182-186 | 5 | Seg 3/4 | Between Average MPG and Regen Last Time |
-| AID 189-225 | 37 | Seg 4 | **HUGE gap** — likely internal calibration |
-
-**Total documented: 117  |  Total undocumented: 110  |  To probe on live device: ALL 256**
-
----
+Across the 14 profiles, 110 IDs between 0 and 226 have no declaration. Use
+`python tools/diff_profiles.py` to list the ranges. The firmware has reviewed
+handlers for five of these IDs (10, 64, 80, 82 and 151). [Handler review](COMPOUND_AID_UPDATE_REVIEW.md#handler-contracts-and-storage)
 
 ## Vehicle Profile Coverage Matrix
 

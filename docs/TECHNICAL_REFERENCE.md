@@ -47,9 +47,11 @@ evidence that every in-range slot is supported or that a hardware fault occurred
 
 ## Functions
 
-The baseline inventory is the two-tool audit: 145 confirmed execution entries, 113 with an evidence-backed role. The initial 14 roles are listed below
-from `audit/data/semantic_labels.json`. `trace` means a static instruction trace; `chain` means part of the closed static chain below. The labels describe
-static roles and do not prove live engine behaviour.
+The two-tool audit established a 145-entry baseline. All 145 now have reviewed
+roles, with 12 additional source starts documented separately. The table below
+collects selected roles. `trace` denotes a static instruction trace and
+`chain` denotes part of the static output path described below. See the
+[current coverage ledger](FULL_ANALYSIS_PROGRESS.md) for remaining work.
 
 | Entry | Role | Assurance |
 |---|---|---|
