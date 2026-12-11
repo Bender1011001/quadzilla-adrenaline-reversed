@@ -73,6 +73,19 @@ pump wire are still open. [Dodge Cummins data-link sheet 8W-30-28](https://mopar
   microsecond per unit of the final stretch value at PA0, when the timer is
   triggered and the compare value fits. Board routing and pump pulse width
   remain open. [Timer and pin trace](TIMER_PIN_SIGNAL_FLOW_REVIEW.md)
+- **The ECO readback can rise when its denominator is zero.** The
+  firmware inserts 9,999 into a 32-sample filter on that branch. Starting
+  with a zero-filled filter, the replay produced an ECO buffer value of 312.
+  The value's physical units and how iQuad displays it remain unverified.
+  [ECO fallback replay](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers)
+- **Startup can conditionally replace part of a control lookup table.**
+  When the original vector comparison takes the different branch, its
+  scratch writes overlap the first 128 bytes of the scalar table. Later
+  controlled scalar calls read the replaced bytes. A separate startup
+  replay observes that the new contents survive through the first control
+  cycle under its supplied state. The installed branch, later lookup
+  conditions and effect on the truck remain open.
+  [Window and scalar evidence](EXECUTION_DISCOVERY_REVIEW.md#data-windows-that-resemble-code-pointers) · [Startup lifetime](STARTUP_TABLE_LIFETIME_REVIEW.md)
 - **Backdown has history.** The automatic writer compares current values
   with prior samples, takes the larger of two independently enabled
   candidates, and caps that result at 80. The iQuad profile lists a 0–100

@@ -19,7 +19,7 @@ RANGES = ((0x4114, 0x4144), (0x8530, 0x854A), (0x854C, 0x8562),
           (0x4D38, 0x5016), (0x8564, 0x8678))
 
 
-def run_case(raw, mode):
+def prepare_vector_case(raw, mode):
     import unicorn
     cpu, arm, visited, mmio = make_cpu(raw, RANGES)
     cpu.mem_map(0, 0x1000)
@@ -63,42 +63,64 @@ def run_case(raw, mode):
     commands = [r for r in records if r['address'] == '0xffffff64']
     if [r['value'] for r in commands] != ([] if mode == 'match' else ['0x5a000001']):
         raise ValueError(('flash request command differs', commands))
-    vector_records = records.copy()
-    vector_visited = sorted(visited)
+    evidence = dict(mode=mode, synthetic_page0_hex=bytes(vectors).hex(),
+                    initial_table_sha256=hashlib.sha256(original).hexdigest(),
+                    after_table_sha256=hashlib.sha256(after).hexdigest(),
+                    changed_offsets=[i for i, (a, b) in enumerate(zip(original, after)) if a != b],
+                    unchanged_suffix=after[128:] == original[128:], ram_word_writes=len(ram_writes),
+                    synthetic_flash_staging_writes=len(staging), vector_writes=records.copy(),
+                    vector_path_visited=[hex(a) for a in sorted(visited)])
+    return cpu, arm, original, after, evidence
+
+
+def read_scalar_cell(cpu, arm, row, column):
+    import unicorn
+
     # A separate, controlled scalar call preserves the table but supplies its
     # other state explicitly. It is not the entire startup/main-loop path.
+    address = 0x200000 + 20 * row + column
+    cell = cpu.mem_read(address, 1)[0]
     c = dict(mode=0, refresh=0, response_flags=[0]*4, gate_sum=[0, 0], selector=100,
              enabled=1, base=1000, capture=2000, knots=[200, 400, 600, 800, 1000],
              coefficient=20, response=50, threshold=0, working61=10, status=0,
-             percent0=50, percent1=100, cell=after[3])
+             percent0=50, percent1=100, cell=cell)
     for a, value in ((0x200425, 0), (0x200426, 0), (0x200432, 1), (0x200433, 0), (0x200434, 0),
                      (0x200588, 20), (0x200BC2, 50), (0x2005B3, 0), (0x2005D7, 0), (0x2005B0, 50), (0x2005B1, 100)):
         cpu.mem_write(a, bytes([value]))
     for a, value in ((0x2005E8, 1000), (0x2005EC, 2000), (0x20046C, 10),
                      *((0x200458+4*i, v) for i, v in enumerate(c['knots']))):
         cpu.mem_write(a, struct.pack('<I', value))
-    cpu.mem_write(0x203000, struct.pack('<I', 0))
-    cpu.reg_write(arm.UC_ARM_REG_R1, 100); cpu.reg_write(arm.UC_ARM_REG_R3, 3)
+    cpu.mem_write(0x203000, struct.pack('<I', row))
+    cpu.reg_write(arm.UC_ARM_REG_R1, 100)
+    cpu.reg_write(arm.UC_ARM_REG_R3, column)
     scalar_reads = []
     def read(_, access, address, size, value, user):
         if cpu.reg_read(arm.UC_ARM_REG_PC) == 0x4E82:
             scalar_reads.append(dict(address=hex(address), size=size))
-    cpu.hook_add(unicorn.UC_HOOK_MEM_READ, read)
-    execute(cpu, arm, 0x4D38)
+    loaded = []
+    def record_loaded_register(_, address, size, user):
+        loaded.append(cpu.reg_read(arm.UC_ARM_REG_R0))
+
+    hooks = (cpu.hook_add(unicorn.UC_HOOK_MEM_READ, read),
+             cpu.hook_add(unicorn.UC_HOOK_CODE, record_loaded_register, begin=0x4E84, end=0x4E84))
+    try:
+        execute(cpu, arm, 0x4D38)
+    finally:
+        for hook in hooks:
+            cpu.hook_del(hook)
     reference = calculate(c)
-    if cpu.reg_read(arm.UC_ARM_REG_R0) != reference['return'] or scalar_reads != [dict(address='0x200003', size=1)]:
-        raise ValueError('scalar did not consume the overwritten table cell as modeled')
-    return dict(mode=mode, synthetic_page0_hex=bytes(vectors).hex(),
-                initial_table_sha256=hashlib.sha256(original).hexdigest(),
-                after_table_sha256=hashlib.sha256(after).hexdigest(),
-                changed_offsets=[i for i, (a, b) in enumerate(zip(original, after)) if a != b],
-                unchanged_suffix=after[128:] == original[128:], ram_word_writes=len(ram_writes),
-                synthetic_flash_staging_writes=len(staging), vector_writes=vector_records,
-                vector_path_visited=[hex(a) for a in vector_visited],
-                scalar_cell_before=original[3], scalar_cell_after=after[3],
-                scalar_cell_signed=after[3] if after[3] < 128 else after[3]-256,
-                scalar_reads=scalar_reads, scalar_reference=reference,
-                scalar_return=cpu.reg_read(arm.UC_ARM_REG_R0))
+    returned = cpu.reg_read(arm.UC_ARM_REG_R0)
+    signed = int.from_bytes(bytes([cell]), 'little', signed=True)
+    if (returned != reference['return'] or loaded != [signed & 0xFFFFFFFF]
+        or scalar_reads != [dict(address=hex(address), size=1)]):
+        raise ValueError(f'scalar read or return mismatch for row {row}, column {column}')
+    return dict(scalar_cell_after=cell, scalar_cell_signed=signed,
+                scalar_reads=scalar_reads, scalar_reference=reference, scalar_return=returned)
+
+
+def run_case(raw, mode):
+    cpu, arm, original, _, evidence = prepare_vector_case(raw, mode)
+    return dict(**evidence, scalar_cell_before=original[3], **read_scalar_cell(cpu, arm, 0, 3))
 
 
 def main():
