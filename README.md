@@ -42,6 +42,10 @@ queried by their SRAM address, such as `0x200C94`. Follow the linked review
 for the complete source trace. Each recorded entry also has a structured
 description of its inputs, outputs, effects and evidence limits.
 
+## Related work on the truck
+
+The [CM551 replay](https://bender1011001.github.io/cm551-calibration-lab/) follows a 206 ms change in the engine controller’s timing command. It covers the engine controller and pump, a separate system from the aftermarket module studied here. The [lab repository](https://github.com/Bender1011001/cm551-calibration-lab) includes the data and Python checks.
+
 ## How far the analysis goes
 
 - **Image layout.** All 32,000 bytes have a supported classification, including 19,000 reviewed ARM and Thumb instruction bytes. The original 145 entries have reviewed roles, with 12 additional source starts documented. Entry discovery and full behavior remain open. [Coverage ledger](docs/FULL_ANALYSIS_PROGRESS.md#full-image-baseline)
